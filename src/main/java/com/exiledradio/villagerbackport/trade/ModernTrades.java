@@ -41,7 +41,7 @@ import java.util.Random;
  *
  * <h2>Versions</h2>
  * Rows carry the version they belong to ({@link TradeVersion}, the newest installed backport's): 1.17's bookshelf
- * price and the mason's dripstone, 1.21's cartographer, 26.1's master librarian candles and cake price. Enchanted
+ * price and the mason's dripstone, 1.21's cartographer, 26.1's master librarian candles, cake price and iron sword stock, 26.4's cake, iron sword and freezing arrows. Enchanted
  * books and gear follow the version too ({@link EnchantedTrades}).
  *
  * <h2>Picking</h2>
@@ -72,6 +72,9 @@ public final class ModernTrades {
 
     /** Stock for enchanted tools, weapons and armour. */
     private static final int GEAR_STOCK = 3;
+
+    /** 26.4's {@code #tradeable} additions, Game Drops Backport's potions: the fletcher's tipped arrows take them. */
+    private static final List<String> FREEZING_POTIONS = Arrays.asList("gamedropsbackport:freezing", "gamedropsbackport:long_freezing");
 
     /** The candles a master librarian sells, by name: Deeper Depths', then Caves &amp; Cliffs Backport's. */
     private static final String[] YELLOW_CANDLES = {"deeperdepths:yellow_candle", "cavesandcliffsbackport:yellow_candle"};
@@ -217,7 +220,8 @@ public final class ModernTrades {
                         sell(Items.APPLE, 1, 4, 16)),
                 level(sell(Items.COOKIE, 3, 18, STOCK), buy(Blocks.MELON_BLOCK, 4, 12)),
                 level(between(TradeVersion.V1_14, TradeVersion.V26, sell(Items.CAKE, 1, 1, STOCK)),
-                        from(TradeVersion.V26, sell(Items.CAKE, 3, 1, STOCK)), stew("night_vision", 100), stew("jump_boost", 160),
+                        between(TradeVersion.V26, TradeVersion.V26_4, sell(Items.CAKE, 3, 1, STOCK)),
+                        from(TradeVersion.V26_4, sell(Items.CAKE, 1, 1, STOCK)), stew("night_vision", 100), stew("jump_boost", 160),
                         stew("weakness", 140), stew("blindness", 120), stew("poison", 280),
                         stew("saturation", 7)),
                 level(sell(Items.GOLDEN_CARROT, 3, 3, STOCK), sell(Items.SPECKLED_MELON, 4, 3, STOCK)));
@@ -317,7 +321,10 @@ public final class ModernTrades {
                 level(enchanted(Items.DIAMOND_HELMET, 8), enchanted(Items.DIAMOND_CHESTPLATE, 16)));
 
         table("minecraft:smith", "weapon",
-                level(buy(Items.COAL, 15, 16), sell(Items.IRON_AXE, 3, 1, STOCK), enchanted(Items.IRON_SWORD, 2)),
+                level(buy(Items.COAL, 15, 16), sell(Items.IRON_AXE, 3, 1, STOCK),
+                        between(TradeVersion.V1_14, TradeVersion.V26, enchanted(Items.IRON_SWORD, 2)),
+                        between(TradeVersion.V26, TradeVersion.V26_4, enchanted(Items.IRON_SWORD, 2, STOCK)),
+                        from(TradeVersion.V26_4, enchanted(Items.IRON_SWORD, 2))),
                 level(buy(Items.IRON_INGOT, 4, 12), bell()),
                 level(buy(Items.FLINT, 24, 12)),
                 level(buy(Items.DIAMOND, 1, 12), enchanted(Items.DIAMOND_AXE, 12)),
@@ -453,17 +460,17 @@ public final class ModernTrades {
      * base plus that level, capped at a stack.
      */
     private static Trade enchanted(final Item item, final int basePrice) {
+        return enchanted(item, basePrice, GEAR_STOCK);
+    }
+
+    /** An enchanted item stocked {@code stock}: 26.1 to 26.3 stock the weaponsmith's iron sword 12, 26.4 3 again. */
+    private static Trade enchanted(final Item item, final int basePrice, final int stock) {
         return new Fixed() {
             @Override
             public MerchantRecipe offer(EntityVillager villager, Random random) {
-                return enchantedOffer(item, basePrice, random);
+                return EnchantedTrades.item(item, basePrice, stock, random);
             }
         };
-    }
-
-    @Nullable
-    private static MerchantRecipe enchantedOffer(Item item, int basePrice, Random random) {
-        return EnchantedTrades.item(item, basePrice, GEAR_STOCK, random);
     }
 
     /**
@@ -700,13 +707,15 @@ public final class ModernTrades {
             @Override
             public MerchantRecipe offer(EntityVillager villager, Random random) {
                 List<PotionType> potions = new ArrayList<PotionType>();
+                boolean freezing = TradeVersion.current().atLeast(TradeVersion.V26_4);
                 for (PotionType type : ForgeRegistries.POTION_TYPES) {
                     ResourceLocation name = type.getRegistryName();
                     // 1.14 takes brewable potions with an effect. Vanilla's own set is that, minus
                     // luck, which has an effect but no brewing recipe; another mod's potions are not
                     // 1.14's to offer.
-                    if (name != null && "minecraft".equals(name.getNamespace()) && !"luck".equals(name.getPath())
-                            && !type.getEffects().isEmpty()) {
+                    // 26.4 adds the freezing potions to #tradeable: Game Drops Backport's.
+                    if (name != null && !type.getEffects().isEmpty() && ("minecraft".equals(name.getNamespace())
+                            ? !"luck".equals(name.getPath()) : freezing && FREEZING_POTIONS.contains(name.toString()))) {
                         potions.add(type);
                     }
                 }
@@ -1043,7 +1052,7 @@ public final class ModernTrades {
             @Override
             public MerchantRecipe offer(EntityVillager villager, Random random) {
                 Item item = item();
-                return item == null ? null : enchantedOffer(item, basePrice, random);
+                return item == null ? null : EnchantedTrades.item(item, basePrice, GEAR_STOCK, random);
             }
         };
     }

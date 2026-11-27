@@ -17,9 +17,10 @@ import javax.annotation.Nullable;
  *   <li>{@link #V1_20}: Trails &amp; Tales.</li>
  *   <li>{@link #V1_21}: Tricky Trials (1.21 to 1.21.11).</li>
  *   <li>{@link #V26}: Game Drops (26.1 to 26.3).</li>
+ *   <li>{@link #V26_4}: Game Drops 1.1.0 (26.4, Deep Freeze).</li>
  * </ul>
  * Each table is the previous one with that version's changes (decompiled {@code VillagerTrades} of 1.14.4, 1.17.1,
- * 1.19.2, 1.20.1, 1.21.11 and 26.3, compared): a later backport adds a constant and its rows. A villager keeps the
+ * 1.19.2, 1.20.1, 1.21.11, 26.3 and 26.4 Pre-Release 1, compared): a later backport adds a constant and its rows. A villager keeps the
  * trades it already has; a new level, a new villager and a new trader take the current table.
  */
 public enum TradeVersion {
@@ -28,7 +29,8 @@ public enum TradeVersion {
     V1_19("1.19"),
     V1_20("1.20"),
     V1_21("1.21"),
-    V26("26.1");
+    V26("26.1"),
+    V26_4("26.4");
 
     private final GameVersion from;
 

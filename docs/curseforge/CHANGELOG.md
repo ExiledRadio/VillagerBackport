@@ -1,3 +1,11 @@
+# 2.7.8
+
+*   **26.4's trades, with Game Drops Backport 1.1.0** (Deep Freeze): the farmer's cake costs 1 emerald again, the weaponsmith's enchanted iron sword has 3 uses, and the master fletcher sells tipped arrows of Freezing and long Freezing.
+*   **With Game Drops 1.0.x (26.1 to 26.3), the weaponsmith's iron sword has 12 uses**, as in those versions. It had 3.
+*   Older backports keep their own trades.
+
+Needs Backport Core 1.4.9 or newer.
+
 # 2.7.7
 
 *   **Fixed: a crash ("Ticking player", "Stack can not be invalid!") when a mod adds a furnace recipe with an empty input.** The blast furnace and smoker recipe books skip such recipes now.
