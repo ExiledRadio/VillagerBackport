@@ -10,8 +10,25 @@
 *   **The blast furnace melts iron and gold tools, weapons and armor** into nuggets, as in 1.14, and **is made with smooth stone**. Without this mod's building blocks it still takes stone.
 *   **The composter as in 1.14**: it sparkles and makes its own sounds when filled, emptied and done. It's full at 7, finishes a second later and takes nothing in between. Hoppers and droppers above fill it with the same sounds and sparkles.
 *   **The blast furnace crackles and the smoker smokes** while lit, as in 1.14.
+*   **Foxes and pandas make vibrations**: with Wild Update Backport or a later backport installed, a fox or panda finishing its food and a sweet berry bush growing set off sculk sensors, as in current Java.
+*   **Foxes as in 1.14**: they hunt cod, salmon and tropical fish (Update Aquatic Backport's, say) and baby turtles on land. Food they eat now affects them: a golden apple heals, a spider eye or pufferfish poisons. A sword a fox carries hits with its Sharpness, Knockback and Fire Aspect.
+*   **Wolves hunt foxes**, as they do sheep and rabbits.
+*   **Blazes need to see you** to throw fireballs or strike, as since 1.14.3.
+*   **Villagers sweat during a raid**.
+*   **A skeleton or zombie horse spawn egg used on one makes a foal**.
+*   **Dispensers shear sheep**, as in 1.14. Buzzy Bees Backport's hive shearing still works.
+*   **An arrow rings a bell** it hits on a side that swings.
+*   **A flaming arrow your shield blocks no longer sets you on fire**, and **Piercing bolts go through shields**.
+*   **Rabbit stew and beetroot soup are shapeless**, and **carpets can be dyed**: one dye and one carpet of another color make a carpet of the dye's color.
+*   **The Ominous Banner can't be copied** in the crafting grid, nor any banner with more than six patterns.
+*   **The barrel and lantern have 1.14's sounds**.
+*   **The grindstone clears an item's anvil repair cost**, and a renamed book keeps its name when stripped.
+*   **Sweet berry bushes burn**.
+*   **An invisible wandering trader** is noticed by mobs only close up, as an invisible villager is.
+*   **How Did We Get Here? asks for Bad Omen and Hero of the Village** (and Raid Omen with a 1.21 backport), and **Monster Hunter and Monsters Hunted count pillagers and ravagers**, as in 1.14. Needs Backport Core 1.5.0.
+*   **1.14's statistics**: blast furnace, smoker, lectern, campfire, cartography table, loom, stonecutter, grindstone and anvil interactions, bells rung, and raids triggered and won.
 
-Needs Backport Core 1.4.9 or newer.
+Needs Backport Core 1.5.0 or newer.
 
 # 2.7.7
 

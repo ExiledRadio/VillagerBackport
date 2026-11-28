@@ -52,6 +52,49 @@ public final class ModSounds {
     public static SoundEvent composterFillSuccess;
     public static SoundEvent composterEmpty;
     public static SoundEvent composterReady;
+    /** 1.14's barrel lid. */
+    public static SoundEvent barrelOpen;
+    public static SoundEvent barrelClose;
+    /** 1.14's {@code SoundType.LANTERN}. */
+    public static SoundEvent lanternBreak;
+    public static SoundEvent lanternStep;
+    public static SoundEvent lanternPlace;
+    public static SoundEvent lanternHit;
+    public static SoundEvent lanternFall;
+
+    /**
+     * 1.14's lantern sound type. Blocks are made before sounds are registered, so it asks for its sounds when they
+     * are played, with 1.12.2's metal ones until then.
+     */
+    public static final net.minecraft.block.SoundType LANTERN = new net.minecraft.block.SoundType(1.0F, 1.0F,
+            net.minecraft.init.SoundEvents.BLOCK_METAL_BREAK, net.minecraft.init.SoundEvents.BLOCK_METAL_STEP, net.minecraft.init.SoundEvents.BLOCK_METAL_PLACE,
+            net.minecraft.init.SoundEvents.BLOCK_METAL_HIT, net.minecraft.init.SoundEvents.BLOCK_METAL_FALL) {
+        @Override
+        public SoundEvent getBreakSound() {
+            return lanternBreak != null ? lanternBreak : super.getBreakSound();
+        }
+
+        @Override
+        public SoundEvent getStepSound() {
+            return lanternStep != null ? lanternStep : super.getStepSound();
+        }
+
+        @Override
+        public SoundEvent getPlaceSound() {
+            return lanternPlace != null ? lanternPlace : super.getPlaceSound();
+        }
+
+        @Override
+        public SoundEvent getHitSound() {
+            return lanternHit != null ? lanternHit : super.getHitSound();
+        }
+
+        @Override
+        public SoundEvent getFallSound() {
+            return lanternFall != null ? lanternFall : super.getFallSound();
+        }
+    };
+
     /** 1.14's lit blast furnace and smoker, now and then. */
     public static SoundEvent blastFurnaceCrackle;
     public static SoundEvent smokerSmoke;
@@ -135,6 +178,13 @@ public final class ModSounds {
         ravagerStunned = create(event, "entity.ravager.stunned");
         ravagerCelebrate = create(event, "entity.ravager.celebrate");
         crossbowShoot = create(event, "item.crossbow.shoot");
+        barrelOpen = create(event, "block.barrel.open");
+        barrelClose = create(event, "block.barrel.close");
+        lanternBreak = create(event, "block.lantern.break");
+        lanternStep = create(event, "block.lantern.step");
+        lanternPlace = create(event, "block.lantern.place");
+        lanternHit = create(event, "block.lantern.hit");
+        lanternFall = create(event, "block.lantern.fall");
         composterFill = create(event, "block.composter.fill");
         composterFillSuccess = create(event, "block.composter.fill_success");
         composterEmpty = create(event, "block.composter.empty");

@@ -35,7 +35,7 @@ import org.apache.logging.log4j.Logger;
         // hiding, smithing upgrades and the terrain the villages are planned on.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/villagerbackport.json",
-        dependencies = "required-after:backportcore@[1.4.9,)",
+        dependencies = "required-after:backportcore@[1.5.0,)",
         // A client without the mod can still join a server that has it: the trading changes are all
         // server-side, and the server sends the resulting trade list the way it always does. Such a
         // client will not see this mod's blocks, so a server using them should expect it installed.
@@ -144,6 +144,7 @@ public final class VillagerBackport {
     public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent event) {
         com.exiledradio.villagerbackport.job.MasonCareer.register();
         com.exiledradio.villagerbackport.fox.FoxContent.init();
+        com.exiledradio.villagerbackport.mechanics.Parity114.init();
         // Villages and outposts for Backport Core's /locate structure, under today's ids.
         com.exiledradio.villagerbackport.village.modern.VillageLocate.register();
     }

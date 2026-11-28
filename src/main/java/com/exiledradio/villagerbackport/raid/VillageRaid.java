@@ -398,6 +398,10 @@ public final class VillageRaid implements RaidView.Raid {
             if (entity instanceof EntityLivingBase && !(entity instanceof EntityPlayerMP && ((EntityPlayerMP) entity).isSpectator())) {
                 ((EntityLivingBase) entity).addPotionEffect(new PotionEffect(ModEffects.heroOfTheVillage,
                         48000, Math.max(0, this.badOmenLevel - 1), false, false));
+                if (entity instanceof EntityPlayerMP) {
+                    com.exiledradio.villagerbackport.block.ModStats.award((EntityPlayerMP) entity,
+                            com.exiledradio.villagerbackport.block.ModStats.raidWin);
+                }
             }
         }
         VillagerBackport.LOGGER.info("Raid {} at {} was won by {} hero(es).", this.id, this.center, this.heroes.size());

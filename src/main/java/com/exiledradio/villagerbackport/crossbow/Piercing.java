@@ -70,7 +70,13 @@ public final class Piercing {
         double mx = this.arrow.motionX;
         double my = this.arrow.motionY;
         double mz = this.arrow.motionZ;
-        ((Arrow) this.arrow).hit(result);
+        // 1.14's LivingEntity.isDamageSourceBlocked: a piercing arrow is never stopped by a shield.
+        ShieldPass pass = ShieldPass.lower(target);
+        try {
+            ((Arrow) this.arrow).hit(result);
+        } finally {
+            pass.restore();
+        }
         // It struck home and stopped: send it on, unless that was the last target it could pass.
         if (this.arrow.isDead && this.pierced.size() <= this.level) {
             this.arrow.isDead = false;

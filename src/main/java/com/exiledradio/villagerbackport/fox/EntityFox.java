@@ -130,6 +130,9 @@ public class EntityFox extends EntityAnimal {
 
     /** Hunting chickens and rabbits; added at a priority that depends on the type. */
     private EntityAIBase landTarget;
+    /** 1.14's fish and baby turtle targets ({@code fishTargetGoal}, {@code turtleEggTargetGoal}). */
+    private EntityAIBase fishTarget;
+    private EntityAIBase turtleTarget;
     private boolean targetGoalsAdded;
 
     public EntityFox(World world) {
@@ -199,8 +202,19 @@ public class EntityFox extends EntityAnimal {
             landTarget = new net.minecraft.entity.ai.EntityAINearestAttackableTarget<EntityAnimal>(this, EntityAnimal.class,
                     10, false, false, prey -> prey instanceof EntityChicken || prey instanceof EntityRabbit);
         }
+        if (fishTarget == null) {
+            fishTarget = new net.minecraft.entity.ai.EntityAINearestAttackableTarget<net.minecraft.entity.EntityLiving>(this, net.minecraft.entity.EntityLiving.class,
+                    20, false, false, FoxPrey::isSchoolingFish);
+            turtleTarget = new net.minecraft.entity.ai.EntityAINearestAttackableTarget<net.minecraft.entity.EntityLiving>(this, net.minecraft.entity.EntityLiving.class,
+                    10, false, false, FoxPrey::isBabyTurtleOnLand);
+        }
         targetTasks.removeTask(landTarget);
-        targetTasks.addTask(getFoxType() == Type.RED ? 4 : 6, landTarget);
+        targetTasks.removeTask(fishTarget);
+        targetTasks.removeTask(turtleTarget);
+        boolean red = getFoxType() == Type.RED;
+        targetTasks.addTask(red ? 4 : 6, landTarget);
+        targetTasks.addTask(red ? 4 : 6, turtleTarget);
+        targetTasks.addTask(red ? 6 : 4, fishTarget);
         targetGoalsAdded = true;
     }
 
@@ -333,7 +347,13 @@ public class EntityFox extends EntityAnimal {
             ItemStack held = getHeldItemMainhand();
             if (canEat(held)) {
                 if (ticksSinceEaten > 600) {
+                    ItemStack eaten = held.copy();
                     ItemStack left = held.onItemUseFinish(world, this);
+                    // 1.14's LivingEntity.eat: the food's effects, on the fox as on a player, and the eat game event.
+                    FoxPrey.foodEffects(this, eaten);
+                    com.exiledradio.backportcore.gameevent.GameEvents.emit(world,
+                            com.exiledradio.backportcore.gameevent.GameEvent.EAT, getPositionVector(),
+                            com.exiledradio.backportcore.gameevent.GameEventContext.of(this));
                     if (!left.isEmpty()) {
                         setItemStackToSlot(EntityEquipmentSlot.MAINHAND, left);
                     }
@@ -495,11 +515,32 @@ public class EntityFox extends EntityAnimal {
 
     // ------------------------------------------------------------------------------ fighting
 
+    /**
+     * 1.14's {@code MobEntity.attackEntityAsMob}: the held item's Sharpness (and the like), Knockback and Fire Aspect
+     * count, as for any mob holding a weapon.
+     */
     @Override
     public boolean attackEntityAsMob(Entity target) {
-        boolean hit = target.attackEntityFrom(DamageSource.causeMobDamage(this),
-                (float) getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue());
+        float damage = (float) getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).getAttributeValue();
+        int knockback = 0;
+        if (target instanceof EntityLivingBase) {
+            damage += net.minecraft.enchantment.EnchantmentHelper.getModifierForCreature(getHeldItemMainhand(),
+                    ((EntityLivingBase) target).getCreatureAttribute());
+            knockback += net.minecraft.enchantment.EnchantmentHelper.getKnockbackModifier(this);
+        }
+        boolean hit = target.attackEntityFrom(DamageSource.causeMobDamage(this), damage);
         if (hit) {
+            if (knockback > 0 && target instanceof EntityLivingBase) {
+                ((EntityLivingBase) target).knockBack(this, knockback * 0.5F,
+                        net.minecraft.util.math.MathHelper.sin(rotationYaw * 0.017453292F),
+                        -net.minecraft.util.math.MathHelper.cos(rotationYaw * 0.017453292F));
+                motionX *= 0.6D;
+                motionZ *= 0.6D;
+            }
+            int fire = net.minecraft.enchantment.EnchantmentHelper.getFireAspectModifier(this);
+            if (fire > 0) {
+                target.setFire(fire * 4);
+            }
             applyEnchantments(this, target);
         }
         return hit;

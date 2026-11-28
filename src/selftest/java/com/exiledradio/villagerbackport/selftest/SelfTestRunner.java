@@ -41,6 +41,7 @@ public final class SelfTestRunner {
             new LanternTableSelfTest(),
             new Parity115SelfTest(),
             new Raids114SelfTest(),
+            new Parity114SelfTest(),
     };
 
     private final List<String> wanted;

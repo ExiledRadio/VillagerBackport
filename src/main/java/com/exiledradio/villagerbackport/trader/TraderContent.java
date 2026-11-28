@@ -158,6 +158,9 @@ public final class TraderContent {
             }
         }
         mob.targetTasks.addTask(priority, new HuntTrader(mob, checkSight));
+        // 1.14's TargetingConditions: an invisible trader is noticed only close up, as an invisible villager is.
+        com.exiledradio.villagerbackport.mechanics.Targeting.restrict(mob, EntityWanderingTrader.class,
+                com.exiledradio.villagerbackport.mechanics.Targeting::noticed);
     }
 
     /** A villager hunter's target task, aimed at the trader. Its own class so it can be recognized. */

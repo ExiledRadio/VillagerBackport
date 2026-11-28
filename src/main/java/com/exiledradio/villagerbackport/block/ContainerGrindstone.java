@@ -216,9 +216,25 @@ public class ContainerGrindstone extends Container {
             EnchantmentHelper.setEnchantments(kept, stripped);
         }
 
-        // An enchanted book with nothing left on it is just a book.
+        // An enchanted book with nothing left on it is just a book - keeping its name (1.14.1).
         if (stripped.getItem() == Items.ENCHANTED_BOOK && kept.isEmpty()) {
             stripped = new ItemStack(Items.BOOK, count);
+            if (stack.hasDisplayName()) {
+                stripped.setStackDisplayName(stack.getDisplayName());
+            }
+        }
+
+        // 1.14's GrindstoneContainer.removeEnchantments: the anvil's prior work is undone, all but what the curses
+        // left behind would cost.
+        stripped.setRepairCost(0);
+        for (int i = 0; i < kept.size(); i++) {
+            stripped.setRepairCost(stripped.getRepairCost() * 2 + 1);
+        }
+        if (stripped.hasTagCompound() && stripped.getRepairCost() == 0) {
+            stripped.getTagCompound().removeTag("RepairCost");
+            if (stripped.getTagCompound().isEmpty()) {
+                stripped.setTagCompound(null);
+            }
         }
 
         return stripped;

@@ -79,6 +79,17 @@ public final class Mechanics {
     /** Pre-init, both sides. */
     public static void preInit() {
         MinecraftForge.EVENT_BUS.register(new Mechanics());
+        com.exiledradio.villagerbackport.block.ModStats.register();
+        // Backport Core 1.5.0's advancement lists: 1.14's effects for How Did We Get Here? (Raid Omen is 1.21's, asked
+        // only with a 1.21 backport), and 1.14's raiders for Monster Hunter and Monsters Hunted.
+        com.exiledradio.backportcore.advancement.AllEffects.register("bad_omen", () -> com.exiledradio.villagerbackport.raid.ModEffects.badOmen);
+        com.exiledradio.backportcore.advancement.AllEffects.register("hero_of_the_village",
+                () -> com.exiledradio.villagerbackport.raid.ModEffects.heroOfTheVillage);
+        com.exiledradio.backportcore.advancement.AllEffects.register("raid_omen", () -> com.exiledradio.villagerbackport.raid.ModEffects.raidOmen);
+        com.exiledradio.backportcore.advancement.MonsterHunter.add(
+                new net.minecraft.util.ResourceLocation(com.exiledradio.villagerbackport.VillagerBackport.MOD_ID, "pillager"));
+        com.exiledradio.backportcore.advancement.MonsterHunter.add(
+                new net.minecraft.util.ResourceLocation(com.exiledradio.villagerbackport.VillagerBackport.MOD_ID, "ravager"));
         MechanicsSounds.init();
         CrouchSync.init();
         CrouchSync.register();

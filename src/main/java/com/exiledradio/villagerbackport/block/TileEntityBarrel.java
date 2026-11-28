@@ -118,7 +118,7 @@ public class TileEntityBarrel extends TileEntityLockableLoot {
 
         this.viewers++;
         if (this.viewers == 1) {
-            setOpen(true, SoundEvents.BLOCK_WOODEN_TRAPDOOR_OPEN);
+            setOpen(true, ModSounds.barrelOpen);
         }
     }
 
@@ -131,7 +131,7 @@ public class TileEntityBarrel extends TileEntityLockableLoot {
         this.viewers--;
         if (this.viewers <= 0) {
             this.viewers = 0;
-            setOpen(false, SoundEvents.BLOCK_WOODEN_TRAPDOOR_CLOSE);
+            setOpen(false, ModSounds.barrelClose);
         }
     }
 

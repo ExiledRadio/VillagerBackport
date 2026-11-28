@@ -472,6 +472,10 @@ public class EntityPanda extends EntityAnimal {
             if (!world.isRemote && getEatCounter() > 80 && rand.nextInt(20) == 1) {
                 if (getEatCounter() > 100 && isFoodOrCake(getHeldItemMainhand())) {
                     setItemStackToSlot(EntityEquipmentSlot.MAINHAND, ItemStack.EMPTY);
+                    // 1.17's eat game event (current Java's Panda.handleEating).
+                    com.exiledradio.backportcore.gameevent.GameEvents.emit(world,
+                            com.exiledradio.backportcore.gameevent.GameEvent.EAT, getPositionVector(),
+                            com.exiledradio.backportcore.gameevent.GameEventContext.of(this));
                     sit(false);
                 }
                 eat(false);

@@ -262,6 +262,8 @@ public class BlockCampfire extends Block implements ITileEntityProvider, Waterlo
                     player.capabilities.isCreativeMode ? held.copy() : held,
                     com.exiledradio.villagerbackport.ModConfig.campfire.cookTime)) {
                 player.addStat(StatList.getObjectUseStats(item));
+                com.exiledradio.villagerbackport.block.ModStats.award(player,
+                        com.exiledradio.villagerbackport.block.ModStats.campfire);
             }
             return true;
         }

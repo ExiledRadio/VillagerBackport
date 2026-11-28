@@ -111,6 +111,10 @@ public class BlockSweetBerryBush extends BlockBush implements IGrowable {
         if (age < MAX_AGE && world.getLightFromNeighbors(pos.up()) >= 9
                 && ForgeHooks.onCropsGrowPre(world, pos, state, rand.nextInt(5) == 0)) {
             world.setBlockState(pos, state.withProperty(AGE, age + 1), 2);
+            // Current Java's SweetBerryBushBlock.randomTick: growing is a block_change game event.
+            com.exiledradio.backportcore.gameevent.GameEvents.emit(world,
+                    com.exiledradio.backportcore.gameevent.GameEvent.BLOCK_CHANGE, pos,
+                    com.exiledradio.backportcore.gameevent.GameEventContext.of(world.getBlockState(pos)));
             ForgeHooks.onCropsGrowPost(world, pos, state, world.getBlockState(pos));
         }
     }

@@ -43,7 +43,7 @@ public class BlockLantern extends Block implements Waterloggable {
         super(Material.IRON);
         setHardness(3.5F);
         setResistance(3.5F);
-        setSoundType(SoundType.METAL);
+        setSoundType(ModSounds.LANTERN);
         setLightLevel(1.0F);
         setHarvestLevel("pickaxe", 0);
         setDefaultState(this.blockState.getBaseState().withProperty(HANGING, Boolean.FALSE));

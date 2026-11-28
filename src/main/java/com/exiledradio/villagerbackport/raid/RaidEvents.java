@@ -108,8 +108,8 @@ public final class RaidEvents {
             NBTTagCompound data = player.getEntityData();
             data.setLong(VillagerBackport.MOD_ID + ":" + OMEN_POS, pos.toLong());
             player.addPotionEffect(new PotionEffect(ModEffects.raidOmen, RAID_OMEN_TICKS, omen.getAmplifier(), false, true));
-        } else {
-            RaidManager.get(world).startOrExtend(pos, omen.getAmplifier() + 1);
+        } else if (RaidManager.get(world).startOrExtend(pos, omen.getAmplifier() + 1) != null) {
+            com.exiledradio.villagerbackport.block.ModStats.award(player, com.exiledradio.villagerbackport.block.ModStats.raidTrigger);
         }
     }
 
@@ -133,7 +133,10 @@ public final class RaidEvents {
                 ? BlockPos.fromLong(entity.getEntityData().getLong(key)) : new BlockPos(entity);
         entity.getEntityData().removeTag(key);
 
-        RaidManager.get(world).startOrExtend(at, effect.getAmplifier() + 1);
+        if (RaidManager.get(world).startOrExtend(at, effect.getAmplifier() + 1) != null) {
+            com.exiledradio.villagerbackport.block.ModStats.award((EntityPlayer) entity,
+                    com.exiledradio.villagerbackport.block.ModStats.raidTrigger);
+        }
     }
 
     /** The omens' own sounds, as current Java plays them when one takes hold. */

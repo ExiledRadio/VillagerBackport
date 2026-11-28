@@ -155,8 +155,45 @@ public class BlockBell extends BlockWorkstationShaped {
                                     EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
         if (!world.isRemote) {
             ring(world, pos, facing);
+            ModStats.award(player, ModStats.bellRing);
         }
         return true;
+    }
+
+    /**
+     * 1.14's {@code BellBlock.onProjectileHit}: an arrow rings the bell when it strikes it as a hand would count -
+     * {@code isProperHit}: on the side the bell swings toward, below its top 3/16, or anywhere on the bottom or top.
+     *
+     * @param shooter the player who loosed it, credited with the ring
+     * @return true if the bell rang
+     */
+    public boolean ringFromHit(World world, BlockPos pos, IBlockState state, EnumFacing side, net.minecraft.util.math.Vec3d at,
+                               @javax.annotation.Nullable EntityPlayer shooter) {
+        if (world.isRemote || !isProperHit(state, side, at.y - pos.getY())) {
+            return false;
+        }
+        ring(world, pos, side);
+        ModStats.award(shooter, ModStats.bellRing);
+        return true;
+    }
+
+    /** 1.14's {@code isProperHit}. */
+    static boolean isProperHit(IBlockState state, EnumFacing side, double y) {
+        if (side.getAxis() == EnumFacing.Axis.Y || y > 0.8124F) {
+            return false;
+        }
+        EnumFacing facing = state.getValue(FACING);
+        switch (state.getValue(ATTACHMENT)) {
+            case FLOOR:
+                return facing.getAxis() == side.getAxis();
+            case SINGLE_WALL:
+            case DOUBLE_WALL:
+                return facing.getAxis() != side.getAxis();
+            case CEILING:
+                return true;
+            default:
+                return false;
+        }
     }
 
     /**
