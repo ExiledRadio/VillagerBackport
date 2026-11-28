@@ -17,7 +17,7 @@ row says otherwise.
 | Trade (26.3) | Version | Item owner | Status |
 | --- | --- | --- | --- |
 | Farmer: wheat, potato, carrot, beetroot, bread, pumpkin, pie, apple, cookie, melon, golden carrot, glistering melon | 1.14 | vanilla | ok |
-| Farmer 4: cake | 1.14; 26.1 price | vanilla | ok: 1 emerald, 3 from 26.1 |
+| Farmer 4: cake | 1.14; 26.1 price | vanilla | ok: 1 emerald, 3 from 26.1, 1 from 26.4 |
 | Farmer 4: suspicious stew (six effects) | 1.14 | this mod (flora) | ok |
 | Fisherman 1: cod bucket | 1.14 | Update Aquatic, Future MC | ok (owner) - Update Aquatic's id added |
 | Fisherman 2: campfire | 1.14 | this mod, Future MC | ok (owner) |
@@ -34,6 +34,7 @@ row says otherwise.
 | Cleric: rotten flesh, redstone, gold, lapis, rabbit foot, glowstone, glass bottle, ender pearl, nether wart, bottle o' enchanting | 1.14 | vanilla | ok |
 | Cleric 4: turtle scute | 1.14 | Update Aquatic, Oceanic Expanse | ok (owner) - Update Aquatic's `scute` added |
 | Armorer, weaponsmith, toolsmith (incl. bell at level 2) | 1.14 | vanilla; bell this mod | ok |
+| Weaponsmith 1: enchanted iron sword | 1.14; 26.1 stock | vanilla | ok: stocked 3, 12 from 26.1, 3 from 26.4 |
 | Mason 1-2, 4-5: clay, brick, stone, chiseled stone bricks, quartz, terracotta, glazed terracotta, quartz blocks | 1.14 | vanilla | ok |
 | Mason 3: granite, andesite, diorite, polished stones | 1.14 | vanilla | ok |
 | Mason 3: dripstone block (1 emerald for 4, 16 uses) | 1.17 | Caves & Cliffs | ok (owner) - added |
@@ -77,7 +78,7 @@ where a later one changed it, the version it ends at), so a later backport adds 
 keeps the trades it already has; a new level, a new villager and a new trader take the current table. An item whose
 owner is not installed drops out as before.
 
-The rows come from the decompiled `VillagerTrades` of 1.14.4, 1.15.2, 1.16.5, 1.17.1, 1.19.2, 1.20.1, 1.21.11 and 26.3, compared:
+The rows come from the decompiled `VillagerTrades` of 1.14.4, 1.15.2, 1.16.5, 1.17.1, 1.19.2, 1.20.1, 1.21.11, 26.3 and 26.4 Pre-Release 1, compared:
 
 | From | Villagers | Wandering trader |
 | --- | --- | --- |
@@ -87,7 +88,8 @@ The rows come from the decompiled `VillagerTrades` of 1.14.4, 1.15.2, 1.16.5, 1.
 | 1.19 | - | mangrove propagule (Wild Update registers it) |
 | 1.20 | - | cherry sapling |
 | 1.21 | current Java's cartographer (`trades.modernCartographer`); books from `#tradeable` (no soul speed, swift sneak, wind burst) | the rework: buying pool (two), two specials (ice 1, gunpowder four for 1, nine logs, enchanted pickaxe, long invisibility), fish buckets 3 in the ordinary pool, vines and mushrooms in threes, lily pads in fives, eyeblossom, wildflowers, tall dry grass, pale oak sapling, pale hanging moss, pale moss block, firefly bush |
-| 26.1 | master librarian: yellow and red candles, no name tag; cake for 3; enchanted gear or books that roll nothing are not offered (with `trades.modernEnchantedTrades`) | sulfur spike (26.2); Game Drops registers the golden dandelion, name tag, poplar and shelf mushroom |
+| 26.1 | master librarian: yellow and red candles, no name tag; cake for 3; weaponsmith's iron sword stocked 12; enchanted gear or books that roll nothing are not offered (with `trades.modernEnchantedTrades`) | sulfur spike (26.2); Game Drops registers the golden dandelion, name tag, poplar and shelf mushroom |
+| 26.4 | cake for 1; weaponsmith's iron sword stocked 3; tipped arrows of Game Drops' freezing and long freezing (`#tradeable`) | Game Drops registers the ice crystal (2 emeralds) and two icicles (1), 5 uses |
 
 Fixed on the way: the trader's slime balls and glowstone cost 4 and 2 emeralds in every version (this mod had 5 and
 3), and this mod's own name tag trade is gone (no version before 26.1 had it; Game Drops adds 26.1's).

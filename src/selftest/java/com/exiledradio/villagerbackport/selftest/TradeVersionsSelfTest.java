@@ -9,12 +9,16 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.potion.PotionType;
+import net.minecraft.potion.PotionUtils;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * {@code -Pselftest=tradeversions}: the trade tables of each version, as the newest installed backport picks them
@@ -37,6 +41,7 @@ public final class TradeVersionsSelfTest implements SelfTest {
         c.eq(TradeVersion.V1_20, TradeVersion.of(GameVersion.parse("1.20.5")), "Trails & Tales' 1.20.5: 1.20's");
         c.eq(TradeVersion.V1_21, TradeVersion.of(GameVersion.parse("1.21.11")), "Tricky Trials' 1.21.11: 1.21's");
         c.eq(TradeVersion.V26, TradeVersion.of(GameVersion.parse("26.3")), "Game Drops' 26.3: 26.1's");
+        c.eq(TradeVersion.V26_4, TradeVersion.of(GameVersion.parse("26.4")), "Game Drops 1.1.0's 26.4: 26.4's");
         c.eq(TradeVersion.V1_14, TradeVersion.current(), "this mod alone (dev environment): 1.14's");
         try {
             for (TradeVersion v : TradeVersion.values()) {
@@ -61,9 +66,25 @@ public final class TradeVersionsSelfTest implements SelfTest {
                 : shelf.getItemToSell().getCount() == 3 && shelf.getItemToBuy().getCount() == 6), "librarian's bookshelf" + at);
         // Librarian 5: the name tag up to 1.21.11; 26.1's candles, none without a candle mod.
         c.eq(!v26, find(career("minecraft:librarian/librarian", 5), Items.NAME_TAG) != null, "master librarian's name tag" + at);
-        // Farmer 4: cake for 1 emerald, 3 from 26.1.
-        MerchantRecipe cake = find(career("minecraft:farmer/farmer", 4), Items.CAKE);
-        c.ok(cake != null && cake.getItemToBuy().getCount() == (v26 ? 3 : 1), "farmer's cake" + at);
+        boolean v264 = v.atLeast(TradeVersion.V26_4);
+        // Farmer 4: cake for 1 emerald, 3 from 26.1, 1 again from 26.4.
+        List<MerchantRecipe> farmer4 = career("minecraft:farmer/farmer", 4);
+        MerchantRecipe cake = find(farmer4, Items.CAKE);
+        c.ok(cake != null && cake.getItemToBuy().getCount() == (v26 && !v264 ? 3 : 1), "farmer's cake" + at);
+        c.eq(1, count(farmer4, Items.CAKE), "one cake trade in the pool" + at);
+        // Weaponsmith 1: the enchanted iron sword stocked 3, 12 from 26.1, 3 again from 26.4.
+        List<MerchantRecipe> weapon1 = career("minecraft:smith/weapon", 1);
+        MerchantRecipe sword = find(weapon1, Items.IRON_SWORD);
+        c.ok(sword != null && sword.getMaxTradeUses() == (v26 && !v264 ? 12 : 3)
+                && sword.getItemToBuy().getItem() == Items.EMERALD, "weaponsmith's iron sword stock" + at);
+        c.eq(1, count(weapon1, Items.IRON_SWORD), "one iron sword trade in the pool" + at);
+        // Fletcher 5: tipped arrows of Game Drops' freezing potions from 26.4 (its #tradeable).
+        if (FakeGameDrops.active()) {
+            Set<String> arrows = tippedArrowPotions();
+            c.eq(v264, arrows.contains("gamedropsbackport:freezing"), "freezing tipped arrows (26.4)" + at);
+            c.eq(v264, arrows.contains("gamedropsbackport:long_freezing"), "long freezing tipped arrows (26.4)" + at);
+            c.ok(arrows.contains("minecraft:slowness") && !arrows.contains("minecraft:luck"), "vanilla tipped arrows" + at);
+        }
         // Cartographer 1 (current Java's table from 1.21): paper stocked 12, 1.14's 16.
         MerchantRecipe paper = find(career("minecraft:librarian/cartographer", 1), Items.PAPER, true);
         c.ok(paper != null && paper.getMaxTradeUses() == (v21 ? 12 : 16), "cartographer's paper stock" + at);
@@ -107,6 +128,35 @@ public final class TradeVersionsSelfTest implements SelfTest {
                 MerchantRecipeList list = new MerchantRecipeList();
                 trade.addMerchantRecipe(null, list, new Random(level));
                 out.addAll(list);
+            }
+        }
+        return out;
+    }
+
+    private static int count(List<MerchantRecipe> list, Item item) {
+        int n = 0;
+        for (MerchantRecipe r : list) {
+            n += r.getItemToSell().getItem() == item ? 1 : 0;
+        }
+        return n;
+    }
+
+    /** @return the potions of the master fletcher's tipped arrows over many rolls */
+    private static Set<String> tippedArrowPotions() {
+        Set<String> out = new HashSet<String>();
+        List<EntityVillager.ITradeList> pool = ModernTrades.asCareerTrades("minecraft:farmer/fletcher").get(4);
+        for (int seed = 0; seed < 600; seed++) {
+            for (EntityVillager.ITradeList trade : pool) {
+                MerchantRecipeList list = new MerchantRecipeList();
+                trade.addMerchantRecipe(null, list, new Random(seed));
+                for (MerchantRecipe r : list) {
+                    if (r.getItemToSell().getItem() == Items.TIPPED_ARROW) {
+                        PotionType type = PotionUtils.getPotionFromItem(r.getItemToSell());
+                        if (type.getRegistryName() != null) {
+                            out.add(type.getRegistryName().toString());
+                        }
+                    }
+                }
             }
         }
         return out;

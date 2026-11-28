@@ -72,7 +72,7 @@ public final class VillagerBabies {
                 return ModConfig.display.useModernVillagerSkins && VillagerSkin.dressesAsVanilla(villager);
             }
         };
-        render.addLayer(new BabyHeadLayer(model, -0.1171875F, -0.07421875F, 1.0F));
+        render.addLayer(new BabyHeadLayer(model, -0.1171875F, -0.07421875F, 1.0F, 0.85F));
         render.addLayer(new OverlayLayer<EntityVillager>(render, model, new OverlayLayer.Overlay<EntityVillager>() {
             @Override
             public ResourceLocation texture(EntityVillager villager) {

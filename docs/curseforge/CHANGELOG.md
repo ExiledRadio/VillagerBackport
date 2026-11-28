@@ -27,6 +27,10 @@
 *   **An invisible wandering trader** is noticed by mobs only close up, as an invisible villager is.
 *   **How Did We Get Here? asks for Bad Omen and Hero of the Village** (and Raid Omen with a 1.21 backport), and **Monster Hunter and Monsters Hunted count pillagers and ravagers**, as in 1.14. Needs Backport Core 1.5.0.
 *   **1.14's statistics**: blast furnace, smoker, lectern, campfire, cartography table, loom, stonecutter, grindstone and anvil interactions, bells rung, and raids triggered and won.
+*   **26.4's trades, with Game Drops Backport 1.1.0** (Deep Freeze): the farmer's cake costs 1 emerald again, the weaponsmith's enchanted iron sword has 3 uses, and the master fletcher sells tipped arrows of Freezing and long Freezing.
+*   **With Game Drops 1.0.x (26.1 to 26.3), the weaponsmith's iron sword has 12 uses**, as in those versions. It had 3.
+*   Older backports keep their own trades.
+*   With a 26.4 backport, blocks and heads worn by baby villagers are drawn smaller, as in 26.4.
 
 Needs Backport Core 1.5.0 or newer.
 
