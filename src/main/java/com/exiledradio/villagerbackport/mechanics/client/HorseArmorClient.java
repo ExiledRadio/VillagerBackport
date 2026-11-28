@@ -11,7 +11,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 
 import javax.annotation.Nullable;
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.Map;
 
 /**
@@ -28,7 +28,9 @@ import java.util.Map;
 public final class HorseArmorClient {
 
     private static final String TEXTURE_NAME = "field_188586_e";
-    private static final Map<HorseArmorType, ResourceLocation> TEXTURES = new EnumMap<HorseArmorType, ResourceLocation>(HorseArmorType.class);
+    // Not an EnumMap: leather horse armor is added to HorseArmorType after this class loads, and an EnumMap sized for
+    // the four vanilla types throws on a fifth (the render error spammed on every leather-armored horse).
+    private static final Map<HorseArmorType, ResourceLocation> TEXTURES = new HashMap<HorseArmorType, ResourceLocation>();
     private static boolean active;
 
     private HorseArmorClient() {

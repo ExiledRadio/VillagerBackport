@@ -1,6 +1,7 @@
 # 2.8.0
 
 *   Fixed: villagers did not flash red when hit.
+*   Fixed: a horse in leather horse armor logged a render error every frame and its armor could go undrawn.
 *   **The doPatrolSpawning game rule**, as in 1.15: on by default, and off stops pillager patrols spawning. doTraderSpawning was already there.
 *   **With Buzzy Bees Backport or Nether Update Backport, the librarian sells one bookshelf for 9 emeralds**, as 1.15 did. With Village & Pillage alone it's still three for 6, as in 1.14.
 *   **Dark prismarine is crafted with black dye**, as since 1.15: eight prismarine shards around black dye, so wither rose dye works too. An ink sac no longer goes in directly, as in current Java; craft it into black dye first.
