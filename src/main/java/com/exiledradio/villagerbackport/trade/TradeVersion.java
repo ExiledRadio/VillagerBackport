@@ -10,20 +10,21 @@ import javax.annotation.Nullable;
  * ({@link Presentation#installedNewest()}, whatever the look settings).
  *
  * <ul>
- *   <li>{@link #V1_14}: this mod alone (and Update Aquatic, Buzzy Bees, Nether Update: 1.15 and 1.16 changed no
- *       trade).</li>
+ *   <li>{@link #V1_14}: this mod alone (and Update Aquatic).</li>
+ *   <li>{@link #V1_15}: Buzzy Bees and Nether Update (1.15 to 1.16; 1.16 changed no trade).</li>
  *   <li>{@link #V1_17}: Caves &amp; Cliffs (1.17 to 1.18).</li>
  *   <li>{@link #V1_19}: Wild Update.</li>
  *   <li>{@link #V1_20}: Trails &amp; Tales.</li>
  *   <li>{@link #V1_21}: Tricky Trials (1.21 to 1.21.11).</li>
  *   <li>{@link #V26}: Game Drops (26.1 to 26.3).</li>
  * </ul>
- * Each table is the previous one with that version's changes (decompiled {@code VillagerTrades} of 1.14.4, 1.17.1,
+ * Each table is the previous one with that version's changes (decompiled {@code VillagerTrades} of 1.14.4, 1.15.2, 1.16.5, 1.17.1,
  * 1.19.2, 1.20.1, 1.21.11 and 26.3, compared): a later backport adds a constant and its rows. A villager keeps the
  * trades it already has; a new level, a new villager and a new trader take the current table.
  */
 public enum TradeVersion {
     V1_14("1.14"),
+    V1_15("1.15"),
     V1_17("1.17"),
     V1_19("1.19"),
     V1_20("1.20"),

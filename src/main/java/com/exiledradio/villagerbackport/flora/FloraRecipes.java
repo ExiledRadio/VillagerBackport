@@ -7,6 +7,9 @@ import net.minecraft.init.Items;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
+import net.minecraft.item.crafting.Ingredient;
+import net.minecraft.item.crafting.ShapedRecipes;
+import net.minecraft.util.NonNullList;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
@@ -23,6 +26,12 @@ import net.minecraftforge.registries.IForgeRegistry;
  * dye itself, and a recipe turning white dye into white dye is a loop JEI would list forever.
  *
  * <p>Nothing turns the new dyes back into bone meal or the others, as in 1.14.
+ *
+ * <h2>Dark prismarine</h2>
+ * 1.15 (1.15-pre1) made it eight prismarine shards around black dye, and current Java still does; the ink sac
+ * no longer goes in directly. Vanilla's own recipe is edited in place, its ink sac slot becoming black dye, so
+ * it keeps its name and the advancement that unlocks it. An ink sac is one craft from black dye, and a wither
+ * rose's dye works too.
  *
  * <h2>Suspicious stew</h2>
  * One shapeless recipe per flower - bowl, red mushroom, brown mushroom and the flower - each with
@@ -52,6 +61,7 @@ final class FloraRecipes {
         dye(registry, "blue_dye_from_lapis_lazuli", new ItemStack(Items.DYE, 1, EnumDyeColor.BLUE.getDyeDamage()),
                 FloraContent.blueDye);
         dye(registry, "blue_dye_from_cornflower", new ItemStack(FloraContent.cornflower), FloraContent.blueDye);
+        darkPrismarine(registry);
 
         int index = 0;
         for (StewEffects.Entry entry : StewEffects.table()) {
@@ -73,6 +83,24 @@ final class FloraRecipes {
                 .setRegistryName(new ResourceLocation(VillagerBackport.MOD_ID, "leather_horse_armor_dyeing")));
         registry.register(new ModernDyeRecipe()
                 .setRegistryName(new ResourceLocation(VillagerBackport.MOD_ID, "modern_dyes")));
+    }
+
+    /** Vanilla's dark prismarine recipe, its ink sac slot black dye instead (1.15). */
+    static final ResourceLocation DARK_PRISMARINE = new ResourceLocation("minecraft", "dark_prismarine");
+
+    private static void darkPrismarine(IForgeRegistry<IRecipe> registry) {
+        IRecipe recipe = registry.getValue(DARK_PRISMARINE);
+        if (!(recipe instanceof ShapedRecipes)) {
+            VillagerBackport.LOGGER.warn("{} is not vanilla's recipe; left as it is.", DARK_PRISMARINE);
+            return;
+        }
+        ItemStack inkSac = new ItemStack(Items.DYE, 1, EnumDyeColor.BLACK.getDyeDamage());
+        NonNullList<Ingredient> slots = ((ShapedRecipes) recipe).recipeItems;
+        for (int i = 0; i < slots.size(); i++) {
+            if (slots.get(i) != Ingredient.EMPTY && slots.get(i).apply(inkSac)) {
+                slots.set(i, Ingredient.fromItem(FloraContent.blackDye));
+            }
+        }
     }
 
     private static void dye(IForgeRegistry<IRecipe> registry, String name, ItemStack from, ItemModernDye to) {

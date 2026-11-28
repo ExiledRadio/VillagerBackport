@@ -1,3 +1,11 @@
+# 2.7.8
+
+*   **The doPatrolSpawning game rule**, as in 1.15: on by default, and off stops pillager patrols spawning. doTraderSpawning was already there.
+*   **With Buzzy Bees Backport or Nether Update Backport, the librarian sells one bookshelf for 9 emeralds**, as 1.15 did. With Village & Pillage alone it's still three for 6, as in 1.14.
+*   **Dark prismarine is crafted with black dye**, as since 1.15: eight prismarine shards around black dye, so wither rose dye works too. An ink sac no longer goes in directly, as in current Java; craft it into black dye first.
+
+Needs Backport Core 1.4.9 or newer.
+
 # 2.7.7
 
 *   **Fixed: a crash ("Ticking player", "Stack can not be invalid!") when a mod adds a furnace recipe with an empty input.** The blast furnace and smoker recipe books skip such recipes now.

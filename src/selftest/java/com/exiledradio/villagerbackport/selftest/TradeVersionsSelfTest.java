@@ -29,7 +29,9 @@ public final class TradeVersionsSelfTest implements SelfTest {
 
     @Override
     public void run(Check c) {
-        c.eq(TradeVersion.V1_14, TradeVersion.of(GameVersion.parse("1.16.4")), "Nether Update's 1.16.4: 1.14's tables");
+        c.eq(TradeVersion.V1_14, TradeVersion.of(GameVersion.parse("1.14.4")), "Update Aquatic or this mod: 1.14's tables");
+        c.eq(TradeVersion.V1_15, TradeVersion.of(GameVersion.parse("1.15.2")), "Buzzy Bees' 1.15.2: 1.15's");
+        c.eq(TradeVersion.V1_15, TradeVersion.of(GameVersion.parse("1.16.4")), "Nether Update's 1.16.4: 1.15's (1.16 changed no trade)");
         c.eq(TradeVersion.V1_17, TradeVersion.of(GameVersion.parse("1.18.2")), "Caves & Cliffs' 1.18.2: 1.17's");
         c.eq(TradeVersion.V1_19, TradeVersion.of(GameVersion.parse("1.19.4")), "Wild Update's 1.19.4: 1.19's");
         c.eq(TradeVersion.V1_20, TradeVersion.of(GameVersion.parse("1.20.5")), "Trails & Tales' 1.20.5: 1.20's");
@@ -48,13 +50,14 @@ public final class TradeVersionsSelfTest implements SelfTest {
 
     private static void check(Check c, TradeVersion v) {
         String at = " (" + v + ")";
+        boolean v15 = v.atLeast(TradeVersion.V1_15);
         boolean v17 = v.atLeast(TradeVersion.V1_17);
         boolean v21 = v.atLeast(TradeVersion.V1_21);
         boolean v26 = v.atLeast(TradeVersion.V26);
 
-        // Librarian 1: 1.14's three bookshelves for 6 emeralds; 1.17's one for 9.
+        // Librarian 1: 1.14's three bookshelves for 6 emeralds; 1.15's (19w45a) one for 9, 12 uses either way.
         MerchantRecipe shelf = find(career("minecraft:librarian/librarian", 1), Item.getItemFromBlock(Blocks.BOOKSHELF));
-        c.ok(shelf != null && (v17 ? shelf.getItemToSell().getCount() == 1 && shelf.getItemToBuy().getCount() == 9
+        c.ok(shelf != null && shelf.getMaxTradeUses() == 12 && (v15 ? shelf.getItemToSell().getCount() == 1 && shelf.getItemToBuy().getCount() == 9
                 : shelf.getItemToSell().getCount() == 3 && shelf.getItemToBuy().getCount() == 6), "librarian's bookshelf" + at);
         // Librarian 5: the name tag up to 1.21.11; 26.1's candles, none without a candle mod.
         c.eq(!v26, find(career("minecraft:librarian/librarian", 5), Items.NAME_TAG) != null, "master librarian's name tag" + at);

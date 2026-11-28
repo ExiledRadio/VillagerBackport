@@ -40,8 +40,8 @@ import java.util.Random;
  * like every other piece of enchanted gear.
  *
  * <h2>Versions</h2>
- * Rows carry the version they belong to ({@link TradeVersion}, the newest installed backport's): 1.17's bookshelf
- * price and the mason's dripstone, 1.21's cartographer, 26.1's master librarian candles and cake price. Enchanted
+ * Rows carry the version they belong to ({@link TradeVersion}, the newest installed backport's): 1.15's bookshelf
+ * price (19w45a), 1.17's mason's dripstone, 1.21's cartographer, 26.1's master librarian candles and cake price. Enchanted
  * books and gear follow the version too ({@link EnchantedTrades}).
  *
  * <h2>Picking</h2>
@@ -264,8 +264,8 @@ public final class ModernTrades {
 
         table("minecraft:librarian", "librarian",
                 level(buy(Items.PAPER, 24, 16), enchantedBook(),
-                        between(TradeVersion.V1_14, TradeVersion.V1_17, sell(new ItemStack(Blocks.BOOKSHELF), 6, 3, STOCK)),
-                        from(TradeVersion.V1_17, sell(new ItemStack(Blocks.BOOKSHELF), 9, 1, STOCK))),
+                        between(TradeVersion.V1_14, TradeVersion.V1_15, sell(new ItemStack(Blocks.BOOKSHELF), 6, 3, STOCK)),
+                        from(TradeVersion.V1_15, sell(new ItemStack(Blocks.BOOKSHELF), 9, 1, STOCK))),
                 level(buy(Items.BOOK, 4, 12), enchantedBook(), optionalSell(1, 1, STOCK, "villagerbackport:lantern", "futuremc:lantern")),
                 level(buy(dye(EnumDyeColor.BLACK, 5), 12), enchantedBook(), sell(new ItemStack(Blocks.GLASS), 1, 4, STOCK)),
                 level(buy(Items.WRITABLE_BOOK, 2, 12), enchantedBook(), sell(Items.CLOCK, 5, 1, STOCK),

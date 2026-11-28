@@ -39,6 +39,7 @@ public final class SelfTestRunner {
             new LittleMaidSelfTest(),
             new CookingBooksSelfTest(),
             new LanternTableSelfTest(),
+            new Parity115SelfTest(),
     };
 
     private final List<String> wanted;

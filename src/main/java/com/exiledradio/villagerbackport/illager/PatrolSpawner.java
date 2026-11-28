@@ -7,10 +7,12 @@ import com.exiledradio.villagerbackport.raid.Raids;
 import net.minecraft.block.BlockLeaves;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.biome.Biome;
 import net.minecraftforge.common.BiomeDictionary;
+import net.minecraftforge.event.world.WorldEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
 
@@ -25,10 +27,31 @@ import java.util.Random;
  * chance in five; 24 to 48 blocks from a random player who is not in a village; never on mushroom
  * islands; one pillager more for each step of local difficulty, scattered a few blocks about the
  * captain. Overworld only, and only with this mod's raids.
+ *
+ * <p>1.15's {@code doPatrolSpawning} game rule (added to every world, on by default): off, no patrol spawns and the
+ * timer stands still, as in 1.15.2's {@code PatrolSpawner.tick}.
  */
 public final class PatrolSpawner {
 
+    /** 1.15's game rule: false stops patrols spawning. */
+    public static final String GAME_RULE = "doPatrolSpawning";
+
     private int cooldown;
+
+    @SubscribeEvent
+    public void onWorldLoad(WorldEvent.Load event) {
+        if (!event.getWorld().isRemote) {
+            GameRules rules = event.getWorld().getGameRules();
+            if (!rules.hasRule(GAME_RULE)) {
+                rules.addGameRule(GAME_RULE, "true", GameRules.ValueType.BOOLEAN_VALUE);
+            }
+        }
+    }
+
+    /** @return whether the world's rules let patrols spawn: doMobSpawning and doPatrolSpawning */
+    public static boolean allowedBy(GameRules rules) {
+        return rules.getBoolean("doMobSpawning") && (!rules.hasRule(GAME_RULE) || rules.getBoolean(GAME_RULE));
+    }
 
     @SubscribeEvent
     public void onWorldTick(TickEvent.WorldTickEvent event) {
@@ -41,7 +64,7 @@ public final class PatrolSpawner {
         }
         WorldServer world = (WorldServer) event.world;
         if (world.getDifficulty() == net.minecraft.world.EnumDifficulty.PEACEFUL
-                || !world.getGameRules().getBoolean("doMobSpawning")) {
+                || !allowedBy(world.getGameRules())) {
             return;
         }
         tick(world);

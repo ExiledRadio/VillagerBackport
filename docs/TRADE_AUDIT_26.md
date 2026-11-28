@@ -77,12 +77,13 @@ where a later one changed it, the version it ends at), so a later backport adds 
 keeps the trades it already has; a new level, a new villager and a new trader take the current table. An item whose
 owner is not installed drops out as before.
 
-The rows come from the decompiled `VillagerTrades` of 1.14.4, 1.17.1, 1.19.2, 1.20.1, 1.21.11 and 26.3, compared:
+The rows come from the decompiled `VillagerTrades` of 1.14.4, 1.15.2, 1.16.5, 1.17.1, 1.19.2, 1.20.1, 1.21.11 and 26.3, compared:
 
 | From | Villagers | Wandering trader |
 | --- | --- | --- |
 | 1.14 | 1.14.4's tables: three bookshelves for 6 emeralds, 1.14's cartographer, the master librarian's name tag, cake for 1 | five ordinary and one special; special: fish buckets (5), packed ice (3), blue ice, gunpowder (1), podzol; vines, mushrooms one for an emerald, lily pads two |
-| 1.17 | one bookshelf for 9; mason 3 dripstone block | small dripleaf, rooted dirt, moss block (pointed dripstone: Caves & Cliffs registers it) |
+| 1.15 | one bookshelf for 9 (19w45a; 1.16 changed nothing) | - |
+| 1.17 | mason 3 dripstone block | small dripleaf, rooted dirt, moss block (pointed dripstone: Caves & Cliffs registers it) |
 | 1.19 | - | mangrove propagule (Wild Update registers it) |
 | 1.20 | - | cherry sapling |
 | 1.21 | current Java's cartographer (`trades.modernCartographer`); books from `#tradeable` (no soul speed, swift sneak, wind burst) | the rework: buying pool (two), two specials (ice 1, gunpowder four for 1, nine logs, enchanted pickaxe, long invisibility), fish buckets 3 in the ordinary pool, vines and mushrooms in threes, lily pads in fives, eyeblossom, wildflowers, tall dry grass, pale oak sapling, pale hanging moss, pale moss block, firefly bush |
