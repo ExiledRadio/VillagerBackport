@@ -49,6 +49,10 @@ import javax.annotation.Nullable;
  * 1.14. With this mod's crossbow those are its real enchantments, and so is anything else the
  * crossbow has (Piercing, from a difficult spawn); another mod's crossbow knows nothing of this mod's
  * enchantments, so for one of those the raid's are kept on the pillager itself.
+ *
+ * <p>As in 1.14: a pillager holding firework rockets in its off hand fires one of them (three with multishot) in
+ * place of its bolts, and every shot wears its crossbow, 1 a bolt and 3 a rocket, until it breaks and the pillager
+ * has nothing to shoot with. One that spawns on its own, at an outpost say, is a captain 6% of the time.
  */
 public class EntityPillager extends AbstractIllager implements IRangedAttackMob, Celebrates {
 
@@ -68,6 +72,12 @@ public class EntityPillager extends AbstractIllager implements IRangedAttackMob,
     private net.minecraft.util.math.BlockPos patrolTarget;
     private boolean patrolLeader;
     private boolean patrolling;
+
+    /** Set before {@link #onInitialSpawn} for a patrol's or a raid's pillager: 1.14's PATROL and EVENT spawns. */
+    private boolean eventSpawn;
+
+    /** 1.14's {@code PatrollerEntity}: a pillager spawned any other way is a captain 6% of the time. */
+    private static final float CAPTAIN_CHANCE = 0.06F;
 
     public EntityPillager(World world) {
         super(world);
@@ -159,7 +169,18 @@ public class EntityPillager extends AbstractIllager implements IRangedAttackMob,
         IEntityLivingData result = super.onInitialSpawn(difficulty, data);
         setEquipmentBasedOnDifficulty(difficulty);
         setEnchantmentBasedOnDifficulty(difficulty);
+        if (!this.eventSpawn && this.rand.nextFloat() < CAPTAIN_CHANCE) {
+            becomeCaptain();
+        }
         return result;
+    }
+
+    /**
+     * Marks this pillager as a patrol's or a raid's, before {@link #onInitialSpawn}: those never roll for a
+     * captain there (the patrol and the raid pick their own).
+     */
+    public void markEventSpawn() {
+        this.eventSpawn = true;
     }
 
     @Override
@@ -216,36 +237,51 @@ public class EntityPillager extends AbstractIllager implements IRangedAttackMob,
 
         float inaccuracy = 14 - this.world.getDifficulty().getId() * 4;
         float[] angles = multishot() ? new float[]{0.0F, -10.0F, 10.0F} : new float[]{0.0F};
+        // 1.14's mob ammunition: rockets from the off hand, one used per load, else bolts that never run out.
+        ItemStack offhand = getHeldItemOffhand();
+        ItemStack rocket = offhand.getItem() == Items.FIREWORKS && CrossbowContent.enabled()
+                ? offhand.splitStack(1) : ItemStack.EMPTY;
         for (float angle : angles) {
-            shoot(target, angle, inaccuracy);
+            shoot(target, angle, inaccuracy, rocket);
+            // 1.14's CrossbowItem.shootProjectile: each projectile wears the crossbow, a rocket by three.
+            ItemStack crossbow = getHeldItemMainhand();
+            if (crossbow.isItemStackDamageable()) {
+                crossbow.damageItem(rocket.isEmpty() ? 1 : 3, this);
+            }
         }
 
         playSound(ModSounds.crossbowShoot, 1.0F, 1.0F / (getRNG().nextFloat() * 0.4F + 0.8F));
         this.idleTime = 0;
     }
 
-    private void shoot(EntityLivingBase target, float angle, float inaccuracy) {
-        // This mod's crossbow makes the arrow, so its Piercing goes with it.
-        EntityArrow arrow = CrossbowContent.crossbow != null && getHeldItemMainhand().getItem() == CrossbowContent.crossbow
-                ? ItemCrossbow.arrow(this.world, this, getHeldItemMainhand(), new ItemStack(Items.ARROW))
-                : new EntityTippedArrow(this.world, this);
-        arrow.setIsCritical(true);
+    private void shoot(EntityLivingBase target, float angle, float inaccuracy, ItemStack rocket) {
+        Entity projectile;
+        if (!rocket.isEmpty()) {
+            projectile = new com.exiledradio.villagerbackport.crossbow.EntityCrossbowFirework(this.world, rocket, this);
+        } else {
+            // This mod's crossbow makes the arrow, so its Piercing goes with it.
+            EntityArrow arrow = CrossbowContent.crossbow != null && getHeldItemMainhand().getItem() == CrossbowContent.crossbow
+                    ? ItemCrossbow.arrow(this.world, this, getHeldItemMainhand(), new ItemStack(Items.ARROW))
+                    : new EntityTippedArrow(this.world, this);
+            arrow.setIsCritical(true);
+            if (angle != 0.0F) {
+                arrow.pickupStatus = EntityArrow.PickupStatus.CREATIVE_ONLY;
+            }
+            projectile = arrow;
+        }
 
         double dx = target.posX - this.posX;
         double dz = target.posZ - this.posZ;
         double horizontal = MathHelper.sqrt(dx * dx + dz * dz);
-        double dy = target.getEntityBoundingBox().minY + target.height / 3.0F - arrow.posY + horizontal * 0.2D;
+        double dy = target.getEntityBoundingBox().minY + target.height / 3.0F - projectile.posY + horizontal * 0.2D;
 
         // Multishot's side bolts, turned about the vertical as 1.14's crossbow spreads them.
         double radians = Math.toRadians(angle);
         double rx = dx * Math.cos(radians) - dz * Math.sin(radians);
         double rz = dx * Math.sin(radians) + dz * Math.cos(radians);
 
-        arrow.shoot(rx, dy, rz, 1.6F, inaccuracy);
-        if (angle != 0.0F) {
-            arrow.pickupStatus = EntityArrow.PickupStatus.CREATIVE_ONLY;
-        }
-        this.world.spawnEntity(arrow);
+        ((net.minecraft.entity.IProjectile) projectile).shoot(rx, dy, rz, 1.6F, inaccuracy);
+        this.world.spawnEntity(projectile);
     }
 
     @Override
@@ -290,6 +326,16 @@ public class EntityPillager extends AbstractIllager implements IRangedAttackMob,
         setItemStackToSlot(EntityEquipmentSlot.HEAD, com.exiledradio.villagerbackport.raid.OminousBanner.create());
         setDropChance(EntityEquipmentSlot.HEAD, 2.0F);
         resetPatrolTarget();
+    }
+
+    /**
+     * 1.14's captain away from a patrol: the ominous banner on its head, always dropped, and nowhere to go. Killing
+     * one gives Bad Omen as any captain does.
+     */
+    public void becomeCaptain() {
+        this.patrolLeader = true;
+        setItemStackToSlot(EntityEquipmentSlot.HEAD, com.exiledradio.villagerbackport.raid.OminousBanner.create());
+        setDropChance(EntityEquipmentSlot.HEAD, 2.0F);
     }
 
     public void joinPatrol() {

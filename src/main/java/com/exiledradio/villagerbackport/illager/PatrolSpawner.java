@@ -148,6 +148,7 @@ public final class PatrolSpawner {
         if (!pillager.getCanSpawnHere() || !pillager.isNotColliding()) {
             return false;
         }
+        pillager.markEventSpawn();
         pillager.onInitialSpawn(world.getDifficultyForLocation(pos), null);
         if (leader) {
             pillager.becomePatrolLeader();

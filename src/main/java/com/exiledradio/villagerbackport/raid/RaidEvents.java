@@ -196,6 +196,33 @@ public final class RaidEvents {
         }
     }
 
+    /**
+     * 1.14's {@code WitchEntity.performRangedAttack}: a witch throwing at a raider throws healing if it is down to 4
+     * health or less, regeneration otherwise, and then lets it go. 1.12.2's witch throws harm at whatever it targets,
+     * so the potion is changed as it leaves her hand. Raid witches pick raiders out with
+     * {@link RaiderGoals.HealRaiders}.
+     */
+    @SubscribeEvent
+    public void onPotionThrown(EntityJoinWorldEvent event) {
+        if (!(event.getWorld() instanceof WorldServer) || !(event.getEntity() instanceof net.minecraft.entity.projectile.EntityPotion)
+                || !Raids.usingOwnRaids()) {
+            return;
+        }
+        net.minecraft.entity.projectile.EntityPotion potion = (net.minecraft.entity.projectile.EntityPotion) event.getEntity();
+        if (!(potion.getThrower() instanceof net.minecraft.entity.monster.EntityWitch)) {
+            return;
+        }
+        net.minecraft.entity.monster.EntityWitch witch = (net.minecraft.entity.monster.EntityWitch) potion.getThrower();
+        EntityLivingBase target = witch.getAttackTarget();
+        if (target == null || target instanceof net.minecraft.entity.monster.EntityWitch || !Raids.isRaider(target)) {
+            return;
+        }
+        potion.setItem(net.minecraft.potion.PotionUtils.addPotionToItemStack(
+                new net.minecraft.item.ItemStack(net.minecraft.init.Items.SPLASH_POTION),
+                target.getHealth() <= 4.0F ? net.minecraft.init.PotionTypes.HEALING : net.minecraft.init.PotionTypes.REGENERATION));
+        witch.setAttackTarget(null);
+    }
+
     @SubscribeEvent
     public void onJoinWorld(EntityJoinWorldEvent event) {
         if (event.getWorld() instanceof WorldServer && event.getEntity() instanceof EntityLiving

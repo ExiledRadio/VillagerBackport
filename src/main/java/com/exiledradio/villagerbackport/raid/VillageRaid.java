@@ -501,6 +501,10 @@ public final class VillageRaid implements RaidView.Raid {
         members.add(raider);
         RaiderData.join(raider, this.id, wave);
         RaiderGoals.attach(raider);
+        // A captain reloaded mid-raid is its wave's leader again, so nobody takes a banner it still wears.
+        if (RaiderData.isLeader(raider)) {
+            this.leaders.put(wave, raider);
+        }
 
         if (countHealth) {
             this.totalHealth += raider.getHealth();
@@ -528,6 +532,27 @@ public final class VillageRaid implements RaidView.Raid {
 
     void removeLeader(int wave) {
         this.leaders.remove(wave);
+    }
+
+    /** @return the wave's captain, or null */
+    @Nullable
+    EntityLiving leaderOf(int wave) {
+        return this.leaders.get(wave);
+    }
+
+    /** 1.14's {@code Raider.pickUpItem}: a raider who picked up the ominous banner is its wave's captain. */
+    void takeBanner(int wave, EntityLiving raider) {
+        setLeader(wave, raider);
+        if (raider instanceof com.exiledradio.villagerbackport.illager.EntityPillager) {
+            ((com.exiledradio.villagerbackport.illager.EntityPillager) raider).becomeCaptain();
+        }
+        RaidManager.get(this.world).markDirty();
+    }
+
+    /** 1.14's {@code canBeLeader}: every raider but witches and ravagers. */
+    static boolean canLead(EntityLiving raider) {
+        String path = pathOf(raider);
+        return !path.contains("witch") && !path.contains("ravager");
     }
 
     /**
@@ -661,6 +686,9 @@ public final class VillageRaid implements RaidView.Raid {
 
     private void spawn(int wave, EntityLiving raider, BlockPos at, DifficultyInstance difficulty) {
         raider.setPosition(at.getX() + 0.5D, at.getY() + 1.0D, at.getZ() + 0.5D);
+        if (raider instanceof com.exiledradio.villagerbackport.illager.EntityPillager) {
+            ((com.exiledradio.villagerbackport.illager.EntityPillager) raider).markEventSpawn();
+        }
         raider.onInitialSpawn(difficulty, null);
         applyWaveBonus(raider, wave);
         raider.onGround = true;

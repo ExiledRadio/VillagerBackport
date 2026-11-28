@@ -5,7 +5,12 @@ import com.exiledradio.villagerbackport.job.WorkstationIndex;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.ai.EntityAIBase;
+import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
 import net.minecraft.entity.ai.EntityAITasks;
+import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.monster.EntityWitch;
+import net.minecraft.inventory.EntityEquipmentSlot;
+import net.minecraft.item.ItemStack;
 import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
@@ -23,6 +28,8 @@ import java.util.List;
  *   <li>{@link MoveTowardsRaid} - head for the village until inside it (priority 3).</li>
  *   <li>{@link InvadeHome} - then go from bed to bed looking for villagers (priority 4).</li>
  *   <li>{@link CelebrateLoss} - after a defeat for the village, jump about cheering (priority 5).</li>
+ *   <li>{@link ObtainBanner} - with the wave's captain dead, fetch its ominous banner and lead (priority 1).</li>
+ *   <li>{@link HealRaiders} - a witch's: now and then throw a helpful potion at a raider (target, priority 1).</li>
  * </ul>
  *
  * <p>All three stand idle for a mob that is not in a raid, so adding them once and leaving them is
@@ -43,6 +50,25 @@ public final class RaiderGoals {
         creature.tasks.addTask(3, new MoveTowardsRaid(creature));
         creature.tasks.addTask(4, new InvadeHome(creature));
         creature.tasks.addTask(5, new CelebrateLoss(creature));
+        creature.tasks.addTask(1, new ObtainBanner(creature));
+        if (creature instanceof EntityWitch) {
+            healRaiders((EntityWitch) creature);
+        }
+    }
+
+    /**
+     * 1.14's witch targets: {@code NearestHealableRaiderTargetGoal} ahead of the player target, which waits while
+     * the heal's cooldown runs.
+     */
+    private static void healRaiders(EntityWitch witch) {
+        HealRaiders heal = new HealRaiders(witch);
+        for (EntityAITasks.EntityAITaskEntry entry : new ArrayList<EntityAITasks.EntityAITaskEntry>(witch.targetTasks.taskEntries)) {
+            if (entry.action instanceof EntityAINearestAttackableTarget) {
+                witch.targetTasks.removeTask(entry.action);
+                witch.targetTasks.addTask(entry.priority, new UnlessHealing(entry.action, heal));
+            }
+        }
+        witch.targetTasks.addTask(1, heal);
     }
 
     /**
@@ -211,6 +237,180 @@ public final class RaiderGoals {
                 }
             }
             return beds.isEmpty() ? null : beds.get(this.raider.getRNG().nextInt(beds.size()));
+        }
+    }
+
+    /**
+     * 1.14's {@code ObtainRaidLeaderBannerGoal}: while its wave has no living captain, a raider that can lead walks to
+     * an ominous banner lying within 16 blocks (8 up or down), picks it up and is the wave's captain.
+     */
+    static final class ObtainBanner extends EntityAIBase {
+        private final EntityCreature raider;
+        @Nullable
+        private EntityItem banner;
+
+        ObtainBanner(EntityCreature raider) {
+            this.raider = raider;
+            setMutexBits(1);
+        }
+
+        @Override
+        public boolean shouldExecute() {
+            VillageRaid raid = wanting();
+            if (raid == null) {
+                return false;
+            }
+            List<EntityItem> items = this.raider.world.getEntitiesWithinAABB(EntityItem.class,
+                    this.raider.getEntityBoundingBox().grow(16.0D, 8.0D, 16.0D), RaiderGoals::isLooseBanner);
+            if (items.isEmpty()) {
+                return false;
+            }
+            this.banner = items.get(0);
+            return this.raider.getNavigator().tryMoveToXYZ(this.banner.posX, this.banner.posY, this.banner.posZ, 1.15D);
+        }
+
+        @Override
+        public boolean shouldContinueExecuting() {
+            return this.banner != null && isLooseBanner(this.banner) && wanting() != null && !this.raider.getNavigator().noPath();
+        }
+
+        @Override
+        public void resetTask() {
+            this.banner = null;
+        }
+
+        @Override
+        public void updateTask() {
+            if (this.banner != null && this.raider.getDistanceSq(this.banner) <= 2.0D) {
+                List<EntityItem> near = this.raider.world.getEntitiesWithinAABB(EntityItem.class,
+                        this.raider.getEntityBoundingBox().grow(4.0D), RaiderGoals::isLooseBanner);
+                if (!near.isEmpty()) {
+                    pickUp(this.raider, near.get(0));
+                }
+            }
+        }
+
+        /** @return the raider's raid when it can take up the banner, or null */
+        @Nullable
+        private VillageRaid wanting() {
+            VillageRaid raid = raidOf(this.raider);
+            if (raid == null || !raid.isActive() || raid.isOver() || !VillageRaid.canLead(this.raider)
+                    || OminousBanner.isOminous(this.raider.getItemStackFromSlot(EntityEquipmentSlot.HEAD))) {
+                return null;
+            }
+            EntityLiving leader = raid.leaderOf(RaiderData.wave(this.raider));
+            return leader == null || !leader.isEntityAlive() ? raid : null;
+        }
+    }
+
+    /** 1.14's {@code ALLOWED_ITEMS}: an ominous banner on the ground that can be picked up. */
+    static boolean isLooseBanner(@Nullable EntityItem item) {
+        return item != null && item.isEntityAlive() && !item.cannotPickup() && OminousBanner.isOminous(item.getItem());
+    }
+
+    /** 1.14's {@code Raider.pickUpItem} for the banner: worn, and the raider leads its wave. */
+    static void pickUp(EntityLiving raider, EntityItem item) {
+        VillageRaid raid = raidOfLiving(raider);
+        if (raid == null) {
+            return;
+        }
+        int wave = RaiderData.wave(raider);
+        EntityLiving leader = raid.leaderOf(wave);
+        if (leader != null && leader.isEntityAlive()) {
+            return;
+        }
+        ItemStack worn = raider.getItemStackFromSlot(EntityEquipmentSlot.HEAD);
+        if (!worn.isEmpty()) {
+            raider.entityDropItem(worn, 0.0F);
+        }
+        raider.onItemPickup(item, item.getItem().getCount());
+        item.setDead();
+        raid.takeBanner(wave, raider);
+    }
+
+    @Nullable
+    private static VillageRaid raidOfLiving(EntityLiving raider) {
+        return raider.world instanceof WorldServer ? RaidManager.get((WorldServer) raider.world).raidOf(raider) : null;
+    }
+
+    /**
+     * 1.14's {@code NearestHealableRaiderTargetGoal}: a raid witch, at 1.14's odds (a coin toss, then one chance in
+     * 500), takes the nearest raider that is not a witch as her target - so her next throw is a helpful potion (see
+     * {@link RaidEvents#onPotionThrown}) - and waits 200 ticks before the next. Players wait out those 200 ticks too.
+     */
+    static final class HealRaiders extends EntityAINearestAttackableTarget<EntityLiving> {
+        private final EntityWitch witch;
+        private long cooldownUntil;
+
+        HealRaiders(EntityWitch witch) {
+            super(witch, EntityLiving.class, 500, true, false,
+                    e -> e != null && !(e instanceof EntityWitch) && Raids.isRaider(e) && inActiveRaid(witch));
+            this.witch = witch;
+        }
+
+        @Override
+        public boolean shouldExecute() {
+            if (coolingDown() || !this.witch.getRNG().nextBoolean() || !inActiveRaid(this.witch)) {
+                return false;
+            }
+            return super.shouldExecute();
+        }
+
+        @Override
+        public void startExecuting() {
+            this.cooldownUntil = this.witch.world.getTotalWorldTime() + 200L;
+            super.startExecuting();
+        }
+
+        boolean coolingDown() {
+            return this.witch.world.getTotalWorldTime() < this.cooldownUntil;
+        }
+
+        static boolean inActiveRaid(EntityLiving witch) {
+            VillageRaid raid = raidOfLiving(witch);
+            return raid != null && raid.isActive() && !raid.isOver();
+        }
+    }
+
+    /** A witch's player target, held back while her heal's cooldown runs ({@code NearestAttackableWitchTargetGoal}). */
+    static final class UnlessHealing extends EntityAIBase {
+        private final EntityAIBase inner;
+        private final HealRaiders heal;
+
+        UnlessHealing(EntityAIBase inner, HealRaiders heal) {
+            this.inner = inner;
+            this.heal = heal;
+            setMutexBits(inner.getMutexBits());
+        }
+
+        @Override
+        public boolean shouldExecute() {
+            return !this.heal.coolingDown() && this.inner.shouldExecute();
+        }
+
+        @Override
+        public boolean shouldContinueExecuting() {
+            return this.inner.shouldContinueExecuting();
+        }
+
+        @Override
+        public boolean isInterruptible() {
+            return this.inner.isInterruptible();
+        }
+
+        @Override
+        public void startExecuting() {
+            this.inner.startExecuting();
+        }
+
+        @Override
+        public void resetTask() {
+            this.inner.resetTask();
+        }
+
+        @Override
+        public void updateTask() {
+            this.inner.updateTask();
         }
     }
 
