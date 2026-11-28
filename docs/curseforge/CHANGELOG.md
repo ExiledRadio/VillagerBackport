@@ -1,4 +1,4 @@
-# 2.7.8
+# 2.8.0
 
 *   **The doPatrolSpawning game rule**, as in 1.15: on by default, and off stops pillager patrols spawning. doTraderSpawning was already there.
 *   **With Buzzy Bees Backport or Nether Update Backport, the librarian sells one bookshelf for 9 emeralds**, as 1.15 did. With Village & Pillage alone it's still three for 6, as in 1.14.
