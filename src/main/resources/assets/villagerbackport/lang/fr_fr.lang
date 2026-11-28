@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=L'armure de cheval es
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Les torches et les torches de redstone tiennent sur les vitres et les barreaux de fer, comme depuis la 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=L'éditeur du livre et plume tel que la 1.14 l'a réécrit : un curseur déplaçable, la sélection de texte, copier, couper et coller, un double-clic pour un mot et un triple-clic pour la page, et 100 pages.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Composteur rempli
+subtitles.block.composter.empty=Composteur vidé
+subtitles.block.composter.ready=Composteur prêt
+subtitles.block.blastfurnace.fire_crackle=Haut fourneau qui crépite
+subtitles.block.smoker.smoke=Fumoir qui fume

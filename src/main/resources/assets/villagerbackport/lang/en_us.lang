@@ -874,3 +874,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=Horse armor is drawn 
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Torches and redstone torches stand on glass panes and iron bars, as since 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=The book and quill editor as 1.14 rewrote it: a cursor you can move, text selection, copy, cut and paste, double-click for a word and triple-click for the page, and 100 pages.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Composter filled
+subtitles.block.composter.empty=Composter emptied
+subtitles.block.composter.ready=Composter composts
+subtitles.block.blastfurnace.fire_crackle=Blast Furnace crackles
+subtitles.block.smoker.smoke=Smoker smokes

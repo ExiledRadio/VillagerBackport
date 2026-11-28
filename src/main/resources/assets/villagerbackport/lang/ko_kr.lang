@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=말 갑옷을 1.14 �
 villagerbackport.general.mechanics.torchesonpanes.tooltip=횃불과 레드스톤 횃불을 유리판과 철 창살 위에 세울 수 있습니다. 1.14부터와 같습니다.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=1.14에서 새로 만든 책과 깃펜 편집기입니다. 움직일 수 있는 커서, 텍스트 선택, 복사, 잘라내기, 붙여넣기, 더블 클릭으로 단어 선택, 트리플 클릭으로 페이지 선택을 지원하며 100페이지까지 쓸 수 있습니다.
 # --- end config tooltips ---
+subtitles.block.composter.fill=퇴비통이 채워짐
+subtitles.block.composter.empty=퇴비통이 비워짐
+subtitles.block.composter.ready=퇴비통에서 퇴비가 만들어짐
+subtitles.block.blastfurnace.fire_crackle=용광로가 탁탁 소리를 냄
+subtitles.block.smoker.smoke=훈연기가 훈연함

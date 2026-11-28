@@ -114,9 +114,10 @@ public class TileEntityComposter extends TileEntity implements ISidedInventory {
         }
     }
 
+    /** 1.14's {@code InputContainer}: open while the level is below 7 (full and ready bins take nothing). */
     @Override
     public boolean isItemValidForSlot(int index, ItemStack stack) {
-        return index == SLOT_INPUT && !isReady() && Compostables.isCompostable(stack);
+        return index == SLOT_INPUT && level() < BlockComposter.FULL && Compostables.isCompostable(stack);
     }
 
     // ----------------------------------------------------------------- sides

@@ -3,6 +3,13 @@
 *   **The doPatrolSpawning game rule**, as in 1.15: on by default, and off stops pillager patrols spawning. doTraderSpawning was already there.
 *   **With Buzzy Bees Backport or Nether Update Backport, the librarian sells one bookshelf for 9 emeralds**, as 1.15 did. With Village & Pillage alone it's still three for 6, as in 1.14.
 *   **Dark prismarine is crafted with black dye**, as since 1.15: eight prismarine shards around black dye, so wither rose dye works too. An ink sac no longer goes in directly, as in current Java; craft it into black dye first.
+*   **Witches help raiders**, as in 1.14: now and then a raid witch throws regeneration at a raider near her, or healing at one down to 2 hearts, and goes back to the player after.
+*   **A raider picks up a dropped Ominous Banner**: when a wave's captain dies, a pillager or vindicator of that wave walks to its banner, puts it on and leads the wave. Witches and ravagers never do.
+*   **Pillager captains at outposts**: a pillager that spawns on its own is a captain 6% of the time, banner and all, so outposts have captains whose death gives Bad Omen. Patrol and raid pillagers are chosen as before.
+*   **Pillager crossbows fire rockets and wear out**: a pillager holding firework rockets in its off hand fires them, and every shot wears its crossbow (a rocket by 3) until it breaks.
+*   **The blast furnace melts iron and gold tools, weapons and armor** into nuggets, as in 1.14, and **is made with smooth stone**. Without this mod's building blocks it still takes stone.
+*   **The composter as in 1.14**: it sparkles and makes its own sounds when filled, emptied and done. It's full at 7, finishes a second later and takes nothing in between. Hoppers and droppers above fill it with the same sounds and sparkles.
+*   **The blast furnace crackles and the smoker smokes** while lit, as in 1.14.
 
 Needs Backport Core 1.4.9 or newer.
 

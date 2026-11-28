@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=Конская бро
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Факелы и редстоуновые факелы ставятся на стеклянные панели и железные прутья, как начиная с 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=Редактор книги и пера в том виде, как его переписали в 1.14: подвижный курсор, выделение текста, копирование, вырезание и вставка, двойной щелчок выделяет слово, тройной — страницу, и 100 страниц.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Компостница наполнена
+subtitles.block.composter.empty=Компостница опустошена
+subtitles.block.composter.ready=Компостница компостит
+subtitles.block.blastfurnace.fire_crackle=Плавильная печь разгорается
+subtitles.block.smoker.smoke=Коптильня коптит

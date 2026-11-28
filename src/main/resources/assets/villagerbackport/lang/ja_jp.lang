@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=馬鎧を1.14と同�
 villagerbackport.general.mechanics.torchesonpanes.tooltip=松明とレッドストーントーチがガラス板と鉄格子の上に立ちます（1.14以降と同じ）。
 villagerbackport.general.mechanics.modernbookeditor.tooltip=1.14で作り直された本と羽根ペンのエディターです。動かせるカーソル、テキスト選択、コピー・切り取り・貼り付け、ダブルクリックで単語、トリプルクリックでページを選択でき、100ページまで書けます。
 # --- end config tooltips ---
+subtitles.block.composter.fill=コンポスターが満たされる
+subtitles.block.composter.empty=コンポスターが空になる
+subtitles.block.composter.ready=コンポスターが堆肥にする
+subtitles.block.blastfurnace.fire_crackle=溶鉱炉が燃える
+subtitles.block.smoker.smoke=燻製器が煙を上げる

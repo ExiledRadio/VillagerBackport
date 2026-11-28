@@ -40,6 +40,7 @@ public final class SelfTestRunner {
             new CookingBooksSelfTest(),
             new LanternTableSelfTest(),
             new Parity115SelfTest(),
+            new Raids114SelfTest(),
     };
 
     private final List<String> wanted;

@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=Rossharnische werden 
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Fackeln und Redstone-Fackeln stehen auf Glasscheiben und Eisengittern, wie seit 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=Der Editor für Buch und Feder, wie 1.14 ihn neu geschrieben hat: ein bewegbarer Cursor, Textauswahl, Kopieren, Ausschneiden und Einfügen, Doppelklick für ein Wort und Dreifachklick für die Seite, und 100 Seiten.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Komposter wird befüllt
+subtitles.block.composter.empty=Komposter leert sich
+subtitles.block.composter.ready=Komposter kompostiert
+subtitles.block.blastfurnace.fire_crackle=Schmelzofen knistert
+subtitles.block.smoker.smoke=Räucherofen räuchert

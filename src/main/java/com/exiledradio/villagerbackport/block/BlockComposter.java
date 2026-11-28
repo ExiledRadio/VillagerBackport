@@ -7,7 +7,6 @@ import net.minecraft.block.state.BlockStateContainer;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
-import net.minecraft.init.SoundEvents;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.SoundCategory;
@@ -58,6 +57,15 @@ public class BlockComposter extends BlockWorkstation {
     /** The level at which composting is done and bone meal can be collected. */
     public static final int READY = 8;
 
+    /** 1.14's full bin: takes nothing more, and turns {@link #READY} after {@link #FINISH_TICKS}. */
+    public static final int FULL = 7;
+
+    /** 1.14's 20 ticks from full to ready. */
+    private static final int FINISH_TICKS = 20;
+
+    /** The block event that carries 1.14's level event 1500 (fill particles) to clients. */
+    private static final int EVENT_FILL = 1;
+
     public BlockComposter(Material material, SoundType sound, float hardness) {
         super(material, sound, hardness, true);
         setLightOpacity(0);
@@ -80,68 +88,112 @@ public class BlockComposter extends BlockWorkstation {
     }
 
     /**
-     * Feed it, or empty it.
+     * Feed it, or empty it - 1.14's {@code ComposterBlock.use}.
      *
-     * <p>Two distinct interactions on one block, chosen by state rather than by what is held: a
-     * finished composter always gives up its bone meal, and any other state accepts compostables.
-     * That ordering matters - handing bone meal to a full composter should collect, not feed it.
+     * <p>A compostable goes in while the level is below 7; at 7 the bin is full and takes nothing (the click still
+     * counts, so nothing is placed) until it finishes, a second later. A finished composter gives up its bone meal
+     * whatever is held.
      */
     @Override
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player,
                                     EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
         int level = state.getValue(LEVEL);
+        ItemStack held = player.getHeldItem(hand);
 
+        if (level < READY && Compostables.chanceFor(held) > 0.0F) {
+            if (level < FULL && !world.isRemote) {
+                boolean grew = insert(world, pos, state, held);
+                fillEffects(world, pos, grew);
+                if (!player.capabilities.isCreativeMode) {
+                    held.shrink(1);
+                }
+            }
+            return true;
+        }
         if (level == READY) {
             harvest(world, pos, state);
             return true;
         }
-
-        return compost(world, pos, state, player, hand);
-    }
-
-    /** Takes the bone meal and empties the bin. */
-    private void harvest(World world, BlockPos pos, IBlockState state) {
-        if (!world.isRemote) {
-            spawn(world, pos, new ItemStack(Items.DYE, 1, 15));
-            world.setBlockState(pos, state.withProperty(LEVEL, 0), 3);
-        }
-
-        world.playSound(null, pos, SoundEvents.BLOCK_WOOD_BREAK, SoundCategory.BLOCKS, 1.0F, 1.0F);
+        return false;
     }
 
     /**
-     * Adds one item, which may or may not raise the level.
-     *
-     * <p>The item is always consumed even when the level does not rise - that is 1.14's behaviour and
-     * the reason the chances mean anything. Filling the last slot moves it to ready rather than to
-     * level 8 directly, so the bin visibly finishes before it can be emptied.
+     * Takes the bone meal and empties the bin: 1.14's item, popped from a random spot in the top of the block, and
+     * its empty sound.
      */
-    private boolean compost(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand) {
-        ItemStack held = player.getHeldItem(hand);
-        float chance = Compostables.chanceFor(held);
+    private void harvest(World world, BlockPos pos, IBlockState state) {
+        if (!world.isRemote) {
+            EntityItem item = new EntityItem(world,
+                    pos.getX() + world.rand.nextFloat() * 0.7F + 0.15F,
+                    pos.getY() + world.rand.nextFloat() * 0.7F + 0.060000002F + 0.6D,
+                    pos.getZ() + world.rand.nextFloat() * 0.7F + 0.15F, new ItemStack(Items.DYE, 1, 15));
+            item.setDefaultPickupDelay();
+            world.spawnEntity(item);
+            world.setBlockState(pos, state.withProperty(LEVEL, 0), 3);
+        }
 
-        if (chance <= 0.0F) {
+        world.playSound(null, pos, ModSounds.composterEmpty, SoundCategory.BLOCKS, 1.0F, 1.0F);
+    }
+
+    /**
+     * 1.14's {@code addItem}: one item in, which raises the level if the bin is empty or the item's chance comes up.
+     * Reaching 7 fills it, and it finishes a second later ({@link #updateTick}).
+     *
+     * @return true if the level rose
+     */
+    private static boolean insert(World world, BlockPos pos, IBlockState state, ItemStack stack) {
+        int level = state.getValue(LEVEL);
+        float chance = Compostables.chanceFor(stack);
+        if ((level != 0 || chance <= 0.0F) && !(world.rand.nextDouble() < chance)) {
             return false;
         }
-
-        if (!world.isRemote) {
-            int level = state.getValue(LEVEL);
-            boolean grew = level == 0 || world.rand.nextFloat() < chance;
-
-            if (grew) {
-                int next = level + 1;
-                world.setBlockState(pos, state.withProperty(LEVEL, Math.min(next, READY)), 3);
-            }
-
-            if (!player.capabilities.isCreativeMode) {
-                held.shrink(1);
-            }
-
-            world.playSound(null, pos,
-                    grew ? SoundEvents.BLOCK_GRASS_PLACE : SoundEvents.BLOCK_GRASS_HIT,
-                    SoundCategory.BLOCKS, 1.0F, 1.0F);
+        int next = level + 1;
+        world.setBlockState(pos, state.withProperty(LEVEL, next), 3);
+        if (next == FULL) {
+            world.scheduleUpdate(pos, state.getBlock(), FINISH_TICKS);
         }
+        return true;
+    }
 
+    /** 1.14's {@code tick}: a full composter finishes, with its ready sound. */
+    @Override
+    public void updateTick(World world, BlockPos pos, IBlockState state, java.util.Random rand) {
+        if (state.getValue(LEVEL) == FULL) {
+            world.setBlockState(pos, state.withProperty(LEVEL, READY), 3);
+            world.playSound(null, pos, ModSounds.composterReady, SoundCategory.BLOCKS, 1.0F, 1.0F);
+        }
+    }
+
+    /** 1.14's {@code onPlace}: a full composter placed (or moved) still finishes. */
+    @Override
+    public void onBlockAdded(World world, BlockPos pos, IBlockState state) {
+        super.onBlockAdded(world, pos, state);
+        if (state.getValue(LEVEL) == FULL) {
+            world.scheduleUpdate(pos, this, FINISH_TICKS);
+        }
+    }
+
+    /**
+     * 1.14's level event 1500: the fill sound - the success one when the level rose - and, on every client nearby,
+     * {@link com.exiledradio.villagerbackport.client.ComposterParticles}' glints, sent as a block event.
+     */
+    public static void fillEffects(World world, BlockPos pos, boolean success) {
+        world.playSound(null, pos, success ? ModSounds.composterFillSuccess : ModSounds.composterFill,
+                SoundCategory.BLOCKS, 1.0F, 1.0F);
+        IBlockState state = world.getBlockState(pos);
+        if (state.getBlock() instanceof BlockComposter) {
+            world.addBlockEvent(pos, state.getBlock(), EVENT_FILL, success ? 1 : 0);
+        }
+    }
+
+    @Override
+    public boolean eventReceived(IBlockState state, World world, BlockPos pos, int id, int param) {
+        if (id != EVENT_FILL) {
+            return super.eventReceived(state, world, pos, id, param);
+        }
+        if (world.isRemote) {
+            com.exiledradio.villagerbackport.client.ComposterParticles.fill(world, pos, floorHeight(state));
+        }
         return true;
     }
 
@@ -156,7 +208,7 @@ public class BlockComposter extends BlockWorkstation {
     }
 
     /**
-     * Composts one item pushed in by a hopper.
+     * Composts one item pushed in by a hopper or a dropper: 1.14's {@code InputContainer}, effects and all.
      *
      * <p>Shares the chance roll with the right-click path, so a hopper is neither faster nor slower
      * than doing it by hand - only tidier.
@@ -167,39 +219,29 @@ public class BlockComposter extends BlockWorkstation {
 
     /**
      * Composts one of this item without using it up - the caller does that, since a hopper and a
-     * villager hold their items differently.
+     * villager hold their items differently. Nothing goes in once the bin is full (level 7).
      *
-     * @param sound whether to play the fill sound now; a villager composting a handful plays it once
+     * @param effects whether to play the fill sound and particles now; a villager composting a handful plays them
+     *                once ({@link #fillEffects})
      * @return true if the level rose
      */
-    public static boolean compostOne(World world, BlockPos pos, ItemStack stack, boolean sound) {
+    public static boolean compostOne(World world, BlockPos pos, ItemStack stack, boolean effects) {
         IBlockState state = world.getBlockState(pos);
-        if (!(state.getBlock() instanceof BlockComposter)) {
+        if (!(state.getBlock() instanceof BlockComposter) || state.getValue(LEVEL) >= FULL
+                || Compostables.chanceFor(stack) <= 0.0F) {
             return false;
         }
-
-        int level = state.getValue(LEVEL);
-        if (level >= READY) {
-            return false;
+        boolean grew = insert(world, pos, state, stack);
+        if (effects) {
+            fillEffects(world, pos, grew);
         }
-
-        float chance = Compostables.chanceFor(stack);
-        if (chance <= 0.0F) {
-            return false;
-        }
-
-        if (level == 0 || world.rand.nextFloat() < chance) {
-            world.setBlockState(pos, state.withProperty(LEVEL, Math.min(level + 1, READY)), 3);
-            if (sound) {
-                playFill(world, pos);
-            }
-            return true;
-        }
-        return false;
+        return grew;
     }
 
-    public static void playFill(World world, BlockPos pos) {
-        world.playSound(null, pos, SoundEvents.BLOCK_GRASS_PLACE, SoundCategory.BLOCKS, 1.0F, 1.0F);
+    /** @return true if the composter here takes no more: full (finishing) or ready */
+    public static boolean isFull(World world, BlockPos pos) {
+        IBlockState state = world.getBlockState(pos);
+        return state.getBlock() instanceof BlockComposter && state.getValue(LEVEL) >= FULL;
     }
 
     /** @return true if the block here is a composter with bone meal ready */
@@ -225,13 +267,6 @@ public class BlockComposter extends BlockWorkstation {
     @Override
     public TileEntity createTileEntity(World world, IBlockState state) {
         return new TileEntityComposter();
-    }
-
-    private static void spawn(World world, BlockPos pos, ItemStack stack) {
-        EntityItem item = new EntityItem(world,
-                pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, stack);
-        item.setDefaultPickupDelay();
-        world.spawnEntity(item);
     }
 
     /**

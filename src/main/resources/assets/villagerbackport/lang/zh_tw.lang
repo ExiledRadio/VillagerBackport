@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=馬鎧依 1.14 的方
 villagerbackport.general.mechanics.torchesonpanes.tooltip=火把與紅石火把可立在玻璃片與鐵柵欄上，與 1.14 起一致。
 villagerbackport.general.mechanics.modernbookeditor.tooltip=依 1.14 重寫的書和羽毛筆編輯器：可移動的游標、文字選取、複製、剪下與貼上，按兩下選取一個字詞，按三下選取整頁，並支援 100 頁。
 # --- end config tooltips ---
+subtitles.block.composter.fill=填入堆肥箱
+subtitles.block.composter.empty=清空堆肥箱
+subtitles.block.composter.ready=堆肥箱堆肥
+subtitles.block.blastfurnace.fire_crackle=高爐劈啪聲
+subtitles.block.smoker.smoke=煙燻爐冒煙

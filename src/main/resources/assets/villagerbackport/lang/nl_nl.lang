@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=Paardenharnassen word
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Fakkels en redstonefakkels staan op glazen ruiten en ijzeren tralies, zoals sinds 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=De editor van boek en veer zoals 1.14 hem herschreef: een verplaatsbare cursor, tekstselectie, kopiëren, knippen en plakken, dubbelklikken voor een woord en driemaal klikken voor de pagina, en 100 pagina's.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Compostbak vult
+subtitles.block.composter.empty=Compostbak leegt
+subtitles.block.composter.ready=Compostbak composteert
+subtitles.block.blastfurnace.fire_crackle=Hoogoven knettert
+subtitles.block.smoker.smoke=Roker rookt

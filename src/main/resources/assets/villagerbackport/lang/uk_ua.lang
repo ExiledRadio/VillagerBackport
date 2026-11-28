@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=Кінські обл
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Смолоскипи та редстоунові смолоскипи стоять на шибках і залізних ґратах, як починаючи з 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=Редактор книги й пера в тому вигляді, як його переписали в 1.14: рухомий курсор, виділення тексту, копіювання, вирізання й вставлення, подвійне клацання виділяє слово, потрійне — сторінку, і 100 сторінок.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Компостер заповнений
+subtitles.block.composter.empty=Компостер спорожнів
+subtitles.block.composter.ready=Компостер компостує
+subtitles.block.blastfurnace.fire_crackle=Домна потріскує
+subtitles.block.smoker.smoke=Коптильня коптить

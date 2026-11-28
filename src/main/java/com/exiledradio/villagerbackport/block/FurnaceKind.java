@@ -20,7 +20,9 @@ import net.minecraftforge.oredict.OreDictionary;
  *
  * <ul>
  *   <li>a smoker takes anything whose smelted result is food;</li>
- *   <li>a blast furnace takes anything registered as an ore, or that smelts into an ingot.</li>
+ *   <li>a blast furnace takes anything registered as an ore, or that smelts into an ingot, a gem or a nugget -
+ *       the last being 1.14's {@code iron_nugget_from_blasting} and {@code gold_nugget_from_blasting}: iron and
+ *       gold tools, weapons and armor (and horse armor) melted down, as 1.12.2's furnace already does.</li>
  * </ul>
  *
  * <p>Both are answered from the furnace recipe list and the ore dictionary, so a modded ore is
@@ -47,7 +49,8 @@ public enum FurnaceKind {
             // Some things smelt into metal without being ores - raw chunks and crushed dusts, which
             // several mods add. Judging by the result catches those without naming any of them.
             ItemStack result = smeltResultOf(stack);
-            return !result.isEmpty() && (hasOrePrefix(result, "ingot") || hasOrePrefix(result, "gem"));
+            return !result.isEmpty() && (hasOrePrefix(result, "ingot") || hasOrePrefix(result, "gem")
+                    || hasOrePrefix(result, "nugget"));
         }
     };
 

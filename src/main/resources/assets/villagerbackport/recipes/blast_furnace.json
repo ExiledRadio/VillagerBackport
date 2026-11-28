@@ -1,4 +1,9 @@
 {
+  "conditions": [
+    {
+      "type": "villagerbackport:building"
+    }
+  ],
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "III",
@@ -13,8 +18,7 @@
       "item": "minecraft:furnace"
     },
     "#": {
-      "type": "forge:ore_dict",
-      "ore": "stone"
+      "item": "villagerbackport:smooth_stone"
     }
   },
   "result": {

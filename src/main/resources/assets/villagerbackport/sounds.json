@@ -2958,5 +2958,124 @@
       }
     ],
     "subtitle": "subtitles.villagerbackport.entity.parrot.imitate.ravager"
+  },
+  "block.composter.fill": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "villagerbackport:block/composter/fill1",
+        "volume": 0.3,
+        "pitch": 0.8
+      },
+      {
+        "name": "villagerbackport:block/composter/fill2",
+        "volume": 0.3,
+        "pitch": 0.8
+      },
+      {
+        "name": "villagerbackport:block/composter/fill3",
+        "volume": 0.3,
+        "pitch": 0.8
+      },
+      {
+        "name": "villagerbackport:block/composter/fill4",
+        "volume": 0.3,
+        "pitch": 0.8
+      }
+    ],
+    "subtitle": "subtitles.block.composter.fill"
+  },
+  "block.composter.fill_success": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "villagerbackport:block/composter/fill_success1"
+      },
+      {
+        "name": "villagerbackport:block/composter/fill_success2"
+      },
+      {
+        "name": "villagerbackport:block/composter/fill_success3"
+      },
+      {
+        "name": "villagerbackport:block/composter/fill_success4"
+      }
+    ],
+    "subtitle": "subtitles.block.composter.fill"
+  },
+  "block.composter.empty": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "villagerbackport:block/composter/empty1"
+      },
+      {
+        "name": "villagerbackport:block/composter/empty2"
+      },
+      {
+        "name": "villagerbackport:block/composter/empty3"
+      }
+    ],
+    "subtitle": "subtitles.block.composter.empty"
+  },
+  "block.composter.ready": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "villagerbackport:block/composter/ready1"
+      },
+      {
+        "name": "villagerbackport:block/composter/ready2"
+      },
+      {
+        "name": "villagerbackport:block/composter/ready3"
+      },
+      {
+        "name": "villagerbackport:block/composter/ready4"
+      }
+    ],
+    "subtitle": "subtitles.block.composter.ready"
+  },
+  "block.blastfurnace.fire_crackle": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "villagerbackport:block/blastfurnace/blastfurnace1"
+      },
+      {
+        "name": "villagerbackport:block/blastfurnace/blastfurnace2"
+      },
+      {
+        "name": "villagerbackport:block/blastfurnace/blastfurnace3"
+      },
+      {
+        "name": "villagerbackport:block/blastfurnace/blastfurnace4"
+      },
+      {
+        "name": "villagerbackport:block/blastfurnace/blastfurnace5"
+      }
+    ],
+    "subtitle": "subtitles.block.blastfurnace.fire_crackle"
+  },
+  "block.smoker.smoke": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "villagerbackport:block/smoker/smoker1"
+      },
+      {
+        "name": "villagerbackport:block/smoker/smoker2"
+      },
+      {
+        "name": "villagerbackport:block/smoker/smoker3"
+      },
+      {
+        "name": "villagerbackport:block/smoker/smoker4"
+      },
+      {
+        "name": "villagerbackport:block/smoker/smoker5"
+      }
+    ],
+    "subtitle": "subtitles.block.smoker.smoke"
   }
 }

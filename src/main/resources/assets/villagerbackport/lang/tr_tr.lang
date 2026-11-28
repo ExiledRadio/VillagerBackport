@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=At zırhı 1.14'ün �
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Meşaleler ve redstone meşaleleri, 1.14'ten beri olduğu gibi ince camların ve demir parmaklıkların üstünde durur.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=1.14'ün yeniden yazdığı haliyle kitap ve kalem düzenleyicisi: hareket ettirilebilen bir imleç, metin seçimi, kopyalama, kesme ve yapıştırma, bir kelime için çift tıklama ve sayfa için üçlü tıklama, ve 100 sayfa.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Gübre Varili dolduruldu
+subtitles.block.composter.empty=Gübre Varili boşaldı
+subtitles.block.composter.ready=Gübre Varili gübreliyor
+subtitles.block.blastfurnace.fire_crackle=Maden Eritme Ocağı çatırdıyor
+subtitles.block.smoker.smoke=Duman Fırını duman çıkarıyor

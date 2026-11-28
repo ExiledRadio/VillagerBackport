@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=Zbroja końska jest r
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Pochodnie i pochodnie redstone stoją na szybach i żelaznych kratach, jak od 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=Edytor książki z piórem w wersji przepisanej w 1.14: ruchomy kursor, zaznaczanie tekstu, kopiowanie, wycinanie i wklejanie, dwuklik zaznacza słowo, a trzyklik stronę, i 100 stron.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Napełniono kompostownik
+subtitles.block.composter.empty=Opróżniono kompostownik
+subtitles.block.composter.ready=Kompostownik kompostuje
+subtitles.block.blastfurnace.fire_crackle=Piec hutniczy trzaska
+subtitles.block.smoker.smoke=Wędzarka wędzi

@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=A armadura de cavalo 
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Tochas e Tochas de Redstone ficam em Vidraças e Barras de Ferro, como desde a 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=O editor do Livro e Pena como a 1.14 o reescreveu: um cursor que pode ser movido, seleção de texto, copiar, recortar e colar, clique duplo para uma palavra e clique triplo para a página, e 100 páginas.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Composteira preenchida
+subtitles.block.composter.empty=Composteira esvaziada
+subtitles.block.composter.ready=Composteira aduba
+subtitles.block.blastfurnace.fire_crackle=Alto-Forno crepita
+subtitles.block.smoker.smoke=Defumador esfumaça

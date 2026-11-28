@@ -88,6 +88,13 @@ public class BlockFurnaceVariant extends BlockWorkstationFacing {
             return;
         }
 
+        // 1.14's ambient sound, one display tick in ten.
+        if (rand.nextDouble() < 0.1D) {
+            world.playSound(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D,
+                    this.kind == FurnaceKind.SMOKER ? ModSounds.smokerSmoke : ModSounds.blastFurnaceCrackle,
+                    net.minecraft.util.SoundCategory.BLOCKS, 1.0F, 1.0F, false);
+        }
+
         EnumFacing facing = state.getValue(FACING);
         double y = pos.getY() + rand.nextDouble() * 6.0D / 16.0D;
         double along = rand.nextDouble() * 0.6D - 0.3D;

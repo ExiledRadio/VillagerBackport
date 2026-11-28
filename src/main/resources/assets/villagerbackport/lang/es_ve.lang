@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=La armadura de caball
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Las antorchas y las antorchas de redstone se sostienen sobre paneles de vidrio y barras de hierro, como desde la 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=El editor del libro y pluma tal como lo reescribió la 1.14: un cursor que se puede mover, selección de texto, copiar, cortar y pegar, doble clic para una palabra y triple clic para la página, y 100 páginas.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Compostador llenado
+subtitles.block.composter.empty=Compostador vaciado
+subtitles.block.composter.ready=Compostador listo
+subtitles.block.blastfurnace.fire_crackle=Chispas de alto horno
+subtitles.block.smoker.smoke=Ahumador echando humo

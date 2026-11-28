@@ -47,6 +47,14 @@ public final class ModSounds {
     public static SoundEvent ravagerStunned;
     public static SoundEvent ravagerCelebrate;
     public static SoundEvent crossbowShoot;
+    /** 1.14's composter: an item that does not raise the level, one that does, emptying, and done composting. */
+    public static SoundEvent composterFill;
+    public static SoundEvent composterFillSuccess;
+    public static SoundEvent composterEmpty;
+    public static SoundEvent composterReady;
+    /** 1.14's lit blast furnace and smoker, now and then. */
+    public static SoundEvent blastFurnaceCrackle;
+    public static SoundEvent smokerSmoke;
     public static SoundEvent crossbowLoadingStart;
     public static SoundEvent crossbowLoadingMiddle;
     public static SoundEvent crossbowLoadingEnd;
@@ -127,6 +135,12 @@ public final class ModSounds {
         ravagerStunned = create(event, "entity.ravager.stunned");
         ravagerCelebrate = create(event, "entity.ravager.celebrate");
         crossbowShoot = create(event, "item.crossbow.shoot");
+        composterFill = create(event, "block.composter.fill");
+        composterFillSuccess = create(event, "block.composter.fill_success");
+        composterEmpty = create(event, "block.composter.empty");
+        composterReady = create(event, "block.composter.ready");
+        blastFurnaceCrackle = create(event, "block.blastfurnace.fire_crackle");
+        smokerSmoke = create(event, "block.smoker.smoke");
         crossbowLoadingStart = create(event, "item.crossbow.loading_start");
         crossbowLoadingMiddle = create(event, "item.crossbow.loading_middle");
         crossbowLoadingEnd = create(event, "item.crossbow.loading_end");

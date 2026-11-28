@@ -98,6 +98,7 @@ public final class FarmerWork {
         int budget = PER_VISIT;
         int[] seen = new int[SEEDS.length];
         boolean any = false;
+        boolean rose = false;
 
         // Last slot first, as current Java does, so the seeds kept are the ones nearest the front.
         for (int slot = inventory.getSizeInventory() - 1; slot >= 0 && budget > 0; slot--) {
@@ -110,10 +111,10 @@ public final class FarmerWork {
             seen[kind] += stack.getCount();
             int spare = Math.min(Math.min(seen[kind] - KEEP, budget), stack.getCount());
             for (int i = 0; i < spare; i++) {
-                if (BlockComposter.isReady(world, pos)) {
+                if (BlockComposter.isFull(world, pos)) {
                     break;
                 }
-                BlockComposter.compostOne(world, pos, stack, false);
+                rose |= BlockComposter.compostOne(world, pos, stack, false);
                 stack.shrink(1);
                 budget--;
                 any = true;
@@ -121,13 +122,13 @@ public final class FarmerWork {
             if (stack.isEmpty()) {
                 inventory.setInventorySlotContents(slot, ItemStack.EMPTY);
             }
-            if (BlockComposter.isReady(world, pos)) {
+            if (BlockComposter.isFull(world, pos)) {
                 break;
             }
         }
 
         if (any) {
-            BlockComposter.playFill(world, pos);
+            BlockComposter.fillEffects(world, pos, rose);
         }
     }
 

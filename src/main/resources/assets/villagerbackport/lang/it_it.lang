@@ -875,3 +875,8 @@ villagerbackport.general.mechanics.horsearmorlayer.tooltip=Le bardature sono dis
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Le torce e le torce di redstone stanno su pannelli di vetro e sbarre di ferro, come dalla 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=L'editor del libro e penna come l'ha riscritto la 1.14: un cursore che si può spostare, selezione del testo, copia, taglia e incolla, doppio clic per una parola e triplo clic per la pagina, e 100 pagine.
 # --- end config tooltips ---
+subtitles.block.composter.fill=Compostiera riempita
+subtitles.block.composter.empty=Compostiera svuotata
+subtitles.block.composter.ready=Compostiera pronta
+subtitles.block.blastfurnace.fire_crackle=Forno fusorio crepita
+subtitles.block.smoker.smoke=Affumicatore affumica
