@@ -150,10 +150,11 @@ public class LayerVillagerSkin implements LayerRenderer<EntityVillager> {
     }
 
     /**
-     * @return false, so the composed texture is used as-is rather than being merged with the base.
+     * @return true, so the skin takes the hurt flash and death tint as the model under it does (1.14's profession
+     *         layers draw with the entity's overlay). The texture itself is still drawn as composed.
      */
     @Override
     public boolean shouldCombineTextures() {
-        return false;
+        return true;
     }
 }
