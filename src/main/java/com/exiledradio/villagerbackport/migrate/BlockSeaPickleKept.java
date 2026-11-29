@@ -173,6 +173,11 @@ public class BlockSeaPickleKept extends Block implements Waterloggable {
 
     @Override
     public int getLightValue(IBlockState state, IBlockAccess world, BlockPos pos) {
+        if (world instanceof net.minecraft.world.World && !((net.minecraft.world.World) world).isBlockLoaded(pos)) {
+            // A chunk still being generated (a lighting engine asking while it lights it): reading the world here would
+            // generate that chunk again, and again, until the stack overflows.
+            return getLightValue(state);
+        }
         IBlockState here = world.getBlockState(pos);
         if (here.getBlock() != this) {
             return getLightValue(state);

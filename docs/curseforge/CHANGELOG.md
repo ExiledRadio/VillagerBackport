@@ -1,5 +1,6 @@
 # 2.8.0
 
+*   Fixed: with Pulsar Lighting Engine, a new chunk with a sea pickle in it could crash the game while it was lit.
 *   Fixed: villagers did not flash red when hit.
 *   Fixed: a horse in leather horse armor logged a render error every frame and its armor could go undrawn.
 *   Fixed: the barrel opened with 1.14's old sounds but closed with today's. Both are today's now.
