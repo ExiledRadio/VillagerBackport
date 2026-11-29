@@ -26,8 +26,7 @@ public final class SleepSync {
     /**
      * Tells a player about a villager they have just come within range of.
      *
-     * <p>Only when it is actually asleep. A villager awake needs no packet - awake is what the
-     * client assumes for everything it has not been told about.
+     * <p>Asleep or awake: a client that lost sight of a sleeper keeps it asleep until told otherwise.
      */
     @SubscribeEvent
     public void onStartTracking(PlayerEvent.StartTracking event) {
@@ -39,10 +38,11 @@ public final class SleepSync {
         EntityVillager villager = (EntityVillager) event.getTarget();
         BlockPos bed = HomeSite.get(villager);
 
-        if (bed != null && HomeSite.isSleeping(villager)) {
-            NetworkHandler.sendVillagerSleepTo((EntityPlayerMP) event.getEntityPlayer(),
-                    villager, true, bed);
-        }
+        // Awake is sent too: the player's client may still think it asleep from before it last lost
+        // sight of it, and the wake-up went only to those nearby at the time.
+        boolean asleep = bed != null && HomeSite.isSleeping(villager);
+        NetworkHandler.sendVillagerSleepTo((EntityPlayerMP) event.getEntityPlayer(),
+                villager, asleep, bed != null ? bed : BlockPos.ORIGIN);
     }
 
     public static void broadcast(EntityVillager villager) {

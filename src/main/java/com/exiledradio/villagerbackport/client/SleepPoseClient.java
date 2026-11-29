@@ -23,7 +23,7 @@ public final class SleepPoseClient {
     public void onLivingUpdate(LivingEvent.LivingUpdateEvent event) {
         if (event.getEntity() instanceof EntityVillager && event.getEntity().world.isRemote) {
             EntityVillager villager = (EntityVillager) event.getEntity();
-            SleepPose.apply(villager, SleepCache.bedOf(villager.getEntityId()) != null);
+            SleepPose.apply(villager, SleepCache.bedOf(villager) != null);
         }
     }
 }

@@ -69,7 +69,7 @@ public final class SleepRenderer {
             return;
         }
 
-        BlockPos bed = SleepCache.bedOf(event.getEntity().getEntityId());
+        BlockPos bed = SleepCache.bedOf(event.getEntity());
         if (bed == null) {
             return;
         }
