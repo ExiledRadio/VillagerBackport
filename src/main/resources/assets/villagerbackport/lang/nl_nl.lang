@@ -394,6 +394,8 @@ villagerbackport.general.mechanics.deadbushfuel=Dode struik als brandstof
 villagerbackport.general.mechanics.deadbushfuel.short=Dode struiken branden in een oven.
 villagerbackport.general.mechanics.horsearmorlayer=Paardenharnas van 1.14
 villagerbackport.general.mechanics.horsearmorlayer.short=Paardenharnassen knipperen niet meer rood en zijn zichtbaar op onzichtbare paarden.
+villagerbackport.general.mechanics.sugarcanesegments=Suikerrietsegmenten
+villagerbackport.general.mechanics.sugarcanesegments.short=Suikerriet breekt één segment tegelijk.
 villagerbackport.general.mechanics.torchesonpanes=Fakkels op ruiten
 villagerbackport.general.mechanics.torchesonpanes.short=Fakkels staan op glazen ruiten en ijzeren tralies.
 villagerbackport.general.mechanics.modernbookeditor=Boekeditor van 1.14
@@ -872,6 +874,7 @@ villagerbackport.general.mechanics.invisibilityhides.tooltip=Onzichtbaarheid ver
 villagerbackport.general.mechanics.wolfkillscount.tooltip=Een wezen dat door een getemde wolf wordt gedood, telt als gedood door de baas van de wolf, dus laat het vallen wat alleen bij doden door spelers valt, zoals sinds 1.14.
 villagerbackport.general.mechanics.deadbushfuel.tooltip=Dode struiken branden in een oven, voor de helft van het smelten van één voorwerp (sinds 1.14).
 villagerbackport.general.mechanics.horsearmorlayer.tooltip=Paardenharnassen worden getekend zoals 1.14 dat doet: over het paard heen in plaats van in zijn huid geschilderd, dus ze knipperen niet rood als het paard gewond raakt en blijven zichtbaar op een onzichtbaar paard. Werkt na een herstart.
+villagerbackport.general.mechanics.sugarcanesegments.tooltip=Suikerriet breekt één segment per tick als wat het draagt verdwijnt, zoals sinds 1.14, in plaats van de hele zuil tegelijk.
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Fakkels en redstonefakkels staan op glazen ruiten en ijzeren tralies, zoals sinds 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=De editor van boek en veer zoals 1.14 hem herschreef: een verplaatsbare cursor, tekstselectie, kopiëren, knippen en plakken, dubbelklikken voor een woord en driemaal klikken voor de pagina, en 100 pagina's.
 # --- end config tooltips ---

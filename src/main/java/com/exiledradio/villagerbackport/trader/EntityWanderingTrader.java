@@ -125,6 +125,11 @@ public class EntityWanderingTrader extends EntityAgeable implements IMerchant, I
         this.tasks.addTask(1, new EntityAIAvoidEntity<com.exiledradio.villagerbackport.illager.EntityPillager>(
                 this, com.exiledradio.villagerbackport.illager.EntityPillager.class, 15.0F, 0.5D, 0.5D));
         this.tasks.addTask(1, new EntityAIAvoidEntity<EntityIllusionIllager>(this, EntityIllusionIllager.class, 12.0F, 0.5D, 0.5D));
+        // 1.16-pre5: zoglins too, the Nether Update Backport's when it is installed.
+        Class<? extends net.minecraft.entity.Entity> zoglin = com.exiledradio.villagerbackport.home.PanicWatch.zoglin();
+        if (zoglin != null) {
+            this.tasks.addTask(1, new EntityAIAvoidEntity<net.minecraft.entity.Entity>(this, castClass(zoglin), 10.0F, 0.5D, 0.5D));
+        }
         this.tasks.addTask(1, new EntityAIPanic(this, 0.5D));
         this.tasks.addTask(1, new TraderGoals.LookAtCustomer(this));
         this.tasks.addTask(2, new TraderGoals.WanderToTarget(this, 2.0D, 0.35D));
@@ -132,6 +137,11 @@ public class EntityWanderingTrader extends EntityAgeable implements IMerchant, I
         this.tasks.addTask(8, new EntityAIWanderAvoidWater(this, 0.35D));
         this.tasks.addTask(9, new EntityAIWatchClosest2(this, EntityPlayer.class, 3.0F, 1.0F));
         this.tasks.addTask(10, new EntityAIWatchClosest(this, EntityLiving.class, 8.0F));
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Class<net.minecraft.entity.Entity> castClass(Class<? extends net.minecraft.entity.Entity> type) {
+        return (Class<net.minecraft.entity.Entity>) type;
     }
 
     // --- spawning and leaving --------------------------------------------------------------------

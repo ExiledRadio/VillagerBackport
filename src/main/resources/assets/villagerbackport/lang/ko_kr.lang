@@ -394,6 +394,8 @@ villagerbackport.general.mechanics.deadbushfuel=마른 덤불 연료
 villagerbackport.general.mechanics.deadbushfuel.short=마른 덤불이 화로에서 탑니다.
 villagerbackport.general.mechanics.horsearmorlayer=1.14 말 갑옷
 villagerbackport.general.mechanics.horsearmorlayer.short=말 갑옷이 더 이상 빨갛게 깜박이지 않고 투명한 말에게도 보입니다.
+villagerbackport.general.mechanics.sugarcanesegments=사탕수수 마디
+villagerbackport.general.mechanics.sugarcanesegments.short=사탕수수가 한 마디씩 부서집니다.
 villagerbackport.general.mechanics.torchesonpanes=유리판 위 횃불
 villagerbackport.general.mechanics.torchesonpanes.short=횃불을 유리판과 철 창살 위에 세울 수 있습니다.
 villagerbackport.general.mechanics.modernbookeditor=1.14 책 편집기
@@ -872,6 +874,7 @@ villagerbackport.general.mechanics.invisibilityhides.tooltip=투명 효과가 1.
 villagerbackport.general.mechanics.wolfkillscount.tooltip=길들인 늑대가 죽인 몹은 늑대 주인이 죽인 것으로 인정되어, 플레이어가 죽였을 때만 떨어지는 것도 떨어뜨립니다. 1.14부터와 같습니다.
 villagerbackport.general.mechanics.deadbushfuel.tooltip=마른 덤불이 화로에서 타며, 아이템 반 개를 제련할 수 있습니다(1.14부터).
 villagerbackport.general.mechanics.horsearmorlayer.tooltip=말 갑옷을 1.14 방식으로 그립니다. 말의 피부에 그려 넣는 대신 말 위에 덧그리므로, 말이 다쳐도 빨갛게 깜박이지 않고 투명한 말에게도 계속 보입니다. 재시작 후 적용됩니다.
+villagerbackport.general.mechanics.sugarcanesegments.tooltip=받침이 사라지면 사탕수수가 기둥 전체가 한 번에 부서지지 않고 1틱에 한 마디씩 부서집니다. 1.14부터와 같습니다.
 villagerbackport.general.mechanics.torchesonpanes.tooltip=횃불과 레드스톤 횃불을 유리판과 철 창살 위에 세울 수 있습니다. 1.14부터와 같습니다.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=1.14에서 새로 만든 책과 깃펜 편집기입니다. 움직일 수 있는 커서, 텍스트 선택, 복사, 잘라내기, 붙여넣기, 더블 클릭으로 단어 선택, 트리플 클릭으로 페이지 선택을 지원하며 100페이지까지 쓸 수 있습니다.
 # --- end config tooltips ---

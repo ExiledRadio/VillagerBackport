@@ -394,6 +394,8 @@ villagerbackport.general.mechanics.deadbushfuel=枯萎的灌木作燃料
 villagerbackport.general.mechanics.deadbushfuel.short=枯萎的灌木可在熔炉中燃烧。
 villagerbackport.general.mechanics.horsearmorlayer=1.14的马铠
 villagerbackport.general.mechanics.horsearmorlayer.short=马铠不再闪红，且在隐身的马身上也会显示。
+villagerbackport.general.mechanics.sugarcanesegments=甘蔗逐节破坏
+villagerbackport.general.mechanics.sugarcanesegments.short=甘蔗一次破坏一节。
 villagerbackport.general.mechanics.torchesonpanes=玻璃板上的火把
 villagerbackport.general.mechanics.torchesonpanes.short=火把可立在玻璃板和铁栏杆上。
 villagerbackport.general.mechanics.modernbookeditor=1.14的书本编辑器
@@ -872,6 +874,7 @@ villagerbackport.general.mechanics.invisibilityhides.tooltip=隐身可让你躲�
 villagerbackport.general.mechanics.wolfkillscount.tooltip=被驯服的狼杀死的生物算作被狼的主人杀死，因此会掉落仅在玩家击杀时掉落的物品，与1.14起一致。
 villagerbackport.general.mechanics.deadbushfuel.tooltip=枯萎的灌木可在熔炉中燃烧，可烧炼半个物品（自1.14起）。
 villagerbackport.general.mechanics.horsearmorlayer.tooltip=马铠按1.14的方式绘制：绘制在马的上层，而非画进马的皮肤，因此马受伤时马铠不会闪红，在隐身的马身上也依然可见。重启后生效。
+villagerbackport.general.mechanics.sugarcanesegments.tooltip=支撑消失时，甘蔗每刻破坏一节，而不是整列同时破坏，与1.14起一致。
 villagerbackport.general.mechanics.torchesonpanes.tooltip=火把和红石火把可立在玻璃板和铁栏杆上，与1.14起一致。
 villagerbackport.general.mechanics.modernbookeditor.tooltip=按1.14重写的书与笔编辑器：可移动的光标、文本选择、复制、剪切和粘贴，双击选中一个词，三击选中整页，并支持100页。
 # --- end config tooltips ---

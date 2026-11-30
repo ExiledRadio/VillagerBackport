@@ -1437,6 +1437,11 @@ public final class ModConfig {
         @Setting.Client
         public boolean horseArmorLayer = true;
 
+        @Config.Comment({"Sugar cane breaks one segment a tick when what holds it up goes, as since 1.14, rather than",
+                "the whole column at once."})
+        @Setting.Vanilla("false")
+        public boolean sugarCaneSegments = true;
+
         @Config.Comment("Torches and redstone torches stand on glass panes and iron bars, as since 1.14.")
         @Setting.Vanilla("false")
         public boolean torchesOnPanes = true;

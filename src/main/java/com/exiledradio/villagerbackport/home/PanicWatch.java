@@ -12,8 +12,11 @@ import net.minecraft.entity.monster.EntityVex;
 import net.minecraft.entity.monster.EntityVindicator;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityVillager;
+import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.fml.common.registry.EntityEntry;
+import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import javax.annotation.Nullable;
@@ -188,6 +191,29 @@ public final class PanicWatch {
         if (mob instanceof EntityEvoker || mob instanceof EntityIllusionIllager) {
             return 12.0D;
         }
+        // 1.16's zoglin (1.16-pre5), the Nether Update Backport's, when it is installed.
+        Class<? extends Entity> zoglin = zoglin();
+        if (zoglin != null && zoglin.isInstance(mob)) {
+            return 10.0D;
+        }
         return 0.0D;
+    }
+
+    /** The Nether Update Backport's zoglin. */
+    public static final ResourceLocation ZOGLIN = new ResourceLocation("netherupdatebackport", "zoglin");
+
+    private static boolean zoglinLooked;
+    @Nullable
+    private static Class<? extends Entity> zoglinClass;
+
+    /** @return the zoglin's class, or null when no mod adds it */
+    @Nullable
+    public static Class<? extends Entity> zoglin() {
+        if (!zoglinLooked) {
+            EntityEntry entry = ForgeRegistries.ENTITIES.getValue(ZOGLIN);
+            zoglinClass = entry == null ? null : entry.getEntityClass();
+            zoglinLooked = true;
+        }
+        return zoglinClass;
     }
 }

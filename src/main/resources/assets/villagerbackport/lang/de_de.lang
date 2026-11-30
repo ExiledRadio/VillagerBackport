@@ -394,6 +394,8 @@ villagerbackport.general.mechanics.deadbushfuel=Toter Busch als Brennstoff
 villagerbackport.general.mechanics.deadbushfuel.short=Tote Büsche brennen im Ofen.
 villagerbackport.general.mechanics.horsearmorlayer=Rossharnisch von 1.14
 villagerbackport.general.mechanics.horsearmorlayer.short=Rossharnische blinken nicht mehr rot und sind auf unsichtbaren Pferden zu sehen.
+villagerbackport.general.mechanics.sugarcanesegments=Zuckerrohr-Abschnitte
+villagerbackport.general.mechanics.sugarcanesegments.short=Zuckerrohr bricht Abschnitt für Abschnitt ab.
 villagerbackport.general.mechanics.torchesonpanes=Fackeln auf Scheiben
 villagerbackport.general.mechanics.torchesonpanes.short=Fackeln stehen auf Glasscheiben und Eisengittern.
 villagerbackport.general.mechanics.modernbookeditor=Bucheditor von 1.14
@@ -872,6 +874,7 @@ villagerbackport.general.mechanics.invisibilityhides.tooltip=Unsichtbarkeit verb
 villagerbackport.general.mechanics.wolfkillscount.tooltip=Eine Kreatur, die ein zahmer Wolf tötet, zählt als vom Besitzer des Wolfs getötet und lässt daher fallen, was nur bei Tötung durch Spieler fällt, wie seit 1.14.
 villagerbackport.general.mechanics.deadbushfuel.tooltip=Tote Büsche brennen im Ofen, für die Hälfte eines Schmelzvorgangs (seit 1.14).
 villagerbackport.general.mechanics.horsearmorlayer.tooltip=Rossharnische werden gezeichnet, wie 1.14 sie zeichnet: über dem Pferd statt in sein Fell gemalt, sodass sie nicht rot aufblinken, wenn das Pferd verletzt wird, und auf einem unsichtbaren Pferd sichtbar bleiben. Wirkt nach einem Neustart.
+villagerbackport.general.mechanics.sugarcanesegments.tooltip=Zuckerrohr bricht einen Abschnitt pro Tick ab, wenn sein Halt verschwindet, wie seit 1.14, statt der ganzen Säule auf einmal.
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Fackeln und Redstone-Fackeln stehen auf Glasscheiben und Eisengittern, wie seit 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=Der Editor für Buch und Feder, wie 1.14 ihn neu geschrieben hat: ein bewegbarer Cursor, Textauswahl, Kopieren, Ausschneiden und Einfügen, Doppelklick für ein Wort und Dreifachklick für die Seite, und 100 Seiten.
 # --- end config tooltips ---

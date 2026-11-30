@@ -4,6 +4,8 @@ import com.exiledradio.villagerbackport.ModConfig;
 import com.exiledradio.villagerbackport.VillagerBackport;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockBasePressurePlate;
+import net.minecraft.block.BlockButton;
 import net.minecraft.block.BlockFence;
 import net.minecraft.block.BlockSlab;
 import net.minecraft.block.BlockStairs;
@@ -67,7 +69,9 @@ import java.util.Set;
  * </ul>
  *
  * <p>The handful of vanilla shapes this cannot reach - the chiseled variants, whose 1.12.2 recipes
- * take slabs - are listed explicitly below, at 1.14's own one-to-one rate.
+ * take slabs - are listed explicitly: 1.12.2's as configuration defaults, and the other backports'
+ * (with copper, which is metal) in {@link #VANILLA_CUTS}, at vanilla's own rates. Buttons and pressure
+ * plates craft one for one but are not cut, so they are skipped.
  */
 public final class StonecutterRecipes {
 
@@ -165,6 +169,9 @@ public final class StonecutterRecipes {
             if (this.kind.derive()) {
                 deriveFromCrafting(gathered);
                 chainOneForOne(gathered);
+                if (this.kind == CutterKind.STONE) {
+                    addVanillaCuts(gathered);
+                }
             }
 
             addConfigured(gathered);
@@ -222,7 +229,8 @@ public final class StonecutterRecipes {
      * stairs in one step, although no crafting recipe does: crafting goes stone, stone bricks, slab.
      * Reading the recipes alone only finds the second half of that, so this joins the two halves.
      *
-     * <p>Only through a one-for-one cut, and only one step deep. A block that cuts into one of
+     * <p>Only through one-for-one cuts, but as deep as they go: 1.16's blackstone cuts straight to
+     * polished blackstone brick slabs, two one-for-one crafts away. A block that cuts into one of
      * something passes on exactly what that something is worth, so nothing comes out of thin air;
      * a cut that yields more than one is left unchained, so a saw that splits a block into four
      * cannot also be read as splitting it into four slabs' worth of pieces each.
@@ -236,26 +244,150 @@ public final class StonecutterRecipes {
         for (Map.Entry<Long, Set<StackKey>> entry : direct.entrySet()) {
             long input = entry.getKey();
             Set<StackKey> results = out.get(input);
+            Set<Long> seen = new java.util.HashSet<Long>();
+            seen.add(input);
+            List<StackKey> frontier = new ArrayList<StackKey>(entry.getValue());
 
-            for (StackKey middle : entry.getValue()) {
-                if (middle.count != 1) {
-                    continue;
-                }
-                Set<StackKey> next = direct.get(key(middle.item, middle.meta));
-                if (next == null) {
-                    next = direct.get(key(middle.item, ANY_META));
-                }
-                if (next == null) {
-                    continue;
-                }
-                for (StackKey end : next) {
-                    // Back to where it started, by way of a block that cuts both ways.
-                    if (key(end.item, end.meta) != input) {
-                        results.add(end);
+            while (!frontier.isEmpty()) {
+                List<StackKey> further = new ArrayList<StackKey>();
+                for (StackKey middle : frontier) {
+                    if (middle.count != 1 || !seen.add(key(middle.item, middle.meta))) {
+                        continue;
+                    }
+                    Set<StackKey> next = direct.get(key(middle.item, middle.meta));
+                    if (next == null) {
+                        next = direct.get(key(middle.item, ANY_META));
+                    }
+                    if (next == null) {
+                        continue;
+                    }
+                    for (StackKey end : next) {
+                        // Back to where it started, by way of a block that cuts both ways.
+                        if (key(end.item, end.meta) != input) {
+                            results.add(end);
+                            further.add(end);
+                        }
                     }
                 }
+                frontier = further;
             }
         }
+    }
+
+    /** The mods whose blocks {@link #VANILLA_CUTS} names with {@code *}, in the order they are looked for. */
+    private static final String[] FAMILY = {"minecraft", VillagerBackport.MOD_ID, "netherupdatebackport",
+            "cavesandcliffsbackport", "trickytrialsbackport", "trailsandtalesbackport", "wildupdatebackport",
+            "gamedropsbackport", "buzzybeesbackport", "updateaquaticbackport"};
+
+    /**
+     * Vanilla's stonecutting recipes that reading crafting recipes cannot reach, for the blocks the
+     * backports add (named by vanilla's paths, which they keep). Chiseled blocks craft from slabs, and
+     * copper is metal, not rock. {@code *} is whichever backport has the block.
+     */
+    private static final List<String> VANILLA_CUTS = vanillaCuts();
+
+    private static List<String> vanillaCuts() {
+        List<String> cuts = new ArrayList<String>();
+        // 1.14
+        cuts.add("minecraft:purpur_block=minecraft:purpur_pillar");
+        // 1.16
+        cuts.add("minecraft:nether_brick=*:chiseled_nether_bricks");
+        cuts.add("*:blackstone=*:chiseled_polished_blackstone");
+        cuts.add("*:polished_blackstone=*:chiseled_polished_blackstone");
+        // 1.17
+        cuts.add("*:cobbled_deepslate=*:chiseled_deepslate");
+        // 1.21 and 1.21.4
+        cuts.add("*:tuff=*:chiseled_tuff");
+        cuts.add("*:tuff=*:chiseled_tuff_bricks");
+        cuts.add("*:polished_tuff=*:chiseled_tuff_bricks");
+        cuts.add("*:tuff_bricks=*:chiseled_tuff_bricks");
+        cuts.add("*:resin_bricks=*:chiseled_resin_bricks");
+        for (String waxed : new String[] {"", "waxed_"}) {
+            for (String stage : new String[] {"", "exposed_", "weathered_", "oxidized_"}) {
+                String block = waxed + (stage.isEmpty() ? "copper_block" : stage + "copper");
+                String cut = waxed + stage + "cut_copper";
+                cuts.add("*:" + block + "=*:" + cut + "*4");
+                cuts.add("*:" + block + "=*:" + cut + "_stairs*4");
+                cuts.add("*:" + block + "=*:" + cut + "_slab*8");
+                cuts.add("*:" + block + "=*:" + waxed + stage + "chiseled_copper*4");
+                cuts.add("*:" + block + "=*:" + waxed + stage + "copper_grate*4");
+                cuts.add("*:" + cut + "=*:" + cut + "_stairs");
+                cuts.add("*:" + cut + "=*:" + cut + "_slab*2");
+                cuts.add("*:" + cut + "=*:" + waxed + stage + "chiseled_copper");
+            }
+        }
+        // 26.3
+        cuts.add("*:sulfur=*:chiseled_sulfur");
+        cuts.add("*:cinnabar=*:chiseled_cinnabar");
+        return Collections.unmodifiableList(cuts);
+    }
+
+    /**
+     * Adds {@link #VANILLA_CUTS} for whichever of their blocks are installed. Each replaces any other
+     * count of the same result worked out from crafting (four copper blocks craft four grates, but
+     * vanilla cuts four grates from one).
+     */
+    private static void addVanillaCuts(Map<Long, Set<StackKey>> out) {
+        for (String entry : VANILLA_CUTS) {
+            String[] parts = entry.split("=", 2);
+            String named = resolve(parts[1]);
+            ItemStack output = named.isEmpty() ? ItemStack.EMPTY : parseWithCount(named);
+            if (output.isEmpty()) {
+                continue;
+            }
+            for (ItemStack input : resolveAll(parts[0])) {
+                Set<StackKey> results = out.get(key(input.getItem(), input.getMetadata()));
+                if (results != null) {
+                    java.util.Iterator<StackKey> it = results.iterator();
+                    while (it.hasNext()) {
+                        StackKey old = it.next();
+                        if (old.item == output.getItem() && old.meta == output.getMetadata()) {
+                            it.remove();
+                        }
+                    }
+                }
+                add(out, input, output);
+            }
+        }
+    }
+
+    /** @return the spec with a {@code *} namespace swapped for the first mod that has the item */
+    private static String resolve(String spec) {
+        if (!spec.startsWith("*:")) {
+            return spec;
+        }
+        String rest = spec.substring(2);
+        int star = rest.indexOf('*');
+        String path = star < 0 ? rest : rest.substring(0, star);
+        for (String mod : FAMILY) {
+            if (ForgeRegistries.ITEMS.containsKey(new ResourceLocation(mod, path))) {
+                return mod + ":" + rest;
+            }
+        }
+        return "";
+    }
+
+    /** @return every installed item the input spec names: with {@code *}, each mod's that has it */
+    private static List<ItemStack> resolveAll(String spec) {
+        List<ItemStack> stacks = new ArrayList<ItemStack>();
+        if (!spec.startsWith("*:")) {
+            ItemStack stack = parse(spec, 1);
+            if (!stack.isEmpty()) {
+                stacks.add(stack);
+            }
+            return stacks;
+        }
+        for (String mod : FAMILY) {
+            if (ForgeRegistries.ITEMS.containsKey(new ResourceLocation(mod, spec.substring(2)))) {
+                stacks.add(parse(mod + ":" + spec.substring(2), 1));
+            }
+        }
+        return stacks;
+    }
+
+    /** @return the cuts added for vanilla's sake, unresolved; for the self-test */
+    public static List<String> vanillaCutSpecs() {
+        return VANILLA_CUTS;
     }
 
     /** @return true if this recipe contributed anything. */
@@ -266,7 +398,8 @@ public final class StonecutterRecipes {
         }
 
         Block product = Block.getBlockFromItem(result.getItem());
-        if (product == Blocks.AIR) {
+        // Buttons and pressure plates are made one for one, but no stonecutter cuts them.
+        if (product == Blocks.AIR || product instanceof BlockButton || product instanceof BlockBasePressurePlate) {
             return false;
         }
 

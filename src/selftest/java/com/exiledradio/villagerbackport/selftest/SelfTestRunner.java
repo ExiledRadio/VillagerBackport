@@ -42,6 +42,7 @@ public final class SelfTestRunner {
             new Parity115SelfTest(),
             new Raids114SelfTest(),
             new Parity114SelfTest(),
+            new AuditFixesSelfTest(),
     };
 
     private final List<String> wanted;

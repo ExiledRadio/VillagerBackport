@@ -394,6 +394,8 @@ villagerbackport.general.mechanics.deadbushfuel=Мертвий кущ як па�
 villagerbackport.general.mechanics.deadbushfuel.short=Мертві кущі горять у печі.
 villagerbackport.general.mechanics.horsearmorlayer=Кінські обладунки з 1.14
 villagerbackport.general.mechanics.horsearmorlayer.short=Кінські обладунки більше не блимають червоним і видні на невидимих конях.
+villagerbackport.general.mechanics.sugarcanesegments=Сегменти цукрової тростини
+villagerbackport.general.mechanics.sugarcanesegments.short=Цукрова тростина ламається по одному сегменту.
 villagerbackport.general.mechanics.torchesonpanes=Смолоскипи на шибках
 villagerbackport.general.mechanics.torchesonpanes.short=Смолоскипи стоять на шибках і залізних ґратах.
 villagerbackport.general.mechanics.modernbookeditor=Редактор книг з 1.14
@@ -872,6 +874,7 @@ villagerbackport.general.mechanics.invisibilityhides.tooltip=Невидиміс�
 villagerbackport.general.mechanics.wolfkillscount.tooltip=Моб, убитий прирученим вовком, вважається вбитим власником вовка, тож лишає те, що випадає лише під час убивства гравцем, як починаючи з 1.14.
 villagerbackport.general.mechanics.deadbushfuel.tooltip=Мертві кущі горять у печі, на половину переплавлення одного предмета (починаючи з 1.14).
 villagerbackport.general.mechanics.horsearmorlayer.tooltip=Кінські обладунки малюються так, як у 1.14: поверх коня, а не намальованими на його шкурі, тож не блимають червоним, коли коня поранено, і лишаються видними на невидимому коні. Набуває чинності після перезапуску.
+villagerbackport.general.mechanics.sugarcanesegments.tooltip=Цукрова тростина ламається по одному сегменту за такт, коли зникає її опора, як починаючи з 1.14, а не весь стовп одразу.
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Смолоскипи та редстоунові смолоскипи стоять на шибках і залізних ґратах, як починаючи з 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=Редактор книги й пера в тому вигляді, як його переписали в 1.14: рухомий курсор, виділення тексту, копіювання, вирізання й вставлення, подвійне клацання виділяє слово, потрійне — сторінку, і 100 сторінок.
 # --- end config tooltips ---

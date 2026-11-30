@@ -36,6 +36,10 @@
 *   **With Game Drops 1.0.x (26.1 to 26.3), the weaponsmith's iron sword has 12 uses**, as in those versions. It had 3.
 *   Older backports keep their own trades.
 *   With a 26.4 backport, blocks and heads worn by baby villagers are drawn smaller, as in 26.4.
+*   **Sugar cane breaks one segment at a time**, as since 1.14.
+*   **Two by Two needs a fox, a cat and a panda**, and **A Balanced Diet sweet berries and suspicious stew**, as in 1.14.
+*   **Villagers and the wandering trader run from zoglins**, with Nether Update Backport.
+*   Fixed: the stonecutter offered stone buttons, and missed the purpur pillar, the other backports' chiseled blocks, copper grates (4 per block) and the longer chains (blackstone to polished blackstone brick slabs, tuff to tuff brick stairs).
 
 Needs Backport Core 1.5.0 or newer.
 

@@ -94,6 +94,7 @@ public final class Mechanics {
         CrouchSync.init();
         CrouchSync.register();
         ModernSiege.init();
+        SugarCane.register();
         // Backport Core's pose engine: 1.14's shorter crouch.
         Poses.register(new PoseRules() {
             @Override

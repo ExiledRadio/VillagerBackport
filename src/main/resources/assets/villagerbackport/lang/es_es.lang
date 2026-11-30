@@ -394,6 +394,8 @@ villagerbackport.general.mechanics.deadbushfuel=Arbusto muerto como combustible
 villagerbackport.general.mechanics.deadbushfuel.short=Los arbustos muertos arden en un horno.
 villagerbackport.general.mechanics.horsearmorlayer=Armadura de caballo de la 1.14
 villagerbackport.general.mechanics.horsearmorlayer.short=La armadura de caballo ya no parpadea en rojo y se ve en caballos invisibles.
+villagerbackport.general.mechanics.sugarcanesegments=Segmentos de caña de azúcar
+villagerbackport.general.mechanics.sugarcanesegments.short=La caña de azúcar se rompe segmento a segmento.
 villagerbackport.general.mechanics.torchesonpanes=Antorchas en paneles
 villagerbackport.general.mechanics.torchesonpanes.short=Las antorchas se sostienen sobre paneles de cristal y barrotes de hierro.
 villagerbackport.general.mechanics.modernbookeditor=Editor de libros de la 1.14
@@ -872,6 +874,7 @@ villagerbackport.general.mechanics.invisibilityhides.tooltip=La invisibilidad te
 villagerbackport.general.mechanics.wolfkillscount.tooltip=Una criatura matada por un lobo domesticado cuenta como matada por el dueño del lobo, así que suelta lo que solo se suelta al morir a manos de un jugador, como desde la 1.14.
 villagerbackport.general.mechanics.deadbushfuel.tooltip=Los arbustos muertos arden en un horno, durante la mitad de la fundición de un objeto (desde la 1.14).
 villagerbackport.general.mechanics.horsearmorlayer.tooltip=La armadura de caballo se dibuja como en la 1.14: sobre el caballo en vez de pintada en su piel, así que no parpadea en rojo cuando el caballo recibe daño y sigue visible en un caballo invisible. Se aplica al reiniciar.
+villagerbackport.general.mechanics.sugarcanesegments.tooltip=La caña de azúcar se rompe un segmento por tick cuando desaparece lo que la sostiene, como desde la 1.14, en lugar de toda la columna a la vez.
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Las antorchas y las antorchas de redstone se sostienen sobre paneles de cristal y barrotes de hierro, como desde la 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=El editor del libro y pluma tal como lo reescribió la 1.14: un cursor que se puede mover, selección de texto, copiar, cortar y pegar, doble clic para una palabra y triple clic para la página, y 100 páginas.
 # --- end config tooltips ---

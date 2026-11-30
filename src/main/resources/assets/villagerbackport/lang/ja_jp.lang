@@ -394,6 +394,8 @@ villagerbackport.general.mechanics.deadbushfuel=枯れ木を燃料に
 villagerbackport.general.mechanics.deadbushfuel.short=枯れ木がかまどで燃えます。
 villagerbackport.general.mechanics.horsearmorlayer=1.14の馬鎧
 villagerbackport.general.mechanics.horsearmorlayer.short=馬鎧が赤く点滅しなくなり、透明な馬にも表示されます。
+villagerbackport.general.mechanics.sugarcanesegments=サトウキビの段
+villagerbackport.general.mechanics.sugarcanesegments.short=サトウキビが1段ずつ壊れます。
 villagerbackport.general.mechanics.torchesonpanes=板ガラスに松明
 villagerbackport.general.mechanics.torchesonpanes.short=松明がガラス板と鉄格子の上に立ちます。
 villagerbackport.general.mechanics.modernbookeditor=1.14の本エディター
@@ -872,6 +874,7 @@ villagerbackport.general.mechanics.invisibilityhides.tooltip=透明化によっ�
 villagerbackport.general.mechanics.wolfkillscount.tooltip=飼いならしたオオカミが倒したモブは、オオカミの飼い主が倒したものとして扱われ、プレイヤーが倒したときだけ落とすアイテムも落とします（1.14以降と同じ）。
 villagerbackport.general.mechanics.deadbushfuel.tooltip=枯れ木がかまどで燃え、アイテム半個分の精錬ができます（1.14以降）。
 villagerbackport.general.mechanics.horsearmorlayer.tooltip=馬鎧を1.14と同じ方法で描画します。馬の皮膚に描き込むのではなく馬の上に重ねるので、馬がダメージを受けても赤く点滅せず、透明な馬にも表示されたままになります。再起動後に反映されます。
+villagerbackport.general.mechanics.sugarcanesegments.tooltip=支えがなくなったサトウキビが、柱ごと一度にではなく1ティックに1段ずつ壊れます（1.14以降と同じ）。
 villagerbackport.general.mechanics.torchesonpanes.tooltip=松明とレッドストーントーチがガラス板と鉄格子の上に立ちます（1.14以降と同じ）。
 villagerbackport.general.mechanics.modernbookeditor.tooltip=1.14で作り直された本と羽根ペンのエディターです。動かせるカーソル、テキスト選択、コピー・切り取り・貼り付け、ダブルクリックで単語、トリプルクリックでページを選択でき、100ページまで書けます。
 # --- end config tooltips ---

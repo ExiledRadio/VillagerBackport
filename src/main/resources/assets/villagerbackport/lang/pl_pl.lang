@@ -394,6 +394,8 @@ villagerbackport.general.mechanics.deadbushfuel=Uschnięty krzak jako paliwo
 villagerbackport.general.mechanics.deadbushfuel.short=Uschnięte krzaki palą się w piecu.
 villagerbackport.general.mechanics.horsearmorlayer=Zbroja końska z 1.14
 villagerbackport.general.mechanics.horsearmorlayer.short=Zbroja końska nie miga już na czerwono i widać ją na niewidzialnych koniach.
+villagerbackport.general.mechanics.sugarcanesegments=Segmenty trzciny cukrowej
+villagerbackport.general.mechanics.sugarcanesegments.short=Trzcina cukrowa łamie się po jednym segmencie.
 villagerbackport.general.mechanics.torchesonpanes=Pochodnie na szybach
 villagerbackport.general.mechanics.torchesonpanes.short=Pochodnie stoją na szybach i żelaznych kratach.
 villagerbackport.general.mechanics.modernbookeditor=Edytor książek z 1.14
@@ -872,6 +874,7 @@ villagerbackport.general.mechanics.invisibilityhides.tooltip=Niewidzialność uk
 villagerbackport.general.mechanics.wolfkillscount.tooltip=Mob zabity przez oswojonego wilka liczy się jako zabity przez właściciela wilka, więc upuszcza to, co wypada tylko po zabiciu przez gracza, jak od 1.14.
 villagerbackport.general.mechanics.deadbushfuel.tooltip=Uschnięte krzaki palą się w piecu przez połowę czasu przetapiania jednego przedmiotu (od 1.14).
 villagerbackport.general.mechanics.horsearmorlayer.tooltip=Zbroja końska jest rysowana tak jak w 1.14: na koniu, a nie namalowana na jego skórze, więc nie miga na czerwono, gdy koń jest ranny, i pozostaje widoczna na niewidzialnym koniu. Działa po ponownym uruchomieniu.
+villagerbackport.general.mechanics.sugarcanesegments.tooltip=Trzcina cukrowa łamie się po jednym segmencie na tick, gdy zniknie jej podpora, jak od 1.14, zamiast całej kolumny naraz.
 villagerbackport.general.mechanics.torchesonpanes.tooltip=Pochodnie i pochodnie redstone stoją na szybach i żelaznych kratach, jak od 1.14.
 villagerbackport.general.mechanics.modernbookeditor.tooltip=Edytor książki z piórem w wersji przepisanej w 1.14: ruchomy kursor, zaznaczanie tekstu, kopiowanie, wycinanie i wklejanie, dwuklik zaznacza słowo, a trzyklik stronę, i 100 stron.
 # --- end config tooltips ---
