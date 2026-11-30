@@ -35,8 +35,11 @@ final class VillageFeatures {
     }
 
     static void place(String feature, World world, Random random, BlockPos pos) {
-        if (feature.endsWith("_tree") && com.exiledradio.backportcore.compat.DynamicTrees.grow(world, pos, random, feature)) {
-            return;   // Dynamic Trees grows its own trees in this biome: the village gets its dynamic tree
+        if (feature.endsWith("_tree") && com.exiledradio.backportcore.compat.DynamicTrees.has(world, pos, feature)) {
+            // Dynamic Trees grows its own trees in this biome: the village gets its dynamic tree, or none where
+            // Dynamic Trees refuses the spot, as in its own worldgen.
+            com.exiledradio.backportcore.compat.DynamicTrees.grow(world, pos, random, feature);
+            return;
         }
         if ("normal_tree".equals(feature)) {
             new WorldGenTrees(false).generate(world, random, pos);

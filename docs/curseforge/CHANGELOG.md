@@ -1,6 +1,7 @@
 # 2.8.1
 
 *   **CraftTweaker support**: scripts can change the stonecutter, fletching table, smoker, blast furnace, campfire and composter, and villager and wandering trader trades (`mods.backport.*`, see Backport Core's guide).
+*   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static village tree there.
 
 Needs Backport Core 1.5.1 or newer.
 
