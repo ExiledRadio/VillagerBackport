@@ -245,6 +245,27 @@ public final class Compostables {
         if (stack.isEmpty()) {
             return 0.0F;
         }
+        // Scripts' changes (mods.backport.Composter, kept by Backport Core) go over everything below.
+        return com.exiledradio.backportcore.tweak.RecipeTweaks.value(
+                com.exiledradio.backportcore.tweak.RecipeTweaks.COMPOSTABLES, stack, ownChanceFor(stack));
+    }
+
+    /** {@code /backporttweaks composter <item>}: the item's chance. */
+    public static java.util.List<String> probe(String[] args) {
+        java.util.List<String> out = new java.util.ArrayList<String>();
+        if (args.length == 0) {
+            out.add("Name an item, such as minecraft:wheat_seeds.");
+            return out;
+        }
+        ItemStack stack = com.exiledradio.backportcore.tweak.RecipeTweaks.stack(args[0]);
+        float chance = chanceFor(stack);
+        if (chance > 0.0F) {
+            out.add(com.exiledradio.backportcore.tweak.RecipeTweaks.describe(stack) + ": " + chance);
+        }
+        return out;
+    }
+
+    private static float ownChanceFor(ItemStack stack) {
 
         Float exact = CHANCES.get(key(stack.getItem(), stack.getMetadata()));
         if (exact != null) {

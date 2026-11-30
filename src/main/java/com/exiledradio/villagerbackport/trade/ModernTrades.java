@@ -188,11 +188,29 @@ public final class ModernTrades {
 
     /**
      * @return a level's pool: this mod's table, then whatever other mods added to it through Backport
-     * Core's {@code TradeRegistry}
+     * Core's {@code TradeRegistry}, then the scripts' changes ({@code mods.backport.VillagerTrades}, Core's
+     * {@code TradeTweaks})
      */
     private static List<Trade> pool(String careerKey, int tier, Trade[] own) {
-        List<Trade> pool = new ArrayList<Trade>(Arrays.asList(own));
-        for (final TradeRegistry.VillagerTrade added : TradeRegistry.villagerTrades(careerKey, tier)) {
+        List<TradeRegistry.VillagerTrade> base = new ArrayList<TradeRegistry.VillagerTrade>();
+        for (final Trade trade : own) {
+            base.add(new TradeRegistry.VillagerTrade() {
+                @Override
+                public boolean available() {
+                    return trade.available();
+                }
+
+                @Nullable
+                @Override
+                public MerchantRecipe offer(@Nullable EntityVillager villager, Random random) {
+                    return trade.offer(villager, random);
+                }
+            });
+        }
+        base.addAll(TradeRegistry.villagerTrades(careerKey, tier));
+        List<Trade> pool = new ArrayList<Trade>();
+        for (final TradeRegistry.VillagerTrade added
+                : com.exiledradio.backportcore.tweak.TradeTweaks.villagerPool(careerKey, tier, base)) {
             pool.add(new Trade() {
                 @Override
                 public boolean available() {
@@ -207,6 +225,53 @@ public final class ModernTrades {
             });
         }
         return pool;
+    }
+
+    /**
+     * {@code /backporttweaks villagertrades [career] [level]}: the careers with tables, or one example of each
+     * trade a career's pools can offer now (a trade a script removed shows nothing).
+     */
+    public static List<String> probe(String[] args) {
+        List<String> out = new ArrayList<String>();
+        if (args.length == 0) {
+            List<String> careers = new ArrayList<String>(TABLES.keySet());
+            Collections.sort(careers);
+            out.addAll(careers);
+            return out;
+        }
+        Trade[][] tiers = TABLES.get(args[0]);
+        if (tiers == null) {
+            return out;
+        }
+        int only = 0;
+        if (args.length > 1) {
+            try {
+                only = Integer.parseInt(args[1]);
+            } catch (NumberFormatException ignored) {
+                // Every level.
+            }
+        }
+        Random random = new Random(0L);
+        for (int tier = 1; tier <= tiers.length; tier++) {
+            if (only != 0 && tier != only) {
+                continue;
+            }
+            for (Trade trade : pool(args[0], tier, tiers[tier - 1])) {
+                MerchantRecipe recipe = trade.available() ? trade.offer(null, random) : null;
+                if (recipe != null) {
+                    out.add("level " + tier + ": " + describe(recipe));
+                }
+            }
+        }
+        return out;
+    }
+
+    /** {@code 12 x minecraft:wheat + nothing -> minecraft:emerald}, as the probes print a trade. */
+    public static String describe(MerchantRecipe recipe) {
+        return com.exiledradio.backportcore.tweak.RecipeTweaks.describe(recipe.getItemToBuy())
+                + (recipe.hasSecondItemToBuy() ? " + " + com.exiledradio.backportcore.tweak.RecipeTweaks.describe(
+                recipe.getSecondItemToBuy()) : "")
+                + " -> " + com.exiledradio.backportcore.tweak.RecipeTweaks.describe(recipe.getItemToSell());
     }
 
     // ---------------------------------------------------------------------------------------------

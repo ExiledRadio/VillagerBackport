@@ -1,3 +1,9 @@
+# 2.8.1
+
+*   **CraftTweaker support**: scripts can change the stonecutter, fletching table, smoker, blast furnace, campfire and composter, and villager and wandering trader trades (`mods.backport.*`, see Backport Core's guide).
+
+Needs Backport Core 1.5.1 or newer.
+
 # 2.8.0
 
 *   Fixed: with Pulsar Lighting Engine, a new chunk with a sea pickle in it could crash the game while it was lit.

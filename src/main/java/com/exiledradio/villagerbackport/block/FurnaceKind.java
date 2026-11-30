@@ -1,5 +1,9 @@
 package com.exiledradio.villagerbackport.block;
 
+import com.exiledradio.backportcore.tweak.RecipeTweaks;
+import com.exiledradio.backportcore.tweak.TweakList;
+import com.exiledradio.backportcore.tweak.TweakRecipe;
+
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
@@ -27,21 +31,34 @@ import net.minecraftforge.oredict.OreDictionary;
  *
  * <p>Both are answered from the furnace recipe list and the ore dictionary, so a modded ore is
  * accepted the moment its mod registers it properly - with no list here to maintain.
+ *
+ * <p>Scripts change both ({@code mods.backport.Smoker}, {@code mods.backport.BlastFurnace}, kept by Backport
+ * Core): an added recipe needs no furnace recipe, and a removed one still smelts in a furnace.
  */
 public enum FurnaceKind {
 
     /** Cooks food, and nothing else. */
     SMOKER {
         @Override
-        public boolean accepts(ItemStack stack) {
+        boolean takesByRule(ItemStack stack) {
             return smeltResultOf(stack).getItem() instanceof ItemFood;
+        }
+
+        @Override
+        public TweakList<TweakRecipe> tweaks() {
+            return RecipeTweaks.SMOKER_RECIPES;
         }
     },
 
     /** Smelts ores and metals, and nothing else. */
     BLAST_FURNACE {
         @Override
-        public boolean accepts(ItemStack stack) {
+        public TweakList<TweakRecipe> tweaks() {
+            return RecipeTweaks.BLAST_FURNACE_RECIPES;
+        }
+
+        @Override
+        boolean takesByRule(ItemStack stack) {
             if (hasOrePrefix(stack, "ore")) {
                 return true;
             }
@@ -58,7 +75,27 @@ public enum FurnaceKind {
     public static final int COOK_TIME = 100;
 
     /** @return true if this furnace will take the item. */
-    public abstract boolean accepts(ItemStack stack);
+    public boolean accepts(ItemStack stack) {
+        return !result(stack).isEmpty();
+    }
+
+    /**
+     * @return what this furnace makes of the item, or empty if it will not take it: a script's recipe for it,
+     * otherwise its furnace result if the rule above takes it and no script removed it. Not a copy.
+     */
+    public ItemStack result(ItemStack stack) {
+        if (stack.isEmpty()) {
+            return ItemStack.EMPTY;
+        }
+        ItemStack own = takesByRule(stack) ? smeltResultOf(stack) : ItemStack.EMPTY;
+        return RecipeTweaks.result(tweaks(), stack, own);
+    }
+
+    /** The rule this kind takes items by, before scripts. */
+    abstract boolean takesByRule(ItemStack stack);
+
+    /** Scripts' changes to this kind's recipes. */
+    public abstract TweakList<TweakRecipe> tweaks();
 
     /**
      * @return what the item smelts into, or empty if it does not smelt at all.

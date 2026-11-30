@@ -60,14 +60,42 @@ public final class CookingBooks {
         }
     }
 
-    /** The furnace recipes whose input the block takes (what its input slot accepts). */
+    /** The furnace recipes whose input the block takes (what its input slot accepts), then scripts' added ones. */
     private static Map<ItemStack, ItemStack> furnaceRecipesFor(FurnaceKind kind) {
         Map<ItemStack, ItemStack> out = new LinkedHashMap<ItemStack, ItemStack>();
         for (Map.Entry<ItemStack, ItemStack> e : FurnaceRecipes.instance().getSmeltingList().entrySet()) {
             ItemStack in = e.getKey();
-            if (in != null && !in.isEmpty() && e.getValue() != null && !e.getValue().isEmpty() && kind.accepts(in)) {
-                out.put(e.getKey(), e.getValue());
+            if (in != null && !in.isEmpty() && e.getValue() != null && !e.getValue().isEmpty()) {
+                ItemStack result = kind.result(in);
+                if (!result.isEmpty()) {
+                    out.put(e.getKey(), result);
+                }
             }
+        }
+        for (com.exiledradio.backportcore.tweak.TweakRecipe recipe : kind.tweaks().added()) {
+            for (ItemStack in : recipe.input.getMatchingStacks()) {
+                if (!in.isEmpty() && !kind.result(in).isEmpty()) {
+                    out.put(in, kind.result(in));
+                }
+            }
+        }
+        return out;
+    }
+
+    /** {@code /backporttweaks smoker [item]} (or {@code blastfurnace}): what one item makes, or every recipe. */
+    public static java.util.List<String> probe(FurnaceKind kind, String[] args) {
+        java.util.List<String> out = new java.util.ArrayList<String>();
+        if (args.length > 0) {
+            ItemStack in = com.exiledradio.backportcore.tweak.RecipeTweaks.stack(args[0]);
+            if (!kind.result(in).isEmpty()) {
+                out.add(com.exiledradio.backportcore.tweak.RecipeTweaks.describe(in) + " -> "
+                        + com.exiledradio.backportcore.tweak.RecipeTweaks.describe(kind.result(in)));
+            }
+            return out;
+        }
+        for (Map.Entry<ItemStack, ItemStack> e : furnaceRecipesFor(kind).entrySet()) {
+            out.add(com.exiledradio.backportcore.tweak.RecipeTweaks.describe(e.getKey()) + " -> "
+                    + com.exiledradio.backportcore.tweak.RecipeTweaks.describe(e.getValue()));
         }
         return out;
     }

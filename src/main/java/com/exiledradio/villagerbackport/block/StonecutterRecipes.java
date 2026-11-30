@@ -1,5 +1,7 @@
 package com.exiledradio.villagerbackport.block;
 
+import com.exiledradio.backportcore.tweak.TweakList;
+import com.exiledradio.backportcore.tweak.TweakRecipe;
 import com.exiledradio.villagerbackport.ModConfig;
 import com.exiledradio.villagerbackport.VillagerBackport;
 
@@ -89,6 +91,9 @@ public final class StonecutterRecipes {
 
     private boolean built;
 
+    /** The scripts' change count ({@link CutterKind#tweaks()}) the table was built at. */
+    private int tweaksBuiltAt;
+
     private StonecutterRecipes(CutterKind kind) {
         this.kind = kind;
     }
@@ -155,9 +160,11 @@ public final class StonecutterRecipes {
 
     private void build() {
         synchronized (RESULTS) {
-            if (built) {
+            if (built && tweaksBuiltAt == this.kind.tweaks().changes()) {
                 return;
             }
+            RESULTS.clear();
+            tweaksBuiltAt = this.kind.tweaks().changes();
 
             // Set before the work, not after: anything that queries during the build gets an empty
             // answer rather than recursing into another build.
@@ -176,6 +183,7 @@ public final class StonecutterRecipes {
 
             addConfigured(gathered);
             removeBlocked(gathered);
+            applyTweaks(gathered);
 
             for (Map.Entry<Long, Set<StackKey>> entry : gathered.entrySet()) {
                 List<StackKey> keys = new ArrayList<StackKey>(entry.getValue());
@@ -545,6 +553,54 @@ public final class StonecutterRecipes {
                 out.remove(key(blocked.getItem(), blocked.getMetadata()));
             }
         }
+    }
+
+    /**
+     * Scripts' changes ({@code mods.backport.Stonecutter} and {@code mods.backport.Fletching}, kept by Backport
+     * Core): removes take cuts out of the derived and configured ones, then the added cuts go in.
+     */
+    private void applyTweaks(Map<Long, Set<StackKey>> out) {
+        TweakList<TweakRecipe> tweaks = this.kind.tweaks();
+        if (tweaks.isEmpty()) {
+            return;
+        }
+        for (java.util.Iterator<Map.Entry<Long, Set<StackKey>>> it = out.entrySet().iterator(); it.hasNext(); ) {
+            Map.Entry<Long, Set<StackKey>> entry = it.next();
+            Item item = Item.getItemById((int) (entry.getKey() >>> 32));
+            if (item == null) {
+                continue;
+            }
+            ItemStack input = new ItemStack(item, 1, (int) entry.getKey().longValue());
+            for (java.util.Iterator<StackKey> each = entry.getValue().iterator(); each.hasNext(); ) {
+                if (!tweaks.keeps(TweakRecipe.of(input, each.next().toStack()))) {
+                    each.remove();
+                }
+            }
+            if (entry.getValue().isEmpty()) {
+                it.remove();
+            }
+        }
+        for (TweakRecipe recipe : tweaks.added()) {
+            for (ItemStack input : recipe.input.getMatchingStacks()) {
+                ItemStack single = input.copy();
+                single.setCount(1);
+                add(out, single, recipe.output.copy());
+            }
+        }
+    }
+
+    /** {@code /backporttweaks stonecutter <item>} (or {@code fletching}): what the item cuts into. */
+    public static List<String> probe(CutterKind kind, String[] args) {
+        List<String> out = new ArrayList<String>();
+        if (args.length == 0) {
+            out.add("Name an input item, such as minecraft:stone.");
+            return out;
+        }
+        ItemStack input = com.exiledradio.backportcore.tweak.RecipeTweaks.stack(args[0]);
+        for (ItemStack result : of(kind).resultsFor(input)) {
+            out.add(com.exiledradio.backportcore.tweak.RecipeTweaks.describe(result));
+        }
+        return out;
     }
 
     /** Parses {@code modid:name[:meta]} with an optional trailing {@code *count}. */

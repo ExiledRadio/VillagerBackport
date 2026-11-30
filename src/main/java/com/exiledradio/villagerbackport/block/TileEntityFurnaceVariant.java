@@ -163,7 +163,7 @@ public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
             return false;
         }
 
-        ItemStack result = FurnaceRecipes.instance().getSmeltingResult(input);
+        ItemStack result = kind().result(input);
         if (result.isEmpty()) {
             return false;
         }
@@ -187,7 +187,7 @@ public abstract class TileEntityFurnaceVariant extends TileEntityFurnace {
         }
 
         ItemStack input = getStackInSlot(INPUT);
-        ItemStack result = FurnaceRecipes.instance().getSmeltingResult(input);
+        ItemStack result = kind().result(input);
         ItemStack output = getStackInSlot(OUTPUT);
 
         if (output.isEmpty()) {
