@@ -119,14 +119,30 @@ public final class TraderTrades {
         return out;
     }
 
-    /** @return this mod's pool, then whatever other mods added to it through Backport Core's TradeRegistry */
+    /**
+     * @return this mod's pool, then whatever other mods added to it through Backport Core's TradeRegistry, then
+     * the scripts' changes ({@code mods.backport.WanderingTrader}, Core's {@code TradeTweaks})
+     */
     private static List<Trade> pool(List<Trade> own, TradeRegistry.TraderPool which) {
-        List<TradeRegistry.TraderTrade> added = TradeRegistry.traderTrades(which);
-        if (added.isEmpty()) {
-            return own;
+        List<TradeRegistry.TraderTrade> base = new ArrayList<TradeRegistry.TraderTrade>();
+        for (final Trade trade : own) {
+            base.add(new TradeRegistry.TraderTrade() {
+                @Override
+                public boolean available() {
+                    return trade.available();
+                }
+
+                @Nullable
+                @Override
+                public MerchantRecipe offer(Random random) {
+                    return trade.offer(random);
+                }
+            });
         }
-        List<Trade> pool = new ArrayList<Trade>(own);
-        for (final TradeRegistry.TraderTrade trade : added) {
+        base.addAll(TradeRegistry.traderTrades(which));
+        List<Trade> pool = new ArrayList<Trade>();
+        for (final TradeRegistry.TraderTrade trade
+                : com.exiledradio.backportcore.tweak.TradeTweaks.traderPool(which, base)) {
             pool.add(new Trade() {
                 @Override
                 public boolean available() {
@@ -141,6 +157,27 @@ public final class TraderTrades {
             });
         }
         return pool;
+    }
+
+    /** {@code /backporttweaks wanderingtrader [pool]}: one example of each trade the pools can offer now. */
+    public static List<String> probe(String[] args) {
+        List<String> out = new ArrayList<String>();
+        Random random = new Random(0L);
+        List[] own = {BUYING, SPECIAL, ORDINARY};
+        TradeRegistry.TraderPool[] pools = TradeRegistry.TraderPool.values();
+        for (int i = 0; i < pools.length; i++) {
+            String name = pools[i].name().toLowerCase(java.util.Locale.ROOT);
+            if (args.length > 0 && !args[0].equalsIgnoreCase(name)) {
+                continue;
+            }
+            for (Trade trade : pool((List<Trade>) own[i], pools[i])) {
+                MerchantRecipe recipe = trade.available() ? trade.offer(random) : null;
+                if (recipe != null) {
+                    out.add(name + ": " + com.exiledradio.villagerbackport.trade.ModernTrades.describe(recipe));
+                }
+            }
+        }
+        return out;
     }
 
     private static void pick(MerchantRecipeList list, List<Trade> pool, int count, Random random) {

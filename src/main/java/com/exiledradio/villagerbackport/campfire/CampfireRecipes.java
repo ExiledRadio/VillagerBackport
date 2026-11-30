@@ -81,6 +81,13 @@ public final class CampfireRecipes {
         if (input.isEmpty()) {
             return ItemStack.EMPTY;
         }
+        // Scripts' changes (mods.backport.Campfire, kept by Backport Core) go over the rule and the config.
+        ItemStack out = com.exiledradio.backportcore.tweak.RecipeTweaks.result(
+                com.exiledradio.backportcore.tweak.RecipeTweaks.CAMPFIRE_RECIPES, input, ownResult(input));
+        return out.isEmpty() ? ItemStack.EMPTY : sized(out);
+    }
+
+    private static ItemStack ownResult(ItemStack input) {
         load();
         for (Key key : excluded) {
             if (key.matches(input)) {
@@ -123,6 +130,34 @@ public final class CampfireRecipes {
             ItemStack r = result(in);
             if (!r.isEmpty()) {
                 out.put(in, r);
+            }
+        }
+        for (com.exiledradio.backportcore.tweak.TweakRecipe recipe
+                : com.exiledradio.backportcore.tweak.RecipeTweaks.CAMPFIRE_RECIPES.added()) {
+            for (ItemStack in : recipe.input.getMatchingStacks()) {
+                ItemStack r = result(in);
+                if (!in.isEmpty() && !r.isEmpty()) {
+                    out.put(in, r);
+                }
+            }
+        }
+        return out;
+    }
+
+    /** {@code /backporttweaks campfire [item]}: what one item cooks into, or every recipe. */
+    public static java.util.List<String> probe(String[] args) {
+        java.util.List<String> out = new java.util.ArrayList<String>();
+        java.util.Map<ItemStack, ItemStack> all = new java.util.LinkedHashMap<ItemStack, ItemStack>();
+        if (args.length > 0) {
+            ItemStack in = com.exiledradio.backportcore.tweak.RecipeTweaks.stack(args[0]);
+            all.put(in, result(in));
+        } else {
+            all.putAll(recipes());
+        }
+        for (java.util.Map.Entry<ItemStack, ItemStack> e : all.entrySet()) {
+            if (!e.getValue().isEmpty()) {
+                out.add(com.exiledradio.backportcore.tweak.RecipeTweaks.describe(e.getKey()) + " -> "
+                        + com.exiledradio.backportcore.tweak.RecipeTweaks.describe(e.getValue()));
             }
         }
         return out;

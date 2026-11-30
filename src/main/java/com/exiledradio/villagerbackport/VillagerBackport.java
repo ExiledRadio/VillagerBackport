@@ -35,7 +35,7 @@ import org.apache.logging.log4j.Logger;
         // hiding, smithing upgrades and the terrain the villages are planned on.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/villagerbackport.json",
-        dependencies = "required-after:backportcore@[1.5.0,)",
+        dependencies = "required-after:backportcore@[1.5.1,)",
         // A client without the mod can still join a server that has it: the trading changes are all
         // server-side, and the server sends the resulting trade list the way it always does. Such a
         // client will not see this mod's blocks, so a server using them should expect it installed.
@@ -52,6 +52,34 @@ public final class VillagerBackport {
     /** Required by Forge's GUI system, which keys screens on the owning mod instance. */
     @Mod.Instance(MOD_ID)
     public static VillagerBackport instance;
+
+    /**
+     * The systems this mod applies CraftTweaker's {@code mods.backport.*} changes to (Backport Core keeps them; see
+     * Core's docs/CRAFTTWEAKER.md), each with what {@code /backporttweaks} prints. Lambdas, not method references,
+     * so no system class loads before its content is registered.
+     */
+    private static void registerTweaks() {
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.STONECUTTER,
+                MOD_ID, args -> com.exiledradio.villagerbackport.block.StonecutterRecipes.probe(
+                        com.exiledradio.villagerbackport.block.CutterKind.STONE, args));
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.FLETCHING,
+                MOD_ID, args -> com.exiledradio.villagerbackport.block.StonecutterRecipes.probe(
+                        com.exiledradio.villagerbackport.block.CutterKind.WOOD, args));
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.SMOKER,
+                MOD_ID, args -> com.exiledradio.villagerbackport.block.CookingBooks.probe(
+                        com.exiledradio.villagerbackport.block.FurnaceKind.SMOKER, args));
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.BLAST_FURNACE,
+                MOD_ID, args -> com.exiledradio.villagerbackport.block.CookingBooks.probe(
+                        com.exiledradio.villagerbackport.block.FurnaceKind.BLAST_FURNACE, args));
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.CAMPFIRE,
+                MOD_ID, args -> com.exiledradio.villagerbackport.campfire.CampfireRecipes.probe(args));
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.COMPOSTER,
+                MOD_ID, args -> com.exiledradio.villagerbackport.block.Compostables.probe(args));
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.VILLAGER_TRADES,
+                MOD_ID, args -> com.exiledradio.villagerbackport.trade.ModernTrades.probe(args));
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.WANDERING_TRADER,
+                MOD_ID, args -> com.exiledradio.villagerbackport.trader.TraderTrades.probe(args));
+    }
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
@@ -83,6 +111,7 @@ public final class VillagerBackport {
                 () -> ModConfig.workstations.netheriteUpgrades,
                 () -> ModConfig.workstations.netheriteNameMatching,
                 () -> ModConfig.workstations.removeCraftingUpgrades);
+        registerTweaks();
         com.exiledradio.backportcore.ownership.BlockOwnership.provides(MOD_ID,
                 com.exiledradio.villagerbackport.woodset.WoodsetContent::enabled);
         net.minecraftforge.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());

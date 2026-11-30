@@ -2,6 +2,10 @@ package com.exiledradio.villagerbackport.block;
 
 import com.exiledradio.villagerbackport.ModConfig;
 
+import com.exiledradio.backportcore.tweak.RecipeTweaks;
+import com.exiledradio.backportcore.tweak.TweakList;
+import com.exiledradio.backportcore.tweak.TweakRecipe;
+
 import net.minecraft.block.material.Material;
 
 /**
@@ -39,6 +43,11 @@ public enum CutterKind {
         String[] blocked() {
             return ModConfig.workstations.blockedStonecutterInputs;
         }
+
+        @Override
+        TweakList<TweakRecipe> tweaks() {
+            return RecipeTweaks.STONECUTTER_RECIPES;
+        }
     },
 
     WOOD(Material.WOOD) {
@@ -56,6 +65,11 @@ public enum CutterKind {
         String[] blocked() {
             return ModConfig.workstations.blockedFletchingInputs;
         }
+
+        @Override
+        TweakList<TweakRecipe> tweaks() {
+            return RecipeTweaks.FLETCHING_RECIPES;
+        }
     };
 
     final Material material;
@@ -72,4 +86,7 @@ public enum CutterKind {
 
     /** Blocks this saw will not accept, whatever the rules decided. */
     abstract String[] blocked();
+
+    /** Scripts' changes to this saw's cuts, kept by Backport Core. */
+    abstract TweakList<TweakRecipe> tweaks();
 }
