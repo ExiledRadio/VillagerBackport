@@ -2,7 +2,7 @@ package com.exiledradio.villagerbackport.block;
 
 import com.exiledradio.backportcore.recipe.book.SmeltingBook;
 import com.exiledradio.backportcore.recipe.book.SmeltingBooks;
-import com.exiledradio.villagerbackport.campfire.CampfireRecipes;
+import com.exiledradio.backportcore.shared.campfire.CampfireRecipes;
 
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
@@ -53,7 +53,7 @@ public final class CookingBooks {
                     "gui.recipebook.toggleRecipes.smokable", new ItemStack(smoker),
                     new SmeltingBook.Tab(s -> true, new ItemStack(Items.PORKCHOP))));
         }
-        Block campfire = Block.getBlockFromName("villagerbackport:campfire");
+        Block campfire = Block.getBlockFromName("backportcore:campfire");
         if (campfire != null) {
             SmeltingBooks.register(new SmeltingBook(new ResourceLocation("minecraft", "campfire"), c -> false, 0, 1, 2,
                     CampfireRecipes::recipes, s -> false, "gui.recipebook.toggleRecipes.smeltable", new ItemStack(campfire)));

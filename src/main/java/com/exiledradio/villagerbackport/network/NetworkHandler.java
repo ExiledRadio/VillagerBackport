@@ -45,8 +45,7 @@ public final class NetworkHandler {
         // 26.3: a trade list sent again to an open trade screen. See trade.TradeScreen.
         channel.registerMessage(PacketTradeList.Handler.class, PacketTradeList.class, 7, Side.CLIENT);
         // 1.14 completion streams own ids 10-19 (docs/V14_COMPLETION_PLAN.md).
-        channel.registerMessage(com.exiledradio.villagerbackport.campfire.PacketCampfireDowse.Handler.class,
-                com.exiledradio.villagerbackport.campfire.PacketCampfireDowse.class, 18, Side.CLIENT);
+        // 18 was the campfire's dowsing burst, Backport Core's since 2.8.1 (its own channel).
         // flora: which mooshrooms are brown. See flora.Mooshrooms.
         channel.registerMessage(com.exiledradio.villagerbackport.flora.PacketMooshroomType.Handler.class,
                 com.exiledradio.villagerbackport.flora.PacketMooshroomType.class, 19, Side.CLIENT);

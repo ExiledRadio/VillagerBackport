@@ -94,7 +94,7 @@ public final class ModConfig {
 
     @Config.LangKey("config.villagerbackport.campfire")
     @Config.Comment("The campfire.")
-    @Setting.Feature(icon = "villagerbackport:campfire")
+    @Setting.Feature(icon = "backportcore:campfire")
     public static final Campfire campfire = new Campfire();
 
     @Config.LangKey("config.villagerbackport.flora")
@@ -109,7 +109,7 @@ public final class ModConfig {
 
     @Config.LangKey("config.villagerbackport.villageBlocks")
     @Config.Comment("1.14's stripped logs, wood trapdoors, buttons and pressure plates, and blue ice.")
-    @Setting.Feature(icon = "villagerbackport:stripped_oak_log")
+    @Setting.Feature(icon = "backportcore:stripped_oak_log")
     public static final VillageBlocks villageBlocks = new VillageBlocks();
 
     @Config.LangKey("config.villagerbackport.mechanics")
@@ -1771,13 +1771,7 @@ public final class ModConfig {
     /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
     public static final class Campfire {
 
-        @Config.Comment({
-                "Whether this mod adds the campfire.",
-                "When false it is not registered: villages place Future MC's campfire if it is installed,",
-                "and leave the spot empty if not."
-        })
-        @Config.RequiresMcRestart
-        public boolean enabled = true;
+        // No "enabled" since 2.8.1: the campfire is Backport Core's (its shared blocks), in every game.
 
         @Config.Comment({
                 "How long one item takes to cook, in ticks. 1.14's is 600 (30 seconds), three times",
@@ -1889,32 +1883,19 @@ public final class ModConfig {
     }
 
     /**
-     * The last blocks 1.14's villages place that 1.12.2 lacks (the {@code woodset} package). Extends
+     * The last blocks 1.14's villages place that 1.12.2 lacks, Backport Core's since 2.8.1 (its shared blocks). Extends
      * {@code Object}, as every category must.
      */
     public static final class VillageBlocks {
 
-        @Config.Comment({
-                "Whether this mod adds the rest of the blocks 1.14's villages are built from:",
-                "stripped logs and stripped wood in all six woods, trapdoors, buttons and pressure",
-                "plates in the five woods that are not oak, and blue ice. Sea pickles are Update",
-                "Aquatic Backport's.",
-                "",
-                "With it on, villages place them; off, villages use another mod's (Future MC, Quark,",
-                "Farmer's Future Delight, Oceanic Expanse) or 1.12.2 stand-ins as before. Also narrows",
-                "vanilla's trapdoor, button and pressure plate recipes to oak planks, as 1.14 did, so",
-                "each wood makes its own.",
-                "",
-                "Turning it off in a world that has them deletes them."
-        })
-        @Config.RequiresMcRestart
-        public boolean enabled = true;
+        // No "enabled" since 2.8.1: these blocks are Backport Core's (its shared blocks), in every game.
 
         @Config.Comment({
                 "Right-clicking a vanilla log or bark block with any axe strips it, as in 1.14: the",
                 "stripped log keeps its direction, bark becomes stripped wood, and the axe takes one",
                 "point of damage. Does nothing if another mod (Future MC, Quark) already handled the",
-                "click, or when villageBlocks.enabled is off."
+                "click. The stripped logs are Backport Core's; Update Aquatic Backport has the same",
+                "setting, and either one off turns it off."
         })
         public boolean axeStripping = true;
     }

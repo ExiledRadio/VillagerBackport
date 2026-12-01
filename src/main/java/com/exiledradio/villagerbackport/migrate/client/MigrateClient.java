@@ -14,8 +14,7 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.fml.relauncher.Side;
 
 /**
- * Draws each stand-in for a removed Future MC item as what it stands for, kept sea pickles as sea pickles and old
- * ominous bottles as ominous bottles.
+ * Draws each stand-in for a removed Future MC item as what it stands for, and old ominous bottles as ominous bottles.
  */
 @Mod.EventBusSubscriber(modid = VillagerBackport.MOD_ID, value = Side.CLIENT)
 public final class MigrateClient {
@@ -25,11 +24,6 @@ public final class MigrateClient {
 
     @SubscribeEvent
     public static void registerModels(ModelRegistryEvent event) {
-        Item pickle = com.exiledradio.villagerbackport.migrate.UpdateAquaticPickles.standIn();
-        if (pickle != null) {
-            ModelLoader.setCustomModelResourceLocation(pickle, 0,
-                    new ModelResourceLocation(VillagerBackport.MOD_ID + ":sea_pickle", "inventory"));
-        }
         Item bottle = com.exiledradio.villagerbackport.migrate.OminousBottles.standIn();
         if (bottle != null) {
             for (int level = 0; level < com.exiledradio.villagerbackport.migrate.OminousBottles.LEVELS; level++) {

@@ -9,9 +9,7 @@ import com.exiledradio.villagerbackport.building.BlockBuildingSlab;
 import com.exiledradio.villagerbackport.building.BlockBuildingStairs;
 import com.exiledradio.villagerbackport.building.BlockBuildingWall;
 import com.exiledradio.villagerbackport.building.BlockWoodSign;
-import com.exiledradio.villagerbackport.campfire.BlockCampfire;
-import com.exiledradio.villagerbackport.migrate.BlockSeaPickleKept;
-import com.exiledradio.villagerbackport.woodset.BlockWoodRedstone;
+import com.exiledradio.backportcore.shared.campfire.BlockCampfire;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -40,8 +38,8 @@ import java.util.List;
 
 /**
  * Waterlogging through Backport Core's Fluidlogged API adapter: which of this mod's blocks hold water
- * (current Java's list), and lanterns, scaffolding and campfires in and out of water. Sea pickles are
- * Update Aquatic's now; the ones older worlds hold are {@link PickleMoveSelfTest}'s.
+ * (current Java's list), and lanterns, scaffolding and campfires in and out of water. Trapdoors and sea
+ * pickles are Backport Core's since 2.8.1 (its shared blocks), and tested there.
  */
 public final class WaterlogSelfTest implements SelfTest {
 
@@ -132,11 +130,8 @@ public final class WaterlogSelfTest implements SelfTest {
         }
         return b instanceof BlockBuildingStairs || b instanceof BlockBuildingWall
                 || b instanceof BlockWoodSign.Standing || b instanceof BlockWoodSign.Wall
-                || b instanceof BlockWoodRedstone.Trapdoor
                 || b instanceof BlockLantern || b instanceof BlockCampfire
-                || b instanceof BlockScaffolding
-                // A 2.3.0 to 2.5.0 sea pickle kept for Update Aquatic, which owns them now; it keeps its water.
-                || b instanceof BlockSeaPickleKept;
+                || b instanceof BlockScaffolding;
     }
 
     private void whichHoldWater(Check c) {
@@ -167,7 +162,7 @@ public final class WaterlogSelfTest implements SelfTest {
             c.ok(!Waterlogging.canHoldWater(b.getDefaultState(), this.world, spot), name + " holds no water (current Java)");
         }
         for (String name : new String[] {"lantern", "campfire", "scaffolding"}) {
-            Block b = block(name);
+            Block b = "campfire".equals(name) ? com.exiledradio.backportcore.shared.campfire.CampfireContent.campfire : block(name);
             c.ok(b != null && Waterlogging.canHoldWater(b.getDefaultState(), this.world, spot), name + " holds water");
         }
     }
@@ -206,7 +201,8 @@ public final class WaterlogSelfTest implements SelfTest {
     }
 
     private void campfire(Check c) {
-        Block campfire = block("campfire");
+        // Backport Core's since 2.8.1.
+        Block campfire = com.exiledradio.backportcore.shared.campfire.CampfireContent.campfire;
         IBlockState lit = campfire.getDefaultState().withProperty(BlockCampfire.LIT, true);
         holdsWater(c, "campfire", campfire.getDefaultState().withProperty(BlockCampfire.LIT, false), true);
 

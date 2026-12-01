@@ -80,7 +80,6 @@ public final class FutureMc {
             {"stonecutter", "mason"},
             {"bell", null},
             {"lantern", null},
-            {"campfire", null},
     };
 
     private FutureMc() {
@@ -93,6 +92,8 @@ public final class FutureMc {
     /** Tells Backport Core this mod's pairs. From pre-init. */
     public static void register() {
         DuplicateBlocks.register(VillagerBackport.MOD_ID, MOD_ID, FutureMc::keep, FutureMc::pairs);
+        // Backport Core's shared blocks, which this mod had until 2.8.1, by the same setting.
+        DuplicateBlocks.register("backportcore", MOD_ID, FutureMc::keep, FutureMc::sharedPairs);
         // Sweet berries are an item without a block item, so they are not in the block pairs.
         DuplicateBlocks.registerItems(com.exiledradio.villagerbackport.fox.FoxContent::hiddenItems);
     }
@@ -119,9 +120,25 @@ public final class FutureMc {
         if (com.exiledradio.villagerbackport.building.BuildingContent.enabled()) {
             names.addAll(com.exiledradio.villagerbackport.building.BuildingContent.futureMcPairs());
         }
-        // Stripped logs and wood, the five wood trapdoors and blue ice, all under 1.14's names.
-        if (com.exiledradio.villagerbackport.woodset.WoodsetContent.enabled()) {
-            names.addAll(com.exiledradio.villagerbackport.woodset.WoodsetContent.futureMcPairs());
+        return names;
+    }
+
+    /**
+     * {Core's name, Future MC's name} for Backport Core's shared blocks (since 2.8.1): stripped logs and wood, the
+     * five wood trapdoors and blue ice, all under 1.14's names. Future MC has no wood buttons or pressure plates
+     * (only crimson and warped) and no sea pickle, so those are not pairs.
+     */
+    private static List<String[]> sharedPairs() {
+        List<String[]> names = new ArrayList<String[]>();
+        for (String path : com.exiledradio.backportcore.shared.SharedBlocks.woodNames()) {
+            if (!path.endsWith("_button") && !path.endsWith("_pressure_plate")
+                    && com.exiledradio.backportcore.shared.SharedBlocks.registers(path)) {
+                names.add(new String[] {path, path});
+            }
+        }
+        // And the campfire, also Core's since 2.8.1.
+        if (com.exiledradio.backportcore.shared.SharedBlocks.registers("campfire")) {
+            names.add(new String[] {"campfire", "campfire"});
         }
         return names;
     }
