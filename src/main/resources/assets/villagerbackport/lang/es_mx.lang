@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=Flor
 item.villagerbackport.mojang_banner_pattern.name=Diseño de estandarte
 item.villagerbackport.mojang_banner_pattern.desc=Cosa
 container.villagerbackport.fletching_table=Mesa de arquería
+container.villagerbackport.fletching_table.saw=Sierra
+container.villagerbackport.fletching_table.arrows=Flechas
+container.villagerbackport.fletching_table.tip=Punta
+container.villagerbackport.fletching_table.shaft=Astil
+container.villagerbackport.fletching_table.feather=Pluma
+jei.villagerbackport.stonecutting=Cortapiedras
+jei.villagerbackport.fletching_saw=Mesa de arquería: sierra
+jei.villagerbackport.fletching_arrows=Mesa de arquería: flechas
 commands.villagerbackport.locate.nomodern=Los tipos de aldea solo se pueden localizar si villages.style es MODERN y el mundo usa el generador vanilla de la superficie
 commands.villagerbackport.locate.nooutposts=Este mundo no tiene puestos de saqueadores: necesitan raids.outposts, las invasiones de este mod (compat.raids), la superficie con las estructuras activadas y un terreno sobre el que este mod pueda planificar
 commands.villagerbackport.locate.legacy=Los tipos de aldea solo se pueden localizar con villages.style en MODERN. Usa /locate structure #minecraft:village para encontrar las aldeas de la 1.12.2 de este mundo.
@@ -504,6 +512,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=Más cortes de la me
 villagerbackport.general.workstations.extrafletchingrecipes.short=Más recetas de la mesa de arquería, como input=output.
 villagerbackport.general.workstations.blockedfletchinginputs=Entradas bloqueadas de la mesa de arquería
 villagerbackport.general.workstations.blockedfletchinginputs.short=Bloques que la mesa de arquería rechaza.
+villagerbackport.general.workstations.fletchingsawtab=Pestaña Sierra de la mesa de arquería
+villagerbackport.general.workstations.fletchingsawtab.short=La mesa de arquería corta madera.
+villagerbackport.general.workstations.fletchingarrowtab=Pestaña Flechas de la mesa de arquería
+villagerbackport.general.workstations.fletchingarrowtab.short=La mesa de arquería fabrica flechas.
+villagerbackport.general.workstations.derivefletchingarrowrecipes=La pestaña Flechas aprende recetas
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=Flechas de otros mods a partir de sus recetas de fabricación.
+villagerbackport.general.workstations.fletchingarrowyield=Rendimiento de la pestaña Flechas
+villagerbackport.general.workstations.fletchingarrowyield.short=Flechas fabricadas, multiplicado por la cantidad de la mesa de trabajo.
+villagerbackport.general.workstations.extrafletchingarrowrecipes=Recetas de flechas extra
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=Más recetas de la pestaña Flechas, como tip+shaft+feather=output.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=Flechas bloqueadas
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=Flechas que la pestaña Flechas no fabrica.
 villagerbackport.general.workstations.blockedstonecutterinputs=Entradas bloqueadas del cortapiedras
 villagerbackport.general.workstations.blockedstonecutterinputs.short=Bloques que el cortapiedras rechaza.
 villagerbackport.general.workstations.loomonlybannerpatterns=Diseños solo en el telar
@@ -756,6 +776,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=Cortes adi
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=Deduce del mismo modo qué puede cortar la mesa de arquería, pero con madera.\n\nLa mesa de arquería de la 1.14 no hace nada en absoluto: le da trabajo a un aldeano y no tiene ningún uso propio. Esto la convierte en la gemela del cortapiedras: un tronco se convierte en tablones, y los tablones, en escaleras y losas, con un clic y sin los sobrantes que habría dejado una cuadrícula de fabricación.\n\nLeer las recetas al revés funciona igual de bien con la madera que con la piedra, y abarca la madera de todos los mods sin nombrar a ninguno.
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=Cortes adicionales para la mesa de arquería, con el mismo formato 'entrada=resultado' de arriba.\n\nLos valores predeterminados son las formas que una cuadrícula de fabricación saca de los tablones con pérdidas (una trampilla cuesta seis tablones y da dos, una puerta de valla necesita palos), que la deducción no acepta porque solo se queda con los cortes sin pérdidas ni ganancias.\n\nLas entradas que nombran algo que no está instalado se ignoran.
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=Bloques que la mesa de arquería no aceptará, decidan lo que decidan las reglas. Cada entrada es 'modid:name' o 'modid:name:meta'.
+villagerbackport.general.workstations.fletchingsawtab.tooltip=La pestaña Sierra de la mesa de arquería: troncos a tablones, tablones a escaleras y losas.\n\nCon ambas pestañas desactivadas, la mesa de arquería no hace nada, como en vanilla.
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=La pestaña Flechas de la mesa de arquería: una punta, un astil y una pluma hacen flechas.\n\nPedernal, un palo y una pluma hacen flechas; polvo de piedra luminosa y una flecha hacen una flecha espectral; una poción o poción arrojadiza impregna 4 flechas y una poción persistente 8.
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=Lee de la mesa de trabajo las recetas de flechas de otros mods para la pestaña Flechas.\n\nUna receta cuenta si hace una flecha con una punta, un palo y una pluma, o con flechas y otro objeto.
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=Cuántas flechas hace la pestaña Flechas, multiplicado por la cantidad de la mesa de trabajo.\n\nFlechas hechas desde cero, normales y de otros mods. Con 2, pedernal, un palo y una pluma hacen 8. Las flechas hechas a partir de flechas nunca salen en mayor número del que entró.
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=Recetas extra de la pestaña Flechas, como 'tip+shaft+feather=output'.\n\nLos objetos son 'modid:name', 'modid:name:meta' u 'ore:name', cada uno con un '*count' opcional. Usa '-' para no usar pluma. Por ejemplo: minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\nLos resultados no pueden llevar poción; las flechas con efecto ya aceptan cualquier poción.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=Flechas que la pestaña Flechas no fabricará. Cada entrada es 'modid:name' o 'modid:name:meta'. minecraft:tipped_arrow desactiva las flechas con efecto.
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=Bloques que el cortapiedras no aceptará, decidan lo que decidan las reglas de arriba.\n\nCada entrada es 'modid:name' o 'modid:name:meta'. Úsalo si las recetas de algún mod hacen que la sierra ofrezca algo que un modpack preferiría que no ofreciera.
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=Hace que el telar sea la única forma de aplicar un diseño a un estandarte.\n\nLa 1.14 eliminó por completo los diseños en la mesa de trabajo, así que este es el comportamiento exacto de la 1.14. Está desactivado de forma predeterminada porque quita algo: tanto los jugadores de un mundo existente como cualquier receta de modpack basada en la mesa de trabajo dejarían de funcionar en cuanto se activara.\n\nEl telar funciona en cualquier caso; esto solo decide si la forma antigua también sigue funcionando. Duplicar un estandarte en una mesa de trabajo no cambia, igual que en la 1.14.
 config.villagerbackport.villages.tooltip=Qué aldeas se generan: las de la 1.14 o las de la 1.12.2.

@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=Figura de Flor
 item.villagerbackport.mojang_banner_pattern.name=Figura para Estandarte
 item.villagerbackport.mojang_banner_pattern.desc=Símbolo
 container.villagerbackport.fletching_table=Bancada de Arco e Flecha
+container.villagerbackport.fletching_table.saw=Serra
+container.villagerbackport.fletching_table.arrows=Flechas
+container.villagerbackport.fletching_table.tip=Ponta
+container.villagerbackport.fletching_table.shaft=Haste
+container.villagerbackport.fletching_table.feather=Pena
+jei.villagerbackport.stonecutting=Cortador de Pedras
+jei.villagerbackport.fletching_saw=Bancada de Arco e Flecha: serra
+jei.villagerbackport.fletching_arrows=Bancada de Arco e Flecha: flechas
 commands.villagerbackport.locate.nomodern=Os tipos de vila só podem ser localizados quando villages.style é MODERN e o mundo usa o gerador de Superfície do vanilla
 commands.villagerbackport.locate.nooutposts=Este mundo não tem postos avançados de Saqueadores: eles precisam de raids.outposts, das invasões deste mod (compat.raids), da Superfície com estruturas ativadas e de um terreno em que este mod consiga planejá-los
 commands.villagerbackport.locate.legacy=Os tipos de vila só podem ser localizados com villages.style definido como MODERN. Use /locate structure #minecraft:village para encontrar as vilas da 1.12.2 deste mundo.
@@ -504,6 +512,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=Cortes extras de Arc
 villagerbackport.general.workstations.extrafletchingrecipes.short=Mais receitas da Bancada de Arco e Flecha, como input=output.
 villagerbackport.general.workstations.blockedfletchinginputs=Entradas bloqueadas de Arco e Flecha
 villagerbackport.general.workstations.blockedfletchinginputs.short=Blocos que a Bancada de Arco e Flecha recusa.
+villagerbackport.general.workstations.fletchingsawtab=Aba Serra da Bancada de Arco e Flecha
+villagerbackport.general.workstations.fletchingsawtab.short=A Bancada de Arco e Flecha corta madeira.
+villagerbackport.general.workstations.fletchingarrowtab=Aba Flechas da Bancada de Arco e Flecha
+villagerbackport.general.workstations.fletchingarrowtab.short=A Bancada de Arco e Flecha faz flechas.
+villagerbackport.general.workstations.derivefletchingarrowrecipes=Aba Flechas aprende receitas
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=Flechas de outros mods a partir das receitas de fabricação.
+villagerbackport.general.workstations.fletchingarrowyield=Rendimento da aba Flechas
+villagerbackport.general.workstations.fletchingarrowyield.short=Flechas feitas, vezes a quantidade da Bancada de Trabalho.
+villagerbackport.general.workstations.extrafletchingarrowrecipes=Receitas de flechas extras
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=Mais receitas da aba Flechas, como tip+shaft+feather=output.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=Flechas bloqueadas
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=Flechas que a aba Flechas não faz.
 villagerbackport.general.workstations.blockedstonecutterinputs=Entradas bloqueadas do Cortador
 villagerbackport.general.workstations.blockedstonecutterinputs.short=Blocos que o Cortador de Pedras recusa.
 villagerbackport.general.workstations.loomonlybannerpatterns=Padrões só no Tear
@@ -756,6 +776,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=Cortes ext
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=Descobre o que a Bancada de Arco e Flecha pode cortar do mesmo jeito, mas para madeira.\n\nA Bancada de Arco e Flecha da 1.14 não faz absolutamente nada - dá uma profissão a um Aldeão e não tem uso próprio. Isto a transforma na gêmea do Cortador de Pedras: um tronco vira tábuas, tábuas viram escadas e lajes, com um clique e sem as sobras que uma grade de fabricação teria deixado.\n\nLer as receitas de trás para frente funciona tão bem com madeira quanto com pedra, e cobre a madeira de todos os mods sem citar nenhum.
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=Cortes extras para a Bancada de Arco e Flecha, no mesmo formato 'input=output' de acima.\n\nOs padrões são os formatos que uma grade de fabricação faz com tábuas no prejuízo - um Alçapão custa seis tábuas a cada dois, um Portão precisa de gravetos -, que a dedução não aceita porque só mantém cortes que empatam.\n\nEntradas que citam algo que não está instalado são ignoradas.
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=Blocos que a Bancada de Arco e Flecha não aceita, seja o que for que as regras decidiram. Cada entrada é 'modid:name' ou 'modid:name:meta'.
+villagerbackport.general.workstations.fletchingsawtab.tooltip=A aba Serra da Bancada de Arco e Flecha: troncos em tábuas, tábuas em escadas e lajes.\n\nCom as duas abas desligadas, a Bancada de Arco e Flecha não faz nada, como no vanilla.
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=A aba Flechas da Bancada de Arco e Flecha: uma ponta, uma haste e uma pena fazem flechas.\n\nSílex, um graveto e uma pena fazem flechas; pó de pedra luminosa e uma flecha fazem uma flecha espectral; uma poção ou poção arremessável imbui 4 flechas e uma poção prolongada 8.
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=Lê da Bancada de Trabalho as receitas de flechas de outros mods para a aba Flechas.\n\nUma receita conta quando faz uma flecha com uma ponta, um graveto e uma pena, ou com flechas e um outro item.
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=Quantas flechas a aba Flechas faz, vezes a quantidade da Bancada de Trabalho.\n\nFlechas feitas do zero, comuns e de outros mods. Em 2, sílex, um graveto e uma pena fazem 8. Flechas feitas a partir de flechas nunca saem em número maior do que entrou.
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=Receitas extras da aba Flechas, como 'tip+shaft+feather=output'.\n\nOs itens são 'modid:name', 'modid:name:meta' ou 'ore:name', cada um com um '*count' opcional. Use '-' para sem pena. Por exemplo: minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\nOs resultados não podem levar poção; as flechas com efeito já aceitam qualquer poção.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=Flechas que a aba Flechas não fará. Cada entrada é 'modid:name' ou 'modid:name:meta'. minecraft:tipped_arrow desliga as flechas com efeito.
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=Blocos que o Cortador de Pedras não aceita, seja o que for que as regras acima decidiram.\n\nCada entrada é 'modid:name' ou 'modid:name:meta'. Use isto se as receitas de um mod fizerem a serra oferecer algo que um modpack preferiria que ela não oferecesse.
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=Faz do Tear o único jeito de aplicar uma figura num Estandarte.\n\nA 1.14 tirou de vez as figuras da Bancada de Trabalho, então é assim que fica o comportamento exato da 1.14. Vem desativado por padrão porque tira algo: os jogadores de um mundo existente e qualquer receita de modpack baseada no caminho da bancada parariam de funcionar no momento em que isto fosse ativado.\n\nO Tear em si funciona de qualquer forma - isto só decide se o caminho antigo também continua funcionando. Duplicar um Estandarte numa Bancada de Trabalho não é afetado, como na 1.14.
 config.villagerbackport.villages.tooltip=Quais vilas são geradas: as da 1.14 ou as da 1.12.2.

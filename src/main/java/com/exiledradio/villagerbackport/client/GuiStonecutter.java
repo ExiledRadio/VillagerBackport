@@ -32,7 +32,7 @@ import java.util.List;
 @SideOnly(Side.CLIENT)
 public class GuiStonecutter extends GuiContainer {
 
-    private static final ResourceLocation TEXTURE =
+    static final ResourceLocation TEXTURE =
             new ResourceLocation("villagerbackport", "textures/gui/stonecutter.png");
 
     private static final int COLUMNS = 4;

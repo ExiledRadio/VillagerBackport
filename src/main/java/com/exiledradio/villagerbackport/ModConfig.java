@@ -847,6 +847,56 @@ public final class ModConfig {
         public String[] blockedFletchingInputs = {};
 
         @Config.Comment({
+                "The fletching table's Saw tab: logs to planks, planks to stairs and slabs.",
+                "",
+                "With both tabs off the fletching table does nothing, as in vanilla."
+        })
+        public boolean fletchingSawTab = true;
+
+        @Config.Comment({
+                "The fletching table's Arrows tab: a tip, a shaft and a feather make arrows.",
+                "",
+                "Flint, a stick and a feather make arrows; glowstone dust and an arrow make a",
+                "spectral arrow; a potion or splash potion tips 4 arrows and a lingering potion 8."
+        })
+        public boolean fletchingArrowTab = true;
+
+        @Config.Comment({
+                "Read other mods' arrow recipes from the crafting table for the Arrows tab.",
+                "",
+                "A recipe counts when it makes an arrow from a tip, a stick and a feather, or from",
+                "arrows and one other item."
+        })
+        public boolean deriveFletchingArrowRecipes = true;
+
+        @Config.Comment({
+                "How many arrows the Arrows tab makes, times the crafting table's count.",
+                "",
+                "Arrows made from scratch, plain and other mods'. At 2, flint, a stick and a",
+                "feather make 8. Arrows made from arrows never come out more than went in."
+        })
+        @Config.RangeDouble(min = 1.0D, max = 16.0D)
+        public double fletchingArrowYield = 2.0D;
+
+        @Config.Comment({
+                "Extra Arrows tab recipes, as 'tip+shaft+feather=output'.",
+                "",
+                "Items are 'modid:name', 'modid:name:meta' or 'ore:name', each with an optional",
+                "'*count'. Use '-' for no feather. For example:",
+                "minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4",
+                "",
+                "Outputs can't carry a potion; tipped arrows take any potion already."
+        })
+        public String[] extraFletchingArrowRecipes = {};
+
+        @Config.Comment({
+                "Arrows the Arrows tab will not make. Each entry is 'modid:name' or",
+                "'modid:name:meta'. minecraft:tipped_arrow turns off tipping."
+        })
+        @Setting.ListOf(Setting.Kind.ITEM)
+        public String[] blockedFletchingArrowOutputs = {};
+
+        @Config.Comment({
                 "Blocks the stonecutter will not accept, whatever the rules above decided.",
                 "",
                 "Each entry is 'modid:name' or 'modid:name:meta'. Use this if a mod's recipes make",
@@ -1463,6 +1513,7 @@ public final class ModConfig {
                 com.exiledradio.villagerbackport.job.WorkstationIndex.invalidateAll();
                 com.exiledradio.villagerbackport.block.Compostables.loadExtras();
                 com.exiledradio.villagerbackport.block.StonecutterRecipes.invalidate();
+                com.exiledradio.villagerbackport.block.FletchingArrowRecipes.invalidate();
                 com.exiledradio.villagerbackport.raid.Raids.reloadConfig();
             }
         }

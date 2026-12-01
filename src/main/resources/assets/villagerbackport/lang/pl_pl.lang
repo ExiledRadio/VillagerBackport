@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=Wzór kwiatu
 item.villagerbackport.mojang_banner_pattern.name=Wzór sztandaru
 item.villagerbackport.mojang_banner_pattern.desc=Coś
 container.villagerbackport.fletching_table=Stół łuczarski
+container.villagerbackport.fletching_table.saw=Piła
+container.villagerbackport.fletching_table.arrows=Strzały
+container.villagerbackport.fletching_table.tip=Grot
+container.villagerbackport.fletching_table.shaft=Brzechwa
+container.villagerbackport.fletching_table.feather=Lotka
+jei.villagerbackport.stonecutting=Przecinanie kamienia
+jei.villagerbackport.fletching_saw=Stół łuczarski: piła
+jei.villagerbackport.fletching_arrows=Stół łuczarski: strzały
 commands.villagerbackport.locate.nomodern=Typy wiosek można lokalizować tylko wtedy, gdy villages.style ma wartość MODERN, a świat używa standardowego generatora Nadziemia
 commands.villagerbackport.locate.nooutposts=W tym świecie nie ma posterunków rozbójników: wymagają one raids.outposts, najazdów z tego moda (compat.raids), Nadziemia z włączonymi strukturami oraz terenu, na którym ten mod potrafi planować
 commands.villagerbackport.locate.legacy=Typy wiosek można lokalizować tylko przy villages.style ustawionym na MODERN. Użyj /locate structure #minecraft:village, by znaleźć wioski z 1.12.2 w tym świecie.
@@ -504,6 +512,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=Dodatkowe cięcia ł
 villagerbackport.general.workstations.extrafletchingrecipes.short=Więcej receptur stołu łuczarskiego, jako input=output.
 villagerbackport.general.workstations.blockedfletchinginputs=Zablokowane dla stołu łuczarskiego
 villagerbackport.general.workstations.blockedfletchinginputs.short=Bloki, których stół łuczarski nie przyjmuje.
+villagerbackport.general.workstations.fletchingsawtab=Karta Piła stołu łuczarskiego
+villagerbackport.general.workstations.fletchingsawtab.short=Stół łuczarski tnie drewno.
+villagerbackport.general.workstations.fletchingarrowtab=Karta Strzały stołu łuczarskiego
+villagerbackport.general.workstations.fletchingarrowtab.short=Stół łuczarski wytwarza strzały.
+villagerbackport.general.workstations.derivefletchingarrowrecipes=Karta Strzały uczy się receptur
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=Strzały innych modów z ich receptur rzemieślniczych.
+villagerbackport.general.workstations.fletchingarrowyield=Wydajność karty Strzały
+villagerbackport.general.workstations.fletchingarrowyield.short=Wytworzone strzały, razy liczba ze stołu rzemieślniczego.
+villagerbackport.general.workstations.extrafletchingarrowrecipes=Dodatkowe receptury strzał
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=Więcej receptur karty Strzały, jako tip+shaft+feather=output.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=Zablokowane strzały
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=Strzały, których karta Strzały nie wytwarza.
 villagerbackport.general.workstations.blockedstonecutterinputs=Zablokowane dla przecinarki
 villagerbackport.general.workstations.blockedstonecutterinputs.short=Bloki, których przecinarka nie przyjmuje.
 villagerbackport.general.workstations.loomonlybannerpatterns=Wzory tylko na krośnie
@@ -756,6 +776,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=Dodatkowe 
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=Ustala w ten sam sposób, co może ciąć stół łuczarski, ale dla drewna.\n\nStół łuczarski z 1.14 nie robi zupełnie nic – daje osadnikowi zawód i nie ma własnego zastosowania. To ustawienie czyni go bliźniakiem przecinarki: pień staje się deskami, deski schodami i płytami, jednym kliknięciem i bez ścinków, które zostawiłaby ci siatka wytwarzania.\n\nOdczytywanie receptur od tyłu działa z drewnem równie dobrze jak z kamieniem i obejmuje drewno z każdego moda bez wymieniania żadnego z nich.
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=Dodatkowe cięcia dla stołu łuczarskiego, w tej samej postaci 'wejście=wyjście' co powyżej.\n\nWartości domyślne to kształty, które siatka wytwarzania robi z desek ze stratą – klapa kosztuje sześć desek za dwie, furtka wymaga patyków – a których wyprowadzanie nie przyjmie, bo zachowuje tylko cięcia wychodzące na zero.\n\nWpisy wskazujące coś, co nie jest zainstalowane, są ignorowane.
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=Bloki, których stół łuczarski nie przyjmie, niezależnie od tego, co ustaliły reguły. Każdy wpis to 'modid:name' lub 'modid:name:meta'.
+villagerbackport.general.workstations.fletchingsawtab.tooltip=Karta Piła stołu łuczarskiego: pnie na deski, deski na schody i płyty.\n\nGdy obie karty są wyłączone, stół łuczarski nic nie robi, jak w vanilli.
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=Karta Strzały stołu łuczarskiego: grot, brzechwa i lotka dają strzały.\n\nKrzemień, patyk i pióro dają strzały; jasnopył i strzała dają widmową strzałę; mikstura lub mikstura miotana nasącza 4 strzały, a mikstura trwała 8.
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=Odczytuje ze stołu rzemieślniczego receptury strzał innych modów dla karty Strzały.\n\nReceptura się liczy, jeśli tworzy strzałę z grotu, patyka i pióra albo ze strzał i jednego innego przedmiotu.
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=Ile strzał wytwarza karta Strzały, razy liczba ze stołu rzemieślniczego.\n\nStrzały robione od zera, zwykłe i z innych modów. Przy 2 krzemień, patyk i pióro dają 8. Strzały robione ze strzał nigdy nie wychodzą w większej liczbie, niż weszło.
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=Dodatkowe receptury karty Strzały, jako 'tip+shaft+feather=output'.\n\nPrzedmioty to 'modid:name', 'modid:name:meta' lub 'ore:name', każdy z opcjonalnym '*count'. Użyj '-' dla braku lotki. Na przykład: minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\nWyniki nie mogą mieć mikstury; strzały z efektem i tak przyjmują każdą miksturę.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=Strzały, których karta Strzały nie wytworzy. Każdy wpis to 'modid:name' lub 'modid:name:meta'. minecraft:tipped_arrow wyłącza nasączanie strzał.
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=Bloki, których przecinarka nie przyjmie, niezależnie od tego, co ustaliły reguły powyżej.\n\nKażdy wpis to 'modid:name' lub 'modid:name:meta'. Użyj tego, jeśli receptury jakiegoś moda sprawiają, że piła oferuje coś, czego paczka wolałaby nie mieć.
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=Czyni krosno jedynym sposobem nakładania wzoru na sztandar.\n\n1.14 całkowicie usunęło nakładanie wzorów w stole rzemieślniczym, więc tak wygląda dokładne zachowanie z 1.14. Domyślnie jest wyłączone, bo coś odbiera: przyzwyczajenia graczy w istniejącym świecie i każda receptura paczki oparta na drodze przez stół rzemieślniczy przestałyby działać w chwili włączenia.\n\nSamo krosno działa w obu przypadkach – to ustawienie decyduje tylko, czy stara droga też nadal działa. Kopiowanie sztandaru w stole rzemieślniczym pozostaje bez zmian, jak w 1.14.
 config.villagerbackport.villages.tooltip=Jakie wioski się generują: z 1.14 czy z 1.12.2.

@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=Емблема квітки
 item.villagerbackport.mojang_banner_pattern.name=Візерунок стяга
 item.villagerbackport.mojang_banner_pattern.desc=Річ
 container.villagerbackport.fletching_table=Стіл лучника
+container.villagerbackport.fletching_table.saw=Пила
+container.villagerbackport.fletching_table.arrows=Стріли
+container.villagerbackport.fletching_table.tip=Наконечник
+container.villagerbackport.fletching_table.shaft=Древко
+container.villagerbackport.fletching_table.feather=Оперення
+jei.villagerbackport.stonecutting=Каменеріз
+jei.villagerbackport.fletching_saw=Стіл лучника: пила
+jei.villagerbackport.fletching_arrows=Стіл лучника: стріли
 commands.villagerbackport.locate.nomodern=Типи сіл можна знайти, лише якщо villages.style має значення MODERN, а світ використовує ванільний генератор Верхнього світу
 commands.villagerbackport.locate.nooutposts=У цьому світі немає аванпостів розбійників: для них потрібні raids.outposts, набіги цього мода (compat.raids), Верхній світ з увімкненими структурами та рельєф, на якому цей мод може планувати забудову
 commands.villagerbackport.locate.legacy=Типи сіл можна знайти, лише якщо villages.style має значення MODERN. Щоб знайти села 1.12.2 у цьому світі, скористайтеся /locate structure #minecraft:village.
@@ -504,6 +512,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=Дод. рецепт
 villagerbackport.general.workstations.extrafletchingrecipes.short=Ще рецепти стола лучника, у вигляді input=output.
 villagerbackport.general.workstations.blockedfletchinginputs=Заборонено для стола лучника
 villagerbackport.general.workstations.blockedfletchinginputs.short=Блоки, які стіл лучника не приймає.
+villagerbackport.general.workstations.fletchingsawtab=Вкладка «Пила» стола лучника
+villagerbackport.general.workstations.fletchingsawtab.short=Стіл лучника пиляє дерево.
+villagerbackport.general.workstations.fletchingarrowtab=Вкладка «Стріли» стола лучника
+villagerbackport.general.workstations.fletchingarrowtab.short=Стіл лучника робить стріли.
+villagerbackport.general.workstations.derivefletchingarrowrecipes=Вкладка «Стріли» вивчає рецепти
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=Стріли інших модів за їхніми рецептами крафту.
+villagerbackport.general.workstations.fletchingarrowyield=Вихід вкладки «Стріли»
+villagerbackport.general.workstations.fletchingarrowyield.short=Скільки стріл виходить, у разах від верстака.
+villagerbackport.general.workstations.extrafletchingarrowrecipes=Дод. рецепти стріл
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=Ще рецепти вкладки «Стріли», у вигляді tip+shaft+feather=output.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=Заборонені стріли
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=Стріли, яких вкладка «Стріли» не робить.
 villagerbackport.general.workstations.blockedstonecutterinputs=Заборонено для каменеріза
 villagerbackport.general.workstations.blockedstonecutterinputs.short=Блоки, які каменеріз не приймає.
 villagerbackport.general.workstations.loomonlybannerpatterns=Візерунки лише на верстаті
@@ -756,6 +776,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=Додат
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=Визначати, що може різати стіл лучника, у той самий спосіб, але для дерева.\n\nСтіл лучника в 1.14 узагалі нічого не робить — він дає селянинові роботу, а власного застосування не має. Це налаштування робить його двійником каменеріза: колода перетворюється на дошки, дошки — на сходи й плити, одним клацанням і без обрізків, які лишилися б під час майстрування в сітці.\n\nЧитання рецептів у зворотний бік працює для дерева так само добре, як для каменю, і охоплює деревину всіх модів, не називаючи жодного з них.
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=Додаткові варіанти різання для столу лучника, у тому самому вигляді 'вхід=результат', що й вище.\n\nТипово тут форми, які сітка майстрування робить із дощок зі втратами, — люк коштує шість дощок за два, для хвіртки потрібні палиці, — автоматичне виведення їх не бере, бо залишає лише варіанти різання без утрат.\n\nЗаписи, що вказують на щось невстановлене, ігноруються.
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=Блоки, яких стіл лучника не прийме, хай що вирішили правила. Кожен запис — 'modid:name' або 'modid:name:meta'.
+villagerbackport.general.workstations.fletchingsawtab.tooltip=Вкладка «Пила» стола лучника: колоди в дошки, дошки в сходи та плити.\n\nЯкщо обидві вкладки вимкнено, стіл лучника нічого не робить, як у ванілі.
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=Вкладка «Стріли» стола лучника: наконечник, древко й оперення дають стріли.\n\nКремінь, палиця й перо дають стріли; світлокаменний пил і стріла дають спектральну стрілу; зілля або вибухове зілля покриває 4 стріли, а туманне зілля 8.
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=Зчитувати рецепти стріл інших модів із верстака для вкладки «Стріли».\n\nРецепт підходить, якщо він робить стрілу з наконечника, палиці й пера або зі стріл та ще одного предмета.
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=Скільки стріл робить вкладка «Стріли», у разах від кількості з верстака.\n\nСтріли, зроблені з нуля, звичайні та з інших модів. При 2 кремінь, палиця й перо дають 8. Стріли зі стріл ніколи не виходять у більшій кількості, ніж увійшло.
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=Додаткові рецепти вкладки «Стріли», у вигляді 'tip+shaft+feather=output'.\n\nПредмети задаються як 'modid:name', 'modid:name:meta' або 'ore:name', кожен із необов'язковим '*count'. '-' означає без оперення. Наприклад: minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\nРезультат не може нести зілля; стріли з ефектом і так приймають будь-яке зілля.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=Стріли, яких вкладка «Стріли» не робитиме. Кожен запис — 'modid:name' або 'modid:name:meta'. minecraft:tipped_arrow вимикає стріли з ефектом.
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=Блоки, яких каменеріз не прийме, хай що вирішили правила вище.\n\nКожен запис — 'modid:name' або 'modid:name:meta'. Скористайтеся цим, якщо через рецепти якогось мода пилка пропонує те, чого в збірці краще б не було.
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=Зробити ткацький верстат єдиним способом нанести візерунок на стяг.\n\nУ 1.14 нанесення візерунків на верстаку прибрали повністю, тож саме так виглядає точна поведінка 1.14. Типово вимкнено, бо це дещо забирає: і звичний спосіб гравців наявного світу, і будь-які рецепти збірки, побудовані на верстаку, перестануть працювати одразу після ввімкнення.\n\nСам ткацький верстат працює в будь-якому разі — це налаштування вирішує лише, чи працює й далі старий спосіб. Копіювання стяга на верстаку не зачіпається, як і в 1.14.
 config.villagerbackport.villages.tooltip=Які села генеруються: з 1.14 чи з 1.12.2.

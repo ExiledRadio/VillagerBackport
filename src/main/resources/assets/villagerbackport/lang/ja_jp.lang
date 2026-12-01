@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=花模様
 item.villagerbackport.mojang_banner_pattern.name=旗の模様
 item.villagerbackport.mojang_banner_pattern.desc=何かの模様
 container.villagerbackport.fletching_table=矢細工台
+container.villagerbackport.fletching_table.saw=のこぎり
+container.villagerbackport.fletching_table.arrows=矢
+container.villagerbackport.fletching_table.tip=矢じり
+container.villagerbackport.fletching_table.shaft=矢柄
+container.villagerbackport.fletching_table.feather=羽根
+jei.villagerbackport.stonecutting=石切
+jei.villagerbackport.fletching_saw=矢細工台：のこぎり
+jei.villagerbackport.fletching_arrows=矢細工台：矢
 commands.villagerbackport.locate.nomodern=村の種類を指定して探せるのは、villages.styleがMODERNで、ワールドがバニラのオーバーワールド生成を使っている場合のみです
 commands.villagerbackport.locate.nooutposts=このワールドにはピリジャーの前哨基地がありません。前哨基地には、raids.outposts、このModの襲撃（compat.raids）、構造物の生成が有効なオーバーワールド、そしてこのModが配置を計画できる地形が必要です
 commands.villagerbackport.locate.legacy=村の種類を指定して探せるのは、villages.styleがMODERNの場合のみです。このワールドの1.12.2の村を探すには/locate structure #minecraft:villageを使ってください。
@@ -504,6 +512,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=追加の矢細工�
 villagerbackport.general.workstations.extrafletchingrecipes.short=矢細工台のレシピを追加します（input=output形式）。
 villagerbackport.general.workstations.blockedfletchinginputs=矢細工台で禁止する素材
 villagerbackport.general.workstations.blockedfletchinginputs.short=矢細工台が受け付けないブロック。
+villagerbackport.general.workstations.fletchingsawtab=矢細工台ののこぎりタブ
+villagerbackport.general.workstations.fletchingsawtab.short=矢細工台で木材を切ります。
+villagerbackport.general.workstations.fletchingarrowtab=矢細工台の矢タブ
+villagerbackport.general.workstations.fletchingarrowtab.short=矢細工台で矢を作ります。
+villagerbackport.general.workstations.derivefletchingarrowrecipes=矢タブがレシピを学習
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=他のModの矢をそのクラフトレシピから作ります。
+villagerbackport.general.workstations.fletchingarrowyield=矢タブの生産数
+villagerbackport.general.workstations.fletchingarrowyield.short=作った矢の数（作業台での数に対する倍率）。
+villagerbackport.general.workstations.extrafletchingarrowrecipes=追加の矢レシピ
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=矢タブのレシピを追加します（tip+shaft+feather=output形式）。
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=作らない矢
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=矢タブで作らない矢です。
 villagerbackport.general.workstations.blockedstonecutterinputs=石切台で禁止する素材
 villagerbackport.general.workstations.blockedstonecutterinputs.short=石切台が受け付けないブロック。
 villagerbackport.general.workstations.loomonlybannerpatterns=模様は機織り機のみ
@@ -756,6 +776,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=上で割�
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=同じ方法で、矢細工台が木材から何を切り出せるかを割り出します。\n\n1.14の矢細工台には何の機能もなく、村人に職業を与えるだけで、独自の用途はありません。この設定で矢細工台を石切台の双子にします。原木は板材に、板材は階段やハーフブロックに、ワンクリックで、作業台なら出ていた端材もなく変わります。\n\nレシピを逆向きに読む方法は、石と同じく木材でもうまく働き、名前を一つも挙げずにあらゆるModの木材に対応します。
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=矢細工台の追加の切り出し方で、形式は上と同じ'input=output'です。\n\nデフォルトは、作業台で板材から作ると損をする形です。トラップドアは板材6枚で2個、フェンスゲートには棒が必要です。割り出しでは損得のない切り出しだけを残すため、これらは採用されません。\n\n導入されていないものを指定した項目は無視されます。
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=ルールで何が決まっても、矢細工台が受け付けないブロックです。各項目は'modid:name'または'modid:name:meta'です。
+villagerbackport.general.workstations.fletchingsawtab.tooltip=矢細工台ののこぎりタブ：原木を板材に、板材を階段とハーフブロックにします。\n\n両方のタブをオフにすると、バニラと同じく矢細工台は何もしません。
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=矢細工台の矢タブ：矢じり、矢柄、羽根で矢を作ります。\n\n火打石、棒、羽根で矢を作り、グロウストーンダストと矢1本で光の矢1本を作ります。ポーションかスプラッシュポーションは矢4本に、残留ポーションは8本に効能を付けます。
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=矢タブのために、他のModの矢レシピを作業台から読み取ります。\n\n矢じり、棒、羽根から矢を作るレシピか、矢と他のアイテム1つから作るレシピが対象です。
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=矢タブで作る矢の数（作業台での数に対する倍率）。\n\n一から作る矢が対象で、普通の矢も他のModの矢も含みます。2なら、火打石、棒、羽根で8本になります。矢から作る矢は、入れた数より多くなりません。
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=矢タブの追加レシピ（'tip+shaft+feather=output'形式）。\n\nアイテムは'modid:name'、'modid:name:meta'、'ore:name'のいずれかで、それぞれに'*count'を付けられます。羽根なしは'-'を使います。例：minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\n出力にポーションは付けられません。効能付きの矢はすでにどのポーションにも対応しています。
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=矢タブで作らない矢。各項目は'modid:name'か'modid:name:meta'です。minecraft:tipped_arrowを入れると効能付きの矢を作らなくなります。
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=上のルールで何が決まっても、石切台が受け付けないブロックです。\n\n各項目は'modid:name'または'modid:name:meta'です。Modのレシピのせいで、Modパックとして望まないものがのこぎりに表示される場合に使ってください。
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=旗に模様を付ける方法を機織り機だけにします。\n\n1.14では作業台での模様付けが完全に削除されたので、これが1.14の正確な動作です。何かを取り除く設定なのでデフォルトはオフです。オンにした瞬間、既存のワールドのプレイヤーも、作業台での方法を前提にしたModパックのレシピも、使えなくなってしまいます。\n\n機織り機自体はどちらでも使えます。この設定は、古い方法も引き続き使えるかどうかだけを決めます。作業台での旗の複製は、1.14と同じく影響を受けません。
 config.villagerbackport.villages.tooltip=生成される村の種類です。1.14のものか、1.12.2のものかを選びます。

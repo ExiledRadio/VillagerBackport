@@ -68,6 +68,14 @@ item.villagerbackport.flower_banner_pattern.desc=Flower Charge
 item.villagerbackport.mojang_banner_pattern.name=Banner Pattern
 item.villagerbackport.mojang_banner_pattern.desc=Thing
 container.villagerbackport.fletching_table=Fletching Table
+container.villagerbackport.fletching_table.saw=Saw
+container.villagerbackport.fletching_table.arrows=Arrows
+container.villagerbackport.fletching_table.tip=Tip
+container.villagerbackport.fletching_table.shaft=Shaft
+container.villagerbackport.fletching_table.feather=Feather
+jei.villagerbackport.stonecutting=Stonecutting
+jei.villagerbackport.fletching_saw=Fletching Table: Saw
+jei.villagerbackport.fletching_arrows=Fletching Table: Arrows
 commands.villagerbackport.locate.nomodern=Village types can only be located when villages.style is MODERN and the world uses the vanilla overworld generator
 commands.villagerbackport.locate.nooutposts=This world has no pillager outposts: they need raids.outposts, this mod's raids (compat.raids), the overworld with structures on, and terrain this mod can plan on
 commands.villagerbackport.locate.legacy=Village types can only be located with villages.style set to MODERN. Use /locate structure #minecraft:village to find this world's 1.12.2 villages.
@@ -503,6 +511,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=Extra Fletching Cuts
 villagerbackport.general.workstations.extrafletchingrecipes.short=More fletching table recipes, as input=output.
 villagerbackport.general.workstations.blockedfletchinginputs=Blocked Fletching Inputs
 villagerbackport.general.workstations.blockedfletchinginputs.short=Blocks the fletching table refuses.
+villagerbackport.general.workstations.fletchingsawtab=Fletching Table Saw Tab
+villagerbackport.general.workstations.fletchingsawtab.short=The fletching table cuts wood.
+villagerbackport.general.workstations.fletchingarrowtab=Fletching Table Arrows Tab
+villagerbackport.general.workstations.fletchingarrowtab.short=The fletching table makes arrows.
+villagerbackport.general.workstations.derivefletchingarrowrecipes=Arrows Tab Learns Recipes
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=Other mods' arrows from their crafting recipes.
+villagerbackport.general.workstations.fletchingarrowyield=Arrows Tab Yield
+villagerbackport.general.workstations.fletchingarrowyield.short=Arrows made, times the crafting table's count.
+villagerbackport.general.workstations.extrafletchingarrowrecipes=Extra Arrow Recipes
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=More Arrows tab recipes, as tip+shaft+feather=output.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=Blocked Arrows
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=Arrows the Arrows tab won't make.
 villagerbackport.general.workstations.blockedstonecutterinputs=Blocked Stonecutter Inputs
 villagerbackport.general.workstations.blockedstonecutterinputs.short=Blocks the stonecutter refuses.
 villagerbackport.general.workstations.loomonlybannerpatterns=Loom Only for Patterns
@@ -755,6 +775,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=Extra cuts
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=Work out what the fletching table can cut the same way, but for wood.\n\n1.14's fletching table does nothing at all - it gives a villager a job and has no use of its own. This makes it the stonecutter's twin: a log becomes planks, planks become stairs and slabs, in one click and without the offcuts a crafting grid would have given you.\n\nReading the recipes backwards works as well on wood as on stone, and covers every mod's wood without naming any of them.
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=Extra cuts for the fletching table, in the same 'input=output' form as above.\n\nThe defaults are the shapes a crafting grid makes out of planks at a loss - a trapdoor costs six planks for two, a fence gate needs sticks - which the derivation will not take because it only keeps cuts that break even.\n\nEntries naming something that is not installed are ignored.
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=Blocks the fletching table will not accept, whatever the rules decided. Each entry is 'modid:name' or 'modid:name:meta'.
+villagerbackport.general.workstations.fletchingsawtab.tooltip=The fletching table's Saw tab: logs to planks, planks to stairs and slabs.\n\nWith both tabs off the fletching table does nothing, as in vanilla.
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=The fletching table's Arrows tab: a tip, a shaft and a feather make arrows.\n\nFlint, a stick and a feather make arrows; glowstone dust and an arrow make a spectral arrow; a potion or splash potion tips 4 arrows and a lingering potion 8.
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=Read other mods' arrow recipes from the crafting table for the Arrows tab.\n\nA recipe counts when it makes an arrow from a tip, a stick and a feather, or from arrows and one other item.
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=How many arrows the Arrows tab makes, times the crafting table's count.\n\nArrows made from scratch, plain and other mods'. At 2, flint, a stick and a feather make 8. Arrows made from arrows never come out more than went in.
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=Extra Arrows tab recipes, as 'tip+shaft+feather=output'.\n\nItems are 'modid:name', 'modid:name:meta' or 'ore:name', each with an optional '*count'. Use '-' for no feather. For example: minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\nOutputs can't carry a potion; tipped arrows take any potion already.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=Arrows the Arrows tab will not make. Each entry is 'modid:name' or 'modid:name:meta'. minecraft:tipped_arrow turns off tipping.
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=Blocks the stonecutter will not accept, whatever the rules above decided.\n\nEach entry is 'modid:name' or 'modid:name:meta'. Use this if a mod's recipes make the saw offer something a pack would rather it did not.
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=Make the loom the only way to apply a banner pattern.\n\n1.14 removed patterning from the crafting table outright, so this is what exact 1.14 behavior looks like. It is off by default because it takes something away: an existing world's players and any pack recipe built on the crafting route would both stop working the moment it is turned on.\n\nThe loom itself works either way - this only decides whether the old route also still does. Duplicating a banner in a crafting table is untouched, as it is in 1.14.
 config.villagerbackport.villages.tooltip=Which villages generate: 1.14's or 1.12.2's.

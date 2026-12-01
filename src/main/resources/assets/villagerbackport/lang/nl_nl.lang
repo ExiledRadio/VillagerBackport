@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=Bloemwapen
 item.villagerbackport.mojang_banner_pattern.name=Banierpatroon
 item.villagerbackport.mojang_banner_pattern.desc=Mojanglogo
 container.villagerbackport.fletching_table=Bevederingstafel
+container.villagerbackport.fletching_table.saw=Zaag
+container.villagerbackport.fletching_table.arrows=Pijlen
+container.villagerbackport.fletching_table.tip=Punt
+container.villagerbackport.fletching_table.shaft=Schacht
+container.villagerbackport.fletching_table.feather=Veer
+jei.villagerbackport.stonecutting=Steenzagen
+jei.villagerbackport.fletching_saw=Bevederingstafel: zaag
+jei.villagerbackport.fletching_arrows=Bevederingstafel: pijlen
 commands.villagerbackport.locate.nomodern=Dorpstypen kunnen alleen worden gelokaliseerd als villages.style op MODERN staat en de wereld de vanilla-generator van de Bovenwereld gebruikt
 commands.villagerbackport.locate.nooutposts=Deze wereld heeft geen roversbuitenposten: daarvoor zijn raids.outposts, de overvallen van deze mod (compat.raids), de Bovenwereld met constructies aan, en terrein waarop deze mod kan plannen nodig
 commands.villagerbackport.locate.legacy=Dorpstypen kunnen alleen worden gelokaliseerd als villages.style op MODERN staat. Gebruik /locate structure #minecraft:village om de 1.12.2-dorpen van deze wereld te vinden.
@@ -504,6 +512,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=Extra bevederingssne
 villagerbackport.general.workstations.extrafletchingrecipes.short=Meer recepten voor de bevederingstafel, als input=output.
 villagerbackport.general.workstations.blockedfletchinginputs=Geweigerd door bevederingstafel
 villagerbackport.general.workstations.blockedfletchinginputs.short=Blokken die de bevederingstafel weigert.
+villagerbackport.general.workstations.fletchingsawtab=Zaagtabblad van de bevederingstafel
+villagerbackport.general.workstations.fletchingsawtab.short=De bevederingstafel zaagt hout.
+villagerbackport.general.workstations.fletchingarrowtab=Pijlentabblad van de bevederingstafel
+villagerbackport.general.workstations.fletchingarrowtab.short=De bevederingstafel maakt pijlen.
+villagerbackport.general.workstations.derivefletchingarrowrecipes=Pijlentabblad leert recepten
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=Pijlen van andere mods uit hun werkbankrecepten.
+villagerbackport.general.workstations.fletchingarrowyield=Opbrengst van het pijlentabblad
+villagerbackport.general.workstations.fletchingarrowyield.short=Gemaakte pijlen, maal het aantal van de werkbank.
+villagerbackport.general.workstations.extrafletchingarrowrecipes=Extra pijlrecepten
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=Meer recepten voor het pijlentabblad, als tip+shaft+feather=output.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=Geblokkeerde pijlen
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=Pijlen die het pijlentabblad niet maakt.
 villagerbackport.general.workstations.blockedstonecutterinputs=Geweigerd door steenzaag
 villagerbackport.general.workstations.blockedstonecutterinputs.short=Blokken die de steenzaag weigert.
 villagerbackport.general.workstations.loomonlybannerpatterns=Patronen alleen op weefgetouw
@@ -756,6 +776,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=Extra zaag
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=Bepaal op dezelfde manier wat de bevederingstafel kan zagen, maar dan voor hout.\n\nDe bevederingstafel van 1.14 doet helemaal niets: hij geeft een dorpeling een baan en heeft verder geen nut. Dit maakt hem de tweelingbroer van de steenzaag: een stam wordt planken, planken worden trappen en platen, met één klik en zonder het afval dat een maakraster je zou hebben opgeleverd.\n\nRecepten achterstevoren lezen werkt bij hout net zo goed als bij steen, en dekt het hout van elke mod zonder er een te noemen.
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=Extra zaagopties voor de bevederingstafel, in dezelfde vorm 'input=output' als hierboven.\n\nDe standaardwaarden zijn de vormen die een maakraster met verlies uit planken maakt (een valluik kost zes planken voor twee, een poort heeft stokken nodig), die de afleiding niet overneemt omdat die alleen zaagopties houdt die quitte spelen.\n\nRegels die iets noemen dat niet is geïnstalleerd, worden genegeerd.
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=Blokken die de bevederingstafel niet accepteert, wat de regels ook hebben besloten. Elke regel is 'modid:name' of 'modid:name:meta'.
+villagerbackport.general.workstations.fletchingsawtab.tooltip=Het zaagtabblad van de bevederingstafel: stammen tot planken, planken tot trappen en platen.\n\nMet beide tabbladen uit doet de bevederingstafel niets, zoals in vanilla.
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=Het pijlentabblad van de bevederingstafel: een punt, een schacht en een veer maken pijlen.\n\nVuursteen, een stok en een veer maken pijlen; gloeisteenstof en een pijl maken een spectrale pijl; een drankje of werpdrankje doopt 4 pijlen en een blijvend drankje 8.
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=Lees pijlrecepten van andere mods van de werkbank voor het pijlentabblad.\n\nEen recept telt als het een pijl maakt van een punt, een stok en een veer, of van pijlen en één ander voorwerp.
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=Hoeveel pijlen het pijlentabblad maakt, maal het aantal van de werkbank.\n\nPijlen die vanaf nul worden gemaakt, gewone en die van andere mods. Bij 2 maken vuursteen, een stok en een veer er 8. Pijlen gemaakt van pijlen komen er nooit meer uit dan erin gingen.
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=Extra recepten voor het pijlentabblad, als 'tip+shaft+feather=output'.\n\nVoorwerpen zijn 'modid:name', 'modid:name:meta' of 'ore:name', elk met een optionele '*count'. Gebruik '-' voor geen veer. Bijvoorbeeld: minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\nUitvoer kan geen drankje dragen; gedoopte pijlen nemen al elk drankje aan.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=Pijlen die het pijlentabblad niet zal maken. Elk item is 'modid:name' of 'modid:name:meta'. minecraft:tipped_arrow zet het dopen uit.
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=Blokken die de steenzaag niet accepteert, wat de regels hierboven ook hebben besloten.\n\nElke regel is 'modid:name' of 'modid:name:meta'. Gebruik dit als de recepten van een mod de zaag iets laten aanbieden dat een pack liever niet ziet.
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=Maak het weefgetouw de enige manier om een banierpatroon aan te brengen.\n\n1.14 haalde het patroneren in de werkbank helemaal weg, dus zo ziet het exacte gedrag van 1.14 eruit. Het staat standaard uit omdat het iets afneemt: de spelers van een bestaande wereld en elk packrecept dat op de werkbankmethode is gebouwd, zouden niet meer werken zodra het wordt aangezet.\n\nHet weefgetouw zelf werkt hoe dan ook; dit bepaalt alleen of de oude manier ook nog werkt. Een banier kopiëren in een werkbank blijft ongemoeid, zoals in 1.14.
 config.villagerbackport.villages.tooltip=Welke dorpen worden gegenereerd: die van 1.14 of die van 1.12.2.

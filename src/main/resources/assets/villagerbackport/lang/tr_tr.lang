@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=Çiçek Şekli
 item.villagerbackport.mojang_banner_pattern.name=Sancak Deseni
 item.villagerbackport.mojang_banner_pattern.desc=Şey
 container.villagerbackport.fletching_table=Okçu Masası
+container.villagerbackport.fletching_table.saw=Testere
+container.villagerbackport.fletching_table.arrows=Oklar
+container.villagerbackport.fletching_table.tip=Uç
+container.villagerbackport.fletching_table.shaft=Gövde
+container.villagerbackport.fletching_table.feather=Tüy
+jei.villagerbackport.stonecutting=Taş Yontma
+jei.villagerbackport.fletching_saw=Okçu Masası: Testere
+jei.villagerbackport.fletching_arrows=Okçu Masası: Oklar
 commands.villagerbackport.locate.nomodern=Köy türleri yalnızca villages.style MODERN olduğunda ve dünya vanilla Dünya oluşturucusunu kullandığında bulunabilir
 commands.villagerbackport.locate.nooutposts=Bu dünyada yağmacı karakolu yok: karakollar için raids.outposts, bu modun baskınları (compat.raids), yapıları açık bir Dünya ve bu modun üzerinde plan yapabildiği bir arazi gerekir
 commands.villagerbackport.locate.legacy=Köy türleri yalnızca villages.style MODERN olarak ayarlıyken bulunabilir. Bu dünyanın 1.12.2 köylerini bulmak için /locate structure #minecraft:village komutunu kullanın.
@@ -504,6 +512,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=Ek Okçu Masası Kes
 villagerbackport.general.workstations.extrafletchingrecipes.short=Daha fazla okçu masası tarifi, input=output olarak.
 villagerbackport.general.workstations.blockedfletchinginputs=Okçu Masasında Yasaklı Girdiler
 villagerbackport.general.workstations.blockedfletchinginputs.short=Okçu Masasının reddettiği bloklar.
+villagerbackport.general.workstations.fletchingsawtab=Okçu Masası Testere Sekmesi
+villagerbackport.general.workstations.fletchingsawtab.short=Okçu masası odun keser.
+villagerbackport.general.workstations.fletchingarrowtab=Okçu Masası Oklar Sekmesi
+villagerbackport.general.workstations.fletchingarrowtab.short=Okçu masası ok yapar.
+villagerbackport.general.workstations.derivefletchingarrowrecipes=Oklar Sekmesi Tarif Öğrenir
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=Diğer modların okları, kendi üretim tariflerinden.
+villagerbackport.general.workstations.fletchingarrowyield=Oklar Sekmesi Verimi
+villagerbackport.general.workstations.fletchingarrowyield.short=Yapılan ok sayısı, çalışma masasındaki sayının katı.
+villagerbackport.general.workstations.extrafletchingarrowrecipes=Ek Ok Tarifleri
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=Daha fazla Oklar sekmesi tarifi, tip+shaft+feather=output olarak.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=Engellenen Oklar
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=Oklar sekmesinin yapmadığı oklar.
 villagerbackport.general.workstations.blockedstonecutterinputs=Taş Yontmada Yasaklı Girdiler
 villagerbackport.general.workstations.blockedstonecutterinputs.short=Taş Yontma Makinesinin reddettiği bloklar.
 villagerbackport.general.workstations.loomonlybannerpatterns=Desenler Yalnızca Dokuma Tezgâhında
@@ -756,6 +776,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=Yukarıda 
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=Okçu masasının neleri kesebileceğini aynı yöntemle, ama ahşap için belirler.\n\n1.14'ün okçu masası hiçbir şey yapmaz: bir köylüye meslek verir ve kendine ait bir kullanımı yoktur. Bu ayar onu taş yontma makinesinin ikizi yapar: bir kütük tahtaya, tahtalar merdivene ve basamağa dönüşür; tek tıklamayla ve bir üretim ızgarasının bırakacağı artıklar olmadan.\n\nTarifleri tersten okumak ahşapta da taştaki kadar iyi çalışır ve hiçbirinin adını vermeden her modun ahşabını kapsar.
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=Okçu masası için ek kesimler; yukarıdakiyle aynı 'girdi=çıktı' biçiminde.\n\nVarsayılanlar, bir üretim ızgarasının tahtalardan zararına yaptığı şekillerdir (bir tuzak kapısı iki tane için altı tahtaya mal olur, bir çit kapısı çubuk gerektirir); türetme bunları almaz, çünkü yalnızca başa baş kesimleri tutar.\n\nYüklü olmayan bir şeyi adlandıran girdiler yok sayılır.
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=Kurallar ne karar verirse versin okçu masasının kabul etmeyeceği bloklar. Her girdi 'modid:name' veya 'modid:name:meta' biçimindedir.
+villagerbackport.general.workstations.fletchingsawtab.tooltip=Okçu masasının Testere sekmesi: kütükten tahta, tahtadan merdiven ve basamak.\n\nİki sekme de kapalıyken okçu masası vanilla'daki gibi hiçbir şey yapmaz.
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=Okçu masasının Oklar sekmesi: bir uç, bir gövde ve bir tüy ok yapar.\n\nÇakmaktaşı, bir çubuk ve bir tüy ok yapar; ışıltaşı tozu ve bir ok bir spektral ok yapar; bir iksir ya da fırlatılabilir iksir 4 oka, kalıcı iksir 8 oka tesir verir.
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=Oklar sekmesi için diğer modların ok tariflerini çalışma masasından okur.\n\nBir uç, bir çubuk ve bir tüyden ya da oklar ve başka bir eşyadan ok yapan tarifler sayılır.
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=Oklar sekmesinin kaç ok yaptığı, çalışma masasındaki sayının katı.\n\nSıfırdan yapılan oklar, normal oklar ve diğer modların okları. 2'de çakmaktaşı, bir çubuk ve bir tüy 8 ok yapar. Oklardan yapılan oklar hiçbir zaman girenden fazla çıkmaz.
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=Ek Oklar sekmesi tarifleri, 'tip+shaft+feather=output' olarak.\n\nEşyalar 'modid:name', 'modid:name:meta' ya da 'ore:name' olur, her biri isteğe bağlı '*count' alabilir. Tüy yoksa '-' kullan. Örneğin: minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\nÇıktılar iksir taşıyamaz; tesirli oklar zaten her iksiri alır.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=Oklar sekmesinin yapmayacağı oklar. Her girdi 'modid:name' ya da 'modid:name:meta' olur. minecraft:tipped_arrow tesirli okları kapatır.
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=Yukarıdaki kurallar ne karar verirse versin taş yontma makinesinin kabul etmeyeceği bloklar.\n\nHer girdi 'modid:name' veya 'modid:name:meta' biçimindedir. Bir modun tarifleri testerenin, paketin istemediği bir şeyi sunmasına yol açıyorsa bunu kullanın.
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=Sancağa desen uygulamanın tek yolunu dokuma tezgâhı yapar.\n\n1.14 desen uygulamayı çalışma masasından tamamen kaldırdı; yani tam 1.14 davranışı budur. Bir şeyi elinizden aldığı için varsayılan olarak kapalıdır: açıldığı anda, mevcut bir dünyanın oyuncularının alıştığı yöntem de çalışma masası yoluna dayanan paket tarifleri de çalışmaz hâle gelir.\n\nDokuma tezgâhının kendisi her iki durumda da çalışır; bu ayar yalnızca eski yolun da hâlâ çalışıp çalışmayacağını belirler. 1.14'teki gibi, çalışma masasında sancak kopyalamaya dokunulmaz.
 config.villagerbackport.villages.tooltip=Hangi köylerin oluşacağı: 1.14'ünküler mi, 1.12.2'ninkiler mi.

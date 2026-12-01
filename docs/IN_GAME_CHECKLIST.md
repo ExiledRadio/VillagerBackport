@@ -79,3 +79,29 @@ armor). See `docs/streams/mechanics.md`.
 - [ ] **Book and quill**: click places the cursor, drag selects (highlighted), Ctrl+C/X/V/A, double click a word,
       third click the page, Page Up/Down, Sign works and the written book reads the same. With a 1.21.6+ backport,
       Sign opens its own screen: Cancel returns to the book with the title kept, Escape closes, Enter signs.
+
+## Fletching table: Saw and Arrows tabs (2.8.1, with Backport Core 1.5.1)
+
+Our own design: vanilla's fletching table has no screen. Self-test: `gradlew runServer -Pselftest=fletching`
+(recipes, both rules, the modded-recipe reader, config, full-inventory shift-click, tabs, JEI data). Plan:
+docs/FLETCHING_TABLE_PLAN.md.
+
+- [ ] **Tabs**: two creative-style tabs above the panel, planks (Saw) and an arrow (Arrows). The open one joins the
+      panel; hovering names it. Clicking a tab while holding an item doesn't drop it.
+- [ ] **Arrows panel**: covers the saw's grid and scrollbar completely; three slots in a column with faded
+      flint, stick and feather, the crafting arrow, a large result slot. Hovering an empty slot says Tip, Shaft
+      or Feather.
+- [ ] **Crafting**: flint, stick, feather give 8 arrows; holding the mouse on the result keeps crafting;
+      shift-click crafts until an input runs out, with the whittling sound once per tick.
+- [ ] **Tipped**: a potion and 4 arrows give 4 tipped arrows with the potion's color and tooltip; the bottle
+      lands in the tip slot.
+- [ ] **Switching tabs** gives back what was in the old tab; reopening a table opens the last tab used.
+- [ ] **One tab off** in the config: no tab buttons, the screen looks like before. Both off: right-clicking
+      places a held block against the table, as vanilla.
+- [ ] **Server with different settings than the client**: the server's tabs show.
+- [ ] **JEI**: Stonecutting, Fletching Table: Saw and Fletching Table: Arrows pages; the tipped arrow page cycles
+      drinkable, splash and lingering; "uses" of a potion shows its tipped arrows.
+- [ ] **Future MC**: its fletching table opens this screen.
+- [ ] **An arrow mod** (Spartan Weaponry, say): its arrows show on the Arrows tab; arrows made from arrows never
+      come out more than went in.
+- [ ] **Languages**: tab names and slot tooltips in another language.
