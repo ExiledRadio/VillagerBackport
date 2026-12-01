@@ -2,6 +2,8 @@
 
 *   **CraftTweaker support**: scripts can change the stonecutter, fletching table, smoker, blast furnace, campfire and composter, and villager and wandering trader trades (`mods.backport.*`, see Backport Core's guide).
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static village tree there.
+*   **Stripped logs and wood, wood trapdoors, buttons and pressure plates, blue ice and sea pickles moved to Backport Core** 1.5.1, so every backport shares one of each. Existing blocks and items carry over. The `villageBlocks.enabled` setting is gone; Axe Stripping stays.
+*   The wandering trader sells sea pickles without Update Aquatic Backport, as in 1.14.
 
 Needs Backport Core 1.5.1 or newer.
 

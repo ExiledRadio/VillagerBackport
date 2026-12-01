@@ -218,7 +218,7 @@ public final class TraderTrades {
         // podzol, logs, the enchanted pickaxe and the long invisibility potion.
         String[] tropical = {"updateaquaticbackport:tropical_fish_bucket", "futuremc:tropical_fish_bucket"};
         String[] puffer = {"updateaquaticbackport:pufferfish_bucket", "futuremc:pufferfish_bucket"};
-        String[] blueIce = {"updateaquaticbackport:blue_ice", "villagerbackport:blue_ice", "oe:blue_ice", "futuremc:blue_ice"};
+        String[] blueIce = {"backportcore:blue_ice", "villagerbackport:blue_ice", "updateaquaticbackport:blue_ice", "oe:blue_ice", "futuremc:blue_ice"};
         SPECIAL.add(between(v14, v21, optionalSell(5, 1, 4, tropical)));
         SPECIAL.add(between(v14, v21, optionalSell(5, 1, 4, puffer)));
         SPECIAL.add(between(v14, v21, sell(new ItemStack(Blocks.PACKED_ICE), 3, 6)));
@@ -240,8 +240,8 @@ public final class TraderTrades {
         // Ordinary.
         ORDINARY.add(from(v21, optionalSell(3, 1, 4, tropical)));
         ORDINARY.add(from(v21, optionalSell(3, 1, 4, puffer)));
-        // Sea pickles are Update Aquatic Backport's: the trader sells them only when it is installed.
-        ORDINARY.add(optionalSell(2, 1, 5, "updateaquaticbackport:sea_pickle"));
+        // Sea pickles are Backport Core's (its shared blocks), or an older Update Aquatic's (before 1.3.1).
+        ORDINARY.add(optionalSell(2, 1, 5, "backportcore:sea_pickle", "updateaquaticbackport:sea_pickle"));
         ORDINARY.add(sell(new ItemStack(Items.SLIME_BALL), 4, 5));
         ORDINARY.add(sell(new ItemStack(Blocks.GLOWSTONE), 2, 5));
         ORDINARY.add(optionalSell(5, 1, 5, "updateaquaticbackport:nautilus_shell", "oe:nautilus_shell", "futuremc:nautilus_shell"));

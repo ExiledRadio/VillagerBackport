@@ -17,20 +17,17 @@ import java.util.Map;
  * <p>The structure files carry each block's 1.14 name beside the stand-in 1.12.2 block the converter
  * chose (stripped logs as logs, blue ice as packed ice, smooth sandstone as cut sandstone). This
  * mod's own 1.14 block is placed first: its building blocks (slabs, stairs, walls, smooth blocks and
- * wood signs, while {@code building.enabled} is on) and village blocks (stripped logs and wood, wood
- * trapdoors, buttons and pressure plates and blue ice, while {@code villageBlocks.enabled} is on). Sea
- * pickles are Update Aquatic Backport's, a family mod, so its are placed first in the same way when it
- * is installed. Only where the family's is missing is Future MC's, Oceanic Expanse's, Quark's or
+ * wood signs, while {@code building.enabled} is on). Stripped logs and wood, wood trapdoors, buttons
+ * and pressure plates, blue ice and sea pickles are Backport Core's since 2.8.1 (Core 1.5.1's shared
+ * blocks), and are placed first in the same way. Only where the family's is missing is Future MC's, Oceanic Expanse's, Quark's or
  * Farmer's Future Delight's used instead, and only with {@code villages.backportBlocks} on. A block
  * nobody provides gets the stand-in, as before.
  *
  * <h2>A sea pickle with nobody to provide one</h2>
  * 1.14's villages have one: two dry pickles on a terracotta stand in a desert house
- * ({@code desert_small_house_8} and its zombie twin). Dry, they give no light. Without Update Aquatic
- * (or Oceanic Expanse's, borrowed) the stand is left bare, as the converted file already has it: air.
- * That is closer to vanilla than a lantern, which would light a house vanilla leaves dark, and closer
- * than this mod's kept pickle ({@code migrate.BlockSeaPickleKept}), which exists only for older worlds
- * and is never placed by villages. With Future MC's kept ({@code compat.futureMcDuplicates}
+ * ({@code desert_small_house_8} and its zombie twin). Dry, they give no light. Backport Core 1.5.1 has
+ * sea pickles in every game; beside an older Update Aquatic (before 1.3.1), which keeps its own, that
+ * one is placed. With Future MC's kept ({@code compat.futureMcDuplicates}
  * {@code KEEP_FUTURE_MC}), {@code FutureMc.preferred} then swaps this mod's block for its Future MC twin.
  *
  * <p>A backport block is given the 1.14 properties it understands, then the converted 1.12.2 ones (a
@@ -41,7 +38,10 @@ final class BackportBlocks {
 
     private static final String VB = "villagerbackport:";
 
-    /** Update Aquatic Backport, the family mod that owns sea pickles. */
+    /** Backport Core, which has the blocks two backports need (its shared blocks, since 1.5.1). */
+    private static final String BC = "backportcore:";
+
+    /** Update Aquatic Backport, whose sea pickle an older version (before 1.3.1) keeps. */
     private static final String UA = "updateaquaticbackport:";
 
     private static final String[] WOODS = {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak"};
@@ -66,23 +66,23 @@ final class BackportBlocks {
         for (String wood : WOODS) {
             // This mod's own are tried first (see resolve), whatever order these are listed in.
             add("stripped_" + wood + "_log", "futuremc:stripped_" + wood + "_log",
-                    "farmers_future_delight:stripped_" + wood + "_log", VB + "stripped_" + wood + "_log");
+                    "farmers_future_delight:stripped_" + wood + "_log", BC + "stripped_" + wood + "_log");
             add("stripped_" + wood + "_wood", "futuremc:stripped_" + wood + "_wood",
-                    "farmers_future_delight:stripped_" + wood + "_wood", VB + "stripped_" + wood + "_wood");
+                    "farmers_future_delight:stripped_" + wood + "_wood", BC + "stripped_" + wood + "_wood");
             if (!"oak".equals(wood)) {
                 // 1.12.2 has one trapdoor, button and pressure plate, all oak. The 1.14 properties
                 // (facing, half, open, powered) carry across by name; a button's 1.14 face/facing
                 // pair is overridden by the converted 1.12.2 facing, as for Quark's.
                 add(wood + "_trapdoor", "futuremc:" + wood + "_trapdoor", "quark:" + wood + "_trapdoor",
-                        VB + wood + "_trapdoor");
-                add(wood + "_button", "quark:" + wood + "_button", VB + wood + "_button");
-                add(wood + "_pressure_plate", "quark:" + wood + "_pressure_plate", VB + wood + "_pressure_plate");
+                        BC + wood + "_trapdoor");
+                add(wood + "_button", "quark:" + wood + "_button", BC + wood + "_button");
+                add(wood + "_pressure_plate", "quark:" + wood + "_pressure_plate", BC + wood + "_pressure_plate");
                 add(wood + "_wall_sign", "futuremc:" + wood + "_wall_sign", VB + wood + "_wall_sign");
                 add(wood + "_sign", "futuremc:" + wood + "_standing_sign", VB + wood + "_sign");
             }
         }
 
-        add("blue_ice", "futuremc:blue_ice", "oe:blue_ice", VB + "blue_ice");
+        add("blue_ice", "futuremc:blue_ice", "oe:blue_ice", BC + "blue_ice");
         add("smooth_stone", "futuremc:smooth_stone", VB + "smooth_stone");
 
         TABLE.put("smooth_sandstone", Arrays.asList(new Option("futuremc:smooth_sandstone"),
@@ -122,9 +122,9 @@ final class BackportBlocks {
         addIfAbsent("smooth_red_sandstone", VB + "smooth_red_sandstone");
         addIfAbsent("smooth_quartz", VB + "smooth_quartz");
 
-        // Oceanic Expanse names the count and the water differently. Update Aquatic's uses 1.14's
+        // Oceanic Expanse names the count and the water differently. Core's and Update Aquatic's use 1.14's
         // names, pickles and waterlogged, so they carry across by name.
-        TABLE.put("sea_pickle", Arrays.asList(new Option(UA + "sea_pickle"), new Option("oe:sea_pickle") {
+        TABLE.put("sea_pickle", Arrays.asList(new Option(BC + "sea_pickle"), new Option(UA + "sea_pickle"), new Option("oe:sea_pickle") {
             @Override
             NBTTagCompound fixed(NBTTagCompound source) {
                 NBTTagCompound out = new NBTTagCompound();
@@ -189,7 +189,7 @@ final class BackportBlocks {
 
     /** @return true for this mod's own blocks and the family's: tried before any other mod's */
     private static boolean family(String name) {
-        return name.startsWith(VB) || name.startsWith(UA);
+        return name.startsWith(VB) || name.startsWith(BC) || name.startsWith(UA);
     }
 
     @Nullable

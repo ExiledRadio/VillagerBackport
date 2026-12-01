@@ -103,8 +103,8 @@ public final class VillagerBackport {
         com.exiledradio.villagerbackport.lookfeel.LookAndFeel.preInit();
 
         // What this mod tells Backport Core: its Future MC pairs, both for hiding duplicates and for
-        // converting worlds; how the smithing table is set up; and that its 1.13 blocks (which Core's
-        // ownership table says it owns) are only there with villageBlocks.enabled on.
+        // converting worlds; how the smithing table is set up; and this mod's switch for axe stripping, which
+        // Backport Core does since 2.8.1 (the stripped logs are Core's shared blocks).
         com.exiledradio.villagerbackport.compat.FutureMc.register();
         com.exiledradio.villagerbackport.migrate.FutureMcPairs.register();
         com.exiledradio.backportcore.smithing.SmithingUpgrades.configure(
@@ -112,8 +112,7 @@ public final class VillagerBackport {
                 () -> ModConfig.workstations.netheriteNameMatching,
                 () -> ModConfig.workstations.removeCraftingUpgrades);
         registerTweaks();
-        com.exiledradio.backportcore.ownership.BlockOwnership.provides(MOD_ID,
-                com.exiledradio.villagerbackport.woodset.WoodsetContent::enabled);
+        com.exiledradio.backportcore.shared.SharedBlocks.axeStripping(() -> ModConfig.villageBlocks.axeStripping);
         net.minecraftforge.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
 
         MinecraftForge.EVENT_BUS.register(new RestockHandler());
@@ -173,6 +172,11 @@ public final class VillagerBackport {
     public void init(net.minecraftforge.fml.common.event.FMLInitializationEvent event) {
         com.exiledradio.villagerbackport.job.MasonCareer.register();
         com.exiledradio.villagerbackport.fox.FoxContent.init();
+        // Sea pickles compost at 65% (1.14); they are Backport Core's shared block since 2.8.1.
+        net.minecraft.block.Block pickle = com.exiledradio.backportcore.shared.SharedBlocks.seaPickle();
+        if (pickle != null) {
+            com.exiledradio.villagerbackport.block.Compostables.register(0.65F, net.minecraft.item.Item.getItemFromBlock(pickle));
+        }
         com.exiledradio.villagerbackport.mechanics.Parity114.init();
         // Villages and outposts for Backport Core's /locate structure, under today's ids.
         com.exiledradio.villagerbackport.village.modern.VillageLocate.register();

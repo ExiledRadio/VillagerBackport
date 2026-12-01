@@ -85,7 +85,7 @@ Every feature can be turned off in Backport Core's settings screen, under Mod Op
 
 ## Compatibility
 
-**[Update Aquatic Backport](https://www.curseforge.com/minecraft/mc-mods/update-aquatic-backport)**: the wandering trader sells sea pickles, and desert houses get sea pickles. Its kelp, seagrass and sea pickles go in the composter, the stonecutter cuts prismarine, cats scare phantoms away, and stray cats and foxes hunt baby turtles.
+**[Update Aquatic Backport](https://www.curseforge.com/minecraft/mc-mods/update-aquatic-backport)**: its kelp and seagrass go in the composter, the stonecutter cuts prismarine, cats scare phantoms away, and stray cats and foxes hunt baby turtles.
 
 **[Caves & Cliffs Backport](https://www.curseforge.com/minecraft/mc-mods/caves-cliffs-backport)**: in its 1.18 worlds, villages and outposts generate on 1.18 terrain and the ground is shaped around them, and its terrain grows this mod's bamboo, berry bushes and flowers. The composter takes its lush cave plants, foxes walk on powder snow, and the wandering trader sells pointed dripstone.
 

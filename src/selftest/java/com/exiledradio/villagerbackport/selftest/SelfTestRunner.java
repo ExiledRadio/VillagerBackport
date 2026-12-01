@@ -22,7 +22,6 @@ public final class SelfTestRunner {
     private static final SelfTest[] TESTS = {
             new LookFeelSelfTest(),
             new WaterlogSelfTest(),
-            new PickleMoveSelfTest(),
             new LocateSelfTest(),
             new Templates118SelfTest(),
             new FisherPoolSelfTest(),

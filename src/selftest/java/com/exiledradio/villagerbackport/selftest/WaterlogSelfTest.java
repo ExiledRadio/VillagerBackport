@@ -10,8 +10,6 @@ import com.exiledradio.villagerbackport.building.BlockBuildingStairs;
 import com.exiledradio.villagerbackport.building.BlockBuildingWall;
 import com.exiledradio.villagerbackport.building.BlockWoodSign;
 import com.exiledradio.villagerbackport.campfire.BlockCampfire;
-import com.exiledradio.villagerbackport.migrate.BlockSeaPickleKept;
-import com.exiledradio.villagerbackport.woodset.BlockWoodRedstone;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -40,8 +38,8 @@ import java.util.List;
 
 /**
  * Waterlogging through Backport Core's Fluidlogged API adapter: which of this mod's blocks hold water
- * (current Java's list), and lanterns, scaffolding and campfires in and out of water. Sea pickles are
- * Update Aquatic's now; the ones older worlds hold are {@link PickleMoveSelfTest}'s.
+ * (current Java's list), and lanterns, scaffolding and campfires in and out of water. Trapdoors and sea
+ * pickles are Backport Core's since 2.8.1 (its shared blocks), and tested there.
  */
 public final class WaterlogSelfTest implements SelfTest {
 
@@ -132,11 +130,8 @@ public final class WaterlogSelfTest implements SelfTest {
         }
         return b instanceof BlockBuildingStairs || b instanceof BlockBuildingWall
                 || b instanceof BlockWoodSign.Standing || b instanceof BlockWoodSign.Wall
-                || b instanceof BlockWoodRedstone.Trapdoor
                 || b instanceof BlockLantern || b instanceof BlockCampfire
-                || b instanceof BlockScaffolding
-                // A 2.3.0 to 2.5.0 sea pickle kept for Update Aquatic, which owns them now; it keeps its water.
-                || b instanceof BlockSeaPickleKept;
+                || b instanceof BlockScaffolding;
     }
 
     private void whichHoldWater(Check c) {
