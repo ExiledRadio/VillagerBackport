@@ -109,6 +109,8 @@ Every feature can be turned off in Backport Core's settings screen, under Mod Op
 
 Using Village Names? Set `Activate New Village Generator` to `false` in `config/VillageNames4/newvillages/village_gen.cfg` to get 1.14 villages.
 
+Mods tested with the backports, with versions: [COMPATIBILITY.md](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md). Report others in the Discord.
+
 ## Commands
 
 `/locate structure #minecraft:village` finds the nearest village, or name one type like `minecraft:village_desert`.
