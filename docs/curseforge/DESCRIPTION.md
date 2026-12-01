@@ -33,11 +33,11 @@ Villagers take a job from a nearby workstation and go to work every day. They se
 
 Prices climb on trades you use a lot and drift back down when you leave them alone. Villagers remember how you treat them and gossip about it. Curing a zombie villager gives the biggest discount, and the cured villager keeps its old trades.
 
-![A trade that has gone up in price](https://media.forgecdn.net/attachments/1900/417/demandpricing-png.png)
+![A trade that has gone up in price](https://media.forgecdn.net/attachments/2315/494/vp-demand-pricing-jpg.jpg)
 
 At dusk they head home to their beds. They breed when they have food and a free bed, so modern breeders work. A scared villager runs and calls an iron golem.
 
-![The 1.14 trade screen](https://media.forgecdn.net/attachments/1900/425/villagergui-png.png)
+![The 1.14 trade screen](https://media.forgecdn.net/attachments/2315/493/vp-trade-screen-jpg.jpg)
 
 ![Villagers asleep in their beds](https://media.forgecdn.net/attachments/2173/981/vp-villagers-asleep-jpg.jpg)
 
@@ -45,11 +45,13 @@ Every workstation does its 1.14 job, and the smithing table upgrades diamond gea
 
 Vanilla's fletching table does nothing, so this one is our own: a Saw tab cuts wood the way the stonecutter cuts stone, and an Arrows tab makes arrows, spectral arrows and tipped arrows from any potion.
 
-![The fletching table cutting planks](https://media.forgecdn.net/attachments/1900/418/fletching-png.png)
+![The fletching table cutting planks](https://media.forgecdn.net/attachments/2315/495/vp-fletching-saw-jpg.jpg)
+
+![The fletching table's Arrows tab](https://media.forgecdn.net/attachments/2315/496/vp-fletching-arrows-jpg.jpg)
 
 Breaking and replacing a librarian's lectern rerolls its books, and each roll shows up in chat. Hover over the message to turn it off.
 
-![A librarian's roll message with its tooltip](https://media.forgecdn.net/attachments/2173/994/vp-librarian-roll-tooltip-jpg.jpg)
+![A librarian's roll message with its tooltip](https://media.forgecdn.net/attachments/2315/491/vp-librarian-tooltip-jpg.jpg)
 
 ## Raids
 
@@ -57,7 +59,7 @@ Carry Bad Omen into a village and a raid starts. Waves of pillagers, vindicators
 
 Pillager patrols roam the world from the fifth day, and pillager outposts generate with their watchtowers and caged golems. The crossbow is in too, with its enchantments.
 
-![A raid in progress](https://media.forgecdn.net/attachments/2173/989/vp-raid-in-progress-jpg.jpg)
+![Raiders arriving at a village at sunset](https://media.forgecdn.net/attachments/2315/492/vp-raid-in-progress-jpg.jpg)
 
 ![A pillager outpost](https://media.forgecdn.net/attachments/2169/815/vp-pillager-outpost-jpg.jpg)
 
