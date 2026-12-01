@@ -2,6 +2,8 @@
 
 *   Fixed: the fletching table's Arrows tab was squashed, its three slots stacked against the title and the Inventory label. They're in a row now, tip, shaft and feather, then the arrow and the result.
 *   Fixed: with Backport Core's 1.19.3 or later look, the fletching table's tabs were cut from the wrong part of the tab texture, with a stray strip beside the selected one. They're drawn as the creative menu's tabs now, in every look.
+*   **Crawling**, as in 1.14: with no room to stand or sneak, under a closed trapdoor or in a one-block gap, you lie flat and crawl at sneaking speed until there is room again. No longer needs Update Aquatic Backport. Turn it off with Crawling (Mechanics). With Update Aquatic Backport installed too, you crawl if either mod has crawling on.
+Needs Backport Core 1.6.0 or newer.
 
 # 2.8.1
 

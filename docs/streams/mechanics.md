@@ -9,6 +9,7 @@ are Backport Core 1.4.0's (P33 to P35), switched on from here.
 | Change | Version | How | Setting |
 |---|---|---|---|
 | Shorter crouch: 1.5 tall, eyes 1.27, 1.5-block gaps, held crouched, drawn crouching, sneak speed | 1.14 (19w12a, 19w14a) | Core's pose engine (`PoseRules.shortCrouch`, P33 for the eyes). The server's setting is sent to each client (`CrouchSync`), so both sides size the player alike | `shortCrouch` |
+| Crawling: with no room to stand or crouch (a closed trapdoor at head height, a one-block gap), the swimming pose out of water at sneaking speed | 1.14 | Core's crawl rule (`PoseRules.enableCrawling`, Core 1.6.0), which also slows the crawler. On while this mod's or Update Aquatic Backport's switch is on (`swimming.crawling`, with `swimming.enabled`). The server's setting is sent to each client with the crouch (`CrouchSync`, second byte) | `crawling` |
 | Vindicators break wooden doors in a raid, Normal and Hard, 240 ticks | 1.14 (18w47a) | `EntityAIRaidBreakDoor`; the path runs through wooden doors while in a raid | `vindicatorsBreakDoors` |
 | TNT and TNT minecarts drop every block | 1.14 (19w11a) | The drop chance is raised to 1 in `HarvestDropsEvent` for the blocks a TNT explosion breaks (removing them early would change the blast's damage) | `tntDropsAll` |
 | Leaves drop 1 or 2 sticks: 2%, 2.22%, 2.5%, 3.33%, 10% by Fortune; not sheared or Silk Touch | 1.14 (18w43a) | `HarvestDropsEvent`, vanilla's six leaves only (other mods' leaves keep their own drops) | `leavesDropSticks` |
