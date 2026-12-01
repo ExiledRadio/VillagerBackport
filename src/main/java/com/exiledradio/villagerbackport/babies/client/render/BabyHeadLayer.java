@@ -1,6 +1,6 @@
 package com.exiledradio.villagerbackport.babies.client.render;
 
-import com.exiledradio.villagerbackport.babies.client.model.HeadedModel;
+import com.exiledradio.backportcore.client.model.HeadedModel;
 import com.exiledradio.backportcore.presentation.Presentation;
 import com.mojang.authlib.GameProfile;
 

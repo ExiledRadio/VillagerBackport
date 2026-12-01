@@ -1,3 +1,9 @@
+# 2.9.0
+
+*   Baby mob models and the baby fox's animation now use Backport Core's shared model and animation code. Nothing changes in game.
+
+Needs Backport Core 1.6.0 or newer.
+
 # 2.8.1
 
 *   **The fletching table has two tabs**: Saw, the wood cutting it already did, and Arrows. Arrows takes a tip, a shaft and a feather: flint, a stick and a feather make 8 arrows; glowstone dust and an arrow make a spectral arrow; any potion or splash potion tips 4 arrows and a lingering potion 8. Other mods' arrows work too, from their crafting recipes; arrows made from arrows never come out more than went in. Each tab can be turned off in the config, and with both off the table does nothing, as in vanilla. With Future MC, its fletching table opens this one.
