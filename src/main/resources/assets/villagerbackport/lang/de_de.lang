@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=Blume
 item.villagerbackport.mojang_banner_pattern.name=Bannervorlage
 item.villagerbackport.mojang_banner_pattern.desc=Mojang-Logo
 container.villagerbackport.fletching_table=Bognertisch
+container.villagerbackport.fletching_table.saw=Säge
+container.villagerbackport.fletching_table.arrows=Pfeile
+container.villagerbackport.fletching_table.tip=Spitze
+container.villagerbackport.fletching_table.shaft=Schaft
+container.villagerbackport.fletching_table.feather=Feder
+jei.villagerbackport.stonecutting=Steinsägen
+jei.villagerbackport.fletching_saw=Bognertisch: Säge
+jei.villagerbackport.fletching_arrows=Bognertisch: Pfeile
 commands.villagerbackport.locate.nomodern=Dorftypen können nur geortet werden, wenn villages.style auf MODERN steht und die Welt den Vanilla-Oberweltgenerator verwendet
 commands.villagerbackport.locate.nooutposts=Diese Welt hat keine Plünderer-Außenposten: Dafür sind raids.outposts, die Überfälle dieser Mod (compat.raids), die Oberwelt mit aktivierten Bauwerken und ein Gelände nötig, auf dem diese Mod planen kann
 commands.villagerbackport.locate.legacy=Dorftypen können nur geortet werden, wenn villages.style auf MODERN steht. Mit /locate structure #minecraft:village findest du die 1.12.2-Dörfer dieser Welt.
@@ -469,6 +477,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=Zusätzliche Bognert
 villagerbackport.general.workstations.extrafletchingrecipes.short=Weitere Bognertisch-Rezepte, als input=output.
 villagerbackport.general.workstations.blockedfletchinginputs=Gesperrte Bognertisch-Eingaben
 villagerbackport.general.workstations.blockedfletchinginputs.short=Blöcke, die der Bognertisch ablehnt.
+villagerbackport.general.workstations.fletchingsawtab=Säge-Reiter des Bognertischs
+villagerbackport.general.workstations.fletchingsawtab.short=Der Bognertisch schneidet Holz.
+villagerbackport.general.workstations.fletchingarrowtab=Pfeile-Reiter des Bognertischs
+villagerbackport.general.workstations.fletchingarrowtab.short=Der Bognertisch stellt Pfeile her.
+villagerbackport.general.workstations.derivefletchingarrowrecipes=Pfeile-Reiter lernt Rezepte
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=Pfeile anderer Mods aus ihren Handwerksrezepten.
+villagerbackport.general.workstations.fletchingarrowyield=Ertrag des Pfeile-Reiters
+villagerbackport.general.workstations.fletchingarrowyield.short=Hergestellte Pfeile, mal der Anzahl der Werkbank.
+villagerbackport.general.workstations.extrafletchingarrowrecipes=Zusätzliche Pfeilrezepte
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=Weitere Rezepte für den Pfeile-Reiter, als tip+shaft+feather=output.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=Gesperrte Pfeile
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=Pfeile, die der Pfeile-Reiter nicht herstellt.
 villagerbackport.general.workstations.blockedstonecutterinputs=Gesperrte Steinsägen-Eingaben
 villagerbackport.general.workstations.blockedstonecutterinputs.short=Blöcke, die die Steinsäge ablehnt.
 villagerbackport.general.workstations.loomonlybannerpatterns=Muster nur am Webstuhl
@@ -719,6 +739,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=Zusätzlic
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=Auf dieselbe Weise ermitteln, was der Bognertisch schneiden kann, aber für Holz.\n\nDer Bognertisch von 1.14 tut gar nichts – er gibt einem Dorfbewohner einen Beruf und hat keinen eigenen Nutzen. Das hier macht ihn zum Zwilling der Steinsäge: Ein Stamm wird zu Brettern, Bretter werden zu Treppen und Stufen, mit einem Klick und ohne die Reste, die dir ein Handwerksraster gelassen hätte.\n\nDas Rückwärtslesen der Rezepte funktioniert bei Holz so gut wie bei Stein und deckt das Holz jeder Mod ab, ohne eine davon zu nennen.
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=Zusätzliche Schnitte für den Bognertisch, in derselben Form 'Eingabe=Ausgabe' wie oben.\n\nDie Standardwerte sind die Formen, die ein Handwerksraster aus Brettern nur mit Verlust herstellt – eine Falltür kostet sechs Bretter für zwei, ein Zauntor braucht Stöcke –, die die Ableitung nicht übernimmt, weil sie nur Schnitte behält, die ohne Verlust aufgehen.\n\nEinträge, die etwas nicht Installiertes nennen, werden ignoriert.
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=Blöcke, die der Bognertisch nicht annimmt, egal was die Regeln ergeben haben. Jeder Eintrag ist 'modid:name' oder 'modid:name:meta'.
+villagerbackport.general.workstations.fletchingsawtab.tooltip=Der Säge-Reiter des Bognertischs: Stämme zu Brettern, Bretter zu Treppen und Stufen.\n\nSind beide Reiter aus, tut der Bognertisch nichts, wie in Vanilla.
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=Der Pfeile-Reiter des Bognertischs: Eine Spitze, ein Schaft und eine Feder ergeben Pfeile.\n\nFeuerstein, ein Stock und eine Feder ergeben Pfeile; Glowstonestaub und ein Pfeil ergeben einen Spektralpfeil; ein Trank oder Wurftrank tränkt 4 Pfeile, ein Verweiltrank 8.
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=Pfeilrezepte anderer Mods für den Pfeile-Reiter aus der Werkbank auslesen.\n\nEin Rezept zählt, wenn es einen Pfeil aus einer Spitze, einem Stock und einer Feder herstellt oder aus Pfeilen und einem weiteren Item.
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=Wie viele Pfeile der Pfeile-Reiter herstellt, mal der Anzahl der Werkbank.\n\nPfeile, die von Grund auf hergestellt werden, normale und die anderer Mods. Bei 2 ergeben Feuerstein, ein Stock und eine Feder 8. Pfeile aus Pfeilen ergeben nie mehr, als hineingegangen ist.
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=Zusätzliche Rezepte für den Pfeile-Reiter, als 'tip+shaft+feather=output'.\n\nItems sind 'modid:name', 'modid:name:meta' oder 'ore:name', jeweils mit optionalem '*count'. Verwende '-' für keine Feder. Zum Beispiel: minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\nErgebnisse können keinen Trank tragen; getränkte Pfeile nehmen ohnehin jeden Trank an.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=Pfeile, die der Pfeile-Reiter nicht herstellt. Jeder Eintrag ist 'modid:name' oder 'modid:name:meta'. minecraft:tipped_arrow schaltet das Tränken ab.
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=Blöcke, die die Steinsäge nicht annimmt, egal was die Regeln oben ergeben haben.\n\nJeder Eintrag ist 'modid:name' oder 'modid:name:meta'. Verwende dies, wenn die Rezepte einer Mod die Säge etwas anbieten lassen, das ein Modpack lieber nicht hätte.
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=Den Webstuhl zum einzigen Weg machen, ein Bannermuster aufzutragen.\n\n1.14 hat das Mustern an der Werkbank vollständig entfernt, das hier ist also das exakte Verhalten von 1.14. Standardmäßig ist es aus, weil es etwas wegnimmt: Was die Spieler einer bestehenden Welt gewohnt sind, und jedes Modpack-Rezept, das auf den Weg über die Werkbank setzt, würden ab dem Moment des Einschaltens nicht mehr funktionieren.\n\nDer Webstuhl selbst funktioniert in beiden Fällen – das hier entscheidet nur, ob der alte Weg zusätzlich noch funktioniert. Das Kopieren eines Banners an der Werkbank bleibt unberührt, wie in 1.14.
 config.villagerbackport.villages.tooltip=Welche Dörfer generiert werden: die von 1.14 oder die von 1.12.2.

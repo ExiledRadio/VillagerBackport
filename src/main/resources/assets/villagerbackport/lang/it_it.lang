@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=Fiore
 item.villagerbackport.mojang_banner_pattern.name=Motivo per stendardo
 item.villagerbackport.mojang_banner_pattern.desc=Logo
 container.villagerbackport.fletching_table=Banco da impennatura
+container.villagerbackport.fletching_table.saw=Sega
+container.villagerbackport.fletching_table.arrows=Frecce
+container.villagerbackport.fletching_table.tip=Punta
+container.villagerbackport.fletching_table.shaft=Asta
+container.villagerbackport.fletching_table.feather=Piuma
+jei.villagerbackport.stonecutting=Tagliapietre
+jei.villagerbackport.fletching_saw=Banco da impennatura: sega
+jei.villagerbackport.fletching_arrows=Banco da impennatura: frecce
 commands.villagerbackport.locate.nomodern=I tipi di villaggio si possono localizzare solo quando villages.style è MODERN e il mondo usa il generatore vanilla dell'Overworld
 commands.villagerbackport.locate.nooutposts=Questo mondo non ha avamposti dei predoni: richiedono raids.outposts, le incursioni di questa mod (compat.raids), l'Overworld con le strutture attive e un terreno su cui questa mod possa pianificarli
 commands.villagerbackport.locate.legacy=I tipi di villaggio si possono localizzare solo con villages.style impostato su MODERN. Usa /locate structure #minecraft:village per trovare i villaggi della 1.12.2 di questo mondo.
@@ -469,6 +477,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=Tagli extra dell'imp
 villagerbackport.general.workstations.extrafletchingrecipes.short=Altre ricette del banco da impennatura, come input=output.
 villagerbackport.general.workstations.blockedfletchinginputs=Input bloccati dell'impennatura
 villagerbackport.general.workstations.blockedfletchinginputs.short=Blocchi che il banco da impennatura rifiuta.
+villagerbackport.general.workstations.fletchingsawtab=Scheda Sega del banco da impennatura
+villagerbackport.general.workstations.fletchingsawtab.short=Il banco da impennatura taglia il legno.
+villagerbackport.general.workstations.fletchingarrowtab=Scheda Frecce del banco da impennatura
+villagerbackport.general.workstations.fletchingarrowtab.short=Il banco da impennatura fabbrica frecce.
+villagerbackport.general.workstations.derivefletchingarrowrecipes=La scheda Frecce impara ricette
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=Frecce di altre mod dalle loro ricette di fabbricazione.
+villagerbackport.general.workstations.fletchingarrowyield=Resa della scheda Frecce
+villagerbackport.general.workstations.fletchingarrowyield.short=Frecce fabbricate, moltiplicate per la quantità del banco da fabbricazione.
+villagerbackport.general.workstations.extrafletchingarrowrecipes=Ricette di frecce extra
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=Altre ricette della scheda Frecce, come tip+shaft+feather=output.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=Frecce bloccate
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=Frecce che la scheda Frecce non fabbrica.
 villagerbackport.general.workstations.blockedstonecutterinputs=Input bloccati del tagliapietre
 villagerbackport.general.workstations.blockedstonecutterinputs.short=Blocchi che il tagliapietre rifiuta.
 villagerbackport.general.workstations.loomonlybannerpatterns=Motivi solo al telaio
@@ -719,6 +739,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=Tagli aggi
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=Ricava allo stesso modo cosa può tagliare il banco da impennatura, ma per il legno.\n\nIl banco da impennatura della 1.14 non fa assolutamente nulla: dà un mestiere a un villico e non ha alcun uso proprio. Questa opzione lo rende il gemello del tagliapietre: un tronco diventa assi, le assi diventano scalini e lastre, con un clic e senza gli scarti che avrebbe lasciato una griglia di fabbricazione.\n\nLeggere le ricette al contrario funziona sul legno quanto sulla pietra, e copre il legno di ogni mod senza nominarne nessuna.
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=Tagli aggiuntivi per il banco da impennatura, nella stessa forma 'input=output' di sopra.\n\nI valori predefiniti sono le forme che una griglia di fabbricazione ricava dalle assi in perdita (una botola costa sei assi ogni due, un cancelletto richiede bastoni), che la deduzione non accetta perché tiene solo i tagli in pareggio.\n\nLe voci che nominano qualcosa di non installato vengono ignorate.
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=Blocchi che il banco da impennatura non accetta, qualunque cosa abbiano deciso le regole. Ogni voce è 'modid:name' o 'modid:name:meta'.
+villagerbackport.general.workstations.fletchingsawtab.tooltip=La scheda Sega del banco da impennatura: tronchi in assi, assi in scale e lastre.\n\nCon entrambe le schede disattivate il banco da impennatura non fa nulla, come in vanilla.
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=La scheda Frecce del banco da impennatura: una punta, un'asta e una piuma fanno frecce.\n\nSelce, un bastone e una piuma fanno frecce; polvere di pietrabrillante e una freccia fanno una freccia spettrale; una pozione o pozione da lancio intinge 4 frecce e una pozione persistente 8.
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=Legge dal banco da fabbricazione le ricette di frecce di altre mod per la scheda Frecce.\n\nUna ricetta vale se fa una freccia da una punta, un bastone e una piuma, oppure da frecce e un altro oggetto.
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=Quante frecce fa la scheda Frecce, moltiplicate per la quantità del banco da fabbricazione.\n\nFrecce fatte da zero, normali e di altre mod. A 2, selce, un bastone e una piuma fanno 8 frecce. Le frecce fatte da frecce non escono mai in numero maggiore di quelle entrate.
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=Ricette extra della scheda Frecce, come 'tip+shaft+feather=output'.\n\nGli oggetti sono 'modid:name', 'modid:name:meta' o 'ore:name', ciascuno con un '*count' facoltativo. Usa '-' per nessuna piuma. Per esempio: minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\nI risultati non possono avere una pozione; le frecce con effetto accettano già qualsiasi pozione.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=Frecce che la scheda Frecce non fabbricherà. Ogni voce è 'modid:name' o 'modid:name:meta'. minecraft:tipped_arrow disattiva le frecce con effetto.
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=Blocchi che il tagliapietre non accetta, qualunque cosa abbiano deciso le regole qui sopra.\n\nOgni voce è 'modid:name' o 'modid:name:meta'. Usalo se le ricette di una mod fanno offrire alla sega qualcosa che un modpack preferirebbe evitare.
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=Rende il telaio l'unico modo per applicare un motivo a uno stendardo.\n\nLa 1.14 ha eliminato del tutto i motivi dal banco da fabbricazione, quindi è così che appare il comportamento esatto della 1.14. È disattivato di base perché toglie qualcosa: i giocatori di un mondo esistente e qualsiasi ricetta del modpack basata sul banco da fabbricazione smetterebbero di funzionare nel momento in cui viene attivato.\n\nIl telaio funziona in ogni caso: questa opzione decide solo se anche il vecchio metodo continua a funzionare. La duplicazione di uno stendardo nel banco da fabbricazione non cambia, come nella 1.14.
 config.villagerbackport.villages.tooltip=Quali villaggi vengono generati: quelli della 1.14 o quelli della 1.12.2.

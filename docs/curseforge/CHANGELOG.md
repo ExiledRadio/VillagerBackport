@@ -1,6 +1,9 @@
 # 2.8.1
 
-*   **CraftTweaker support**: scripts can change the stonecutter, fletching table, smoker, blast furnace, campfire and composter, and villager and wandering trader trades (`mods.backport.*`, see Backport Core's guide).
+*   **The fletching table has two tabs**: Saw, the wood cutting it already did, and Arrows. Arrows takes a tip, a shaft and a feather: flint, a stick and a feather make 8 arrows; glowstone dust and an arrow make a spectral arrow; any potion or splash potion tips 4 arrows and a lingering potion 8. Other mods' arrows work too, from their crafting recipes; arrows made from arrows never come out more than went in. Each tab can be turned off in the config, and with both off the table does nothing, as in vanilla. With Future MC, its fletching table opens this one.
+*   JEI pages for the stonecutter and both fletching table tabs.
+*   Fixed: shift-clicking a stonecutter or fletching table result into a nearly full inventory lost the part that didn't fit. It's dropped now, as from a crafting table.
+*   **CraftTweaker support**: scripts can change the stonecutter, both fletching table tabs (`mods.backport.Fletching` and `mods.backport.FletchingArrows`), smoker, blast furnace, campfire and composter, and villager and wandering trader trades (`mods.backport.*`, see Backport Core's guide).
 *   With Dynamic Trees - Backport: where Dynamic Trees refuses a tree's spot (its soil, no room), worldgen leaves it empty, as Dynamic Trees' own worldgen does, instead of placing a static village tree there.
 *   **Stripped logs and wood, wood trapdoors, buttons and pressure plates, blue ice and sea pickles moved to Backport Core** 1.5.1, so every backport shares one of each. Existing blocks and items carry over. The `villageBlocks.enabled` setting is gone; Axe Stripping stays.
 *   The wandering trader sells sea pickles without Update Aquatic Backport, as in 1.14.

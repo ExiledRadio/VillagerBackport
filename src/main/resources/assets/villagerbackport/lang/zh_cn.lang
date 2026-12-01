@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=花朵盾徽
 item.villagerbackport.mojang_banner_pattern.name=旗帜图案
 item.villagerbackport.mojang_banner_pattern.desc=Mojang徽标
 container.villagerbackport.fletching_table=制箭台
+container.villagerbackport.fletching_table.saw=锯
+container.villagerbackport.fletching_table.arrows=箭
+container.villagerbackport.fletching_table.tip=箭头
+container.villagerbackport.fletching_table.shaft=箭杆
+container.villagerbackport.fletching_table.feather=羽毛
+jei.villagerbackport.stonecutting=切石
+jei.villagerbackport.fletching_saw=制箭台：锯
+jei.villagerbackport.fletching_arrows=制箭台：箭
 commands.villagerbackport.locate.nomodern=只有在villages.style为MODERN且世界使用原版主世界生成器时，才能定位村庄类型
 commands.villagerbackport.locate.nooutposts=此世界没有掠夺者前哨站：前哨站需要启用raids.outposts和本模组的袭击（compat.raids），需要开启了结构生成的主世界，且地形须为本模组能够规划的地形
 commands.villagerbackport.locate.legacy=只有将villages.style设为MODERN时才能定位村庄类型。使用/locate structure #minecraft:village来查找此世界的1.12.2村庄。
@@ -469,6 +477,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=额外制箭台配�
 villagerbackport.general.workstations.extrafletchingrecipes.short=更多制箭台配方，格式为input=output。
 villagerbackport.general.workstations.blockedfletchinginputs=制箭台禁用输入
 villagerbackport.general.workstations.blockedfletchinginputs.short=制箭台不接受的方块。
+villagerbackport.general.workstations.fletchingsawtab=制箭台锯标签页
+villagerbackport.general.workstations.fletchingsawtab.short=制箭台可切割木材。
+villagerbackport.general.workstations.fletchingarrowtab=制箭台箭标签页
+villagerbackport.general.workstations.fletchingarrowtab.short=制箭台可制作箭。
+villagerbackport.general.workstations.derivefletchingarrowrecipes=箭标签页学习配方
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=从其他模组的合成配方中获取其箭。
+villagerbackport.general.workstations.fletchingarrowyield=箭标签页产量
+villagerbackport.general.workstations.fletchingarrowyield.short=制作的箭数，为工作台数量的倍数。
+villagerbackport.general.workstations.extrafletchingarrowrecipes=额外箭配方
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=更多箭标签页配方，格式为tip+shaft+feather=output。
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=禁用的箭
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=箭标签页不会制作的箭。
 villagerbackport.general.workstations.blockedstonecutterinputs=切石机禁用输入
 villagerbackport.general.workstations.blockedstonecutterinputs.short=切石机不接受的方块。
 villagerbackport.general.workstations.loomonlybannerpatterns=图案仅限织布机
@@ -719,6 +739,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=在上面�
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=以同样的方式推算制箭台可以切制的东西，不过针对的是木材。\n\n1.14的制箭台完全没有功能——它只给村民提供职业，本身没有任何用途。此项让它成为切石机的孪生兄弟：原木变成木板，木板变成楼梯和台阶，只需点击一次，也不会像工作台那样产生边角料。\n\n反过来读配方对木材和对石头一样有效，并且无需指明任何模组就能涵盖所有模组的木材。
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=制箭台的额外切制方式，格式与上面相同，为“输入=输出”。\n\n默认值是工作台用木板制作时会亏损的那些形状——活板门要用六块木板换两个，栅栏门还需要木棍——推算过程不会采用它们，因为它只保留不亏损的切制方式。\n\n指向未安装内容的条目会被忽略。
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=无论规则如何判定，制箭台都不接受的方块。每个条目为“modid:name”或“modid:name:meta”。
+villagerbackport.general.workstations.fletchingsawtab.tooltip=制箭台的锯标签页：原木切成木板，木板切成楼梯和台阶。\n\n两个标签页都关闭时，制箭台不做任何事，与原版相同。
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=制箭台的箭标签页：箭头、箭杆和羽毛制成箭。\n\n燧石、木棍和羽毛制成箭；荧石粉和1支箭制成1支光灵箭；药水或喷溅药水可浸染4支箭，滞留药水可浸染8支。
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=为箭标签页从工作台读取其他模组的箭配方。\n\n用箭头、木棍和羽毛制作箭的配方，或用箭和另一种物品制作箭的配方会被采用。
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=箭标签页制作的箭数，为工作台数量的倍数。\n\n适用于从头制作的箭，包括普通箭和其他模组的箭。设为2时，燧石、木棍和羽毛制成8支。用箭制作的箭，产出永远不会多于投入。
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=额外的箭标签页配方，格式为'tip+shaft+feather=output'。\n\n物品为'modid:name'、'modid:name:meta'或'ore:name'，每个可带可选的'*count'。无羽毛时用'-'。例如：minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\n产物不能带有药水；药箭本就接受任何药水。
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=箭标签页不会制作的箭。每项为'modid:name'或'modid:name:meta'。minecraft:tipped_arrow会关闭药箭制作。
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=无论上面的规则如何判定，切石机都不接受的方块。\n\n每个条目为“modid:name”或“modid:name:meta”。如果某个模组的配方让锯子提供了整合包不希望出现的东西，就用这一项。
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=让织布机成为给旗帜添加图案的唯一方式。\n\n1.14彻底移除了在工作台中添加图案的功能，因此这就是完全符合1.14的行为。默认关闭，因为它会拿走一些东西：一旦开启，现有世界中的玩家以及任何基于工作台方式的整合包配方都会立即失效。\n\n织布机本身在任何设置下都能使用——此项只决定旧方式是否也仍然可用。与1.14一样，在工作台中复制旗帜不受影响。
 config.villagerbackport.villages.tooltip=生成哪种村庄：1.14的还是1.12.2的。

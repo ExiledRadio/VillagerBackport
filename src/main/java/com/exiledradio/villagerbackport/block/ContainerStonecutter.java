@@ -75,6 +75,9 @@ public class ContainerStonecutter extends Container {
     /** Lets the screen reset its scroll position when the input changes. Client only. */
     private Runnable listener;
 
+    /** One past the last player inventory slot; slots a subclass adds come after. */
+    protected final int playerEnd;
+
     public ContainerStonecutter(InventoryPlayer playerInventory, World world, BlockPos pos,
                                 CutterKind kind, Block block) {
         this.world = world;
@@ -95,6 +98,29 @@ public class ContainerStonecutter extends Container {
         for (int column = 0; column < 9; column++) {
             addSlotToContainer(new Slot(playerInventory, column, 8 + column * 18, 142));
         }
+
+        this.playerEnd = this.inventorySlots.size();
+    }
+
+    /** @return false while another tab of the fletching table is showing: the saw's slots are put away */
+    protected boolean sawActive() {
+        return true;
+    }
+
+    /** Gives the saw's input back to the player, as closing the screen does. Server side. */
+    protected void returnSawInput(EntityPlayer player) {
+        if (!this.world.isRemote) {
+            clearContainer(player, this.world, this.input);
+            onCraftMatrixChanged(this.input);
+        }
+    }
+
+    protected World world() {
+        return this.world;
+    }
+
+    protected BlockPos pos() {
+        return this.pos;
     }
 
     @SideOnly(Side.CLIENT)
@@ -146,7 +172,7 @@ public class ContainerStonecutter extends Container {
      */
     @Override
     public boolean enchantItem(EntityPlayer player, int id) {
-        if (id >= 0 && id < this.results.size()) {
+        if (sawActive() && id >= 0 && id < this.results.size()) {
             this.selected = id;
             updateResult();
         }
@@ -223,7 +249,7 @@ public class ContainerStonecutter extends Container {
         ItemStack stack = slot.getStack();
         ItemStack original = stack.copy();
         int playerStart = 2;
-        int playerEnd = this.inventorySlots.size();
+        int playerEnd = this.playerEnd;
         int hotbarStart = playerEnd - 9;
 
         if (index == SLOT_RESULT) {
@@ -237,7 +263,7 @@ public class ContainerStonecutter extends Container {
             if (!mergeItemStack(stack, playerStart, playerEnd, false)) {
                 return ItemStack.EMPTY;
             }
-        } else if (StonecutterRecipes.of(this.kind).isInput(stack)) {
+        } else if (sawActive() && StonecutterRecipes.of(this.kind).isInput(stack)) {
             // Anything the saw can work on goes to the input slot, which is what makes shift-clicking
             // a stack of cobblestone from the inventory do the obvious thing.
             if (!mergeItemStack(stack, SLOT_INPUT, SLOT_INPUT + 1, false)) {
@@ -262,6 +288,11 @@ public class ContainerStonecutter extends Container {
         }
 
         slot.onTake(player, stack);
+        if (index == SLOT_RESULT && !stack.isEmpty()) {
+            // Only part of the cut fitted, but taking it used up the block and refilled the slot with the next
+            // cut, so the rest would be lost. Vanilla's crafting table drops it, and so does this.
+            player.dropItem(stack, false);
+        }
         detectAndSendChanges();
         return original;
     }
@@ -275,7 +306,14 @@ public class ContainerStonecutter extends Container {
 
         @Override
         public boolean isItemValid(ItemStack stack) {
-            return StonecutterRecipes.of(ContainerStonecutter.this.kind).isInput(stack);
+            return ContainerStonecutter.this.sawActive()
+                    && StonecutterRecipes.of(ContainerStonecutter.this.kind).isInput(stack);
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public boolean isEnabled() {
+            return ContainerStonecutter.this.sawActive();
         }
     }
 
@@ -294,6 +332,12 @@ public class ContainerStonecutter extends Container {
         @Override
         public boolean isItemValid(ItemStack stack) {
             return false;
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public boolean isEnabled() {
+            return ContainerStonecutter.this.sawActive();
         }
 
         @Override

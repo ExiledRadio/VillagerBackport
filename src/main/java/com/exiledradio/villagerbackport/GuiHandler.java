@@ -51,8 +51,7 @@ public class GuiHandler implements IGuiHandler {
                     com.exiledradio.villagerbackport.block.CutterKind.STONE, "stonecutter");
         }
         if (id == FLETCHING) {
-            return cutter(player, world, new BlockPos(x, y, z),
-                    com.exiledradio.villagerbackport.block.CutterKind.WOOD, "fletching_table");
+            return fletching(player, world, new BlockPos(x, y, z));
         }
         if (id == LECTERN && tile instanceof com.exiledradio.villagerbackport.block.TileEntityLectern) {
             return new com.exiledradio.villagerbackport.block.ContainerLectern(
@@ -89,9 +88,8 @@ public class GuiHandler implements IGuiHandler {
                     "stonecutter", "Stonecutter");
         }
         if (id == FLETCHING) {
-            return cutterScreen(player, world, new BlockPos(x, y, z),
-                    com.exiledradio.villagerbackport.block.CutterKind.WOOD,
-                    "fletching_table", "Fletching Table");
+            return new com.exiledradio.villagerbackport.client.GuiFletchingTable(player.inventory,
+                    fletching(player, world, new BlockPos(x, y, z)));
         }
         if (id == LECTERN && tile instanceof com.exiledradio.villagerbackport.block.TileEntityLectern) {
             return lecternScreen((com.exiledradio.villagerbackport.block.TileEntityLectern) tile);
@@ -137,6 +135,16 @@ public class GuiHandler implements IGuiHandler {
                 net.minecraftforge.fml.common.registry.ForgeRegistries.BLOCKS.getValue(
                         new net.minecraft.util.ResourceLocation(
                                 com.exiledradio.villagerbackport.VillagerBackport.MOD_ID, name)));
+    }
+
+    /**
+     * The fletching table's two tabs. The block is whatever stands there, which is Future MC's fletching table
+     * when that is the one right-clicked (see {@code compat.FutureMc}).
+     */
+    private com.exiledradio.villagerbackport.block.ContainerFletchingTable fletching(
+            EntityPlayer player, World world, BlockPos pos) {
+        return new com.exiledradio.villagerbackport.block.ContainerFletchingTable(
+                player.inventory, world, pos, world.getBlockState(pos).getBlock());
     }
 
     private Object cutterScreen(EntityPlayer player, World world, BlockPos pos,

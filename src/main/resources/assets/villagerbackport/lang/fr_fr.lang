@@ -69,6 +69,14 @@ item.villagerbackport.flower_banner_pattern.desc=Fleur
 item.villagerbackport.mojang_banner_pattern.name=Motif de bannière
 item.villagerbackport.mojang_banner_pattern.desc=Symbole
 container.villagerbackport.fletching_table=Table d'archerie
+container.villagerbackport.fletching_table.saw=Scie
+container.villagerbackport.fletching_table.arrows=Flèches
+container.villagerbackport.fletching_table.tip=Pointe
+container.villagerbackport.fletching_table.shaft=Hampe
+container.villagerbackport.fletching_table.feather=Plume
+jei.villagerbackport.stonecutting=Taille de pierre
+jei.villagerbackport.fletching_saw=Table d'archerie : scie
+jei.villagerbackport.fletching_arrows=Table d'archerie : flèches
 commands.villagerbackport.locate.nomodern=Les types de village ne peuvent être localisés que si villages.style vaut MODERN et que le monde utilise le générateur vanilla de la Surface
 commands.villagerbackport.locate.nooutposts=Ce monde n'a aucun avant-poste de pillards : il leur faut raids.outposts, les invasions de ce mod (compat.raids), la Surface avec les structures activées, et un terrain sur lequel ce mod peut planifier
 commands.villagerbackport.locate.legacy=Les types de village ne peuvent être localisés qu'avec villages.style réglé sur MODERN. Utilisez /locate structure #minecraft:village pour trouver les villages de la 1.12.2 de ce monde.
@@ -469,6 +477,18 @@ villagerbackport.general.workstations.extrafletchingrecipes=Découpes d'archerie
 villagerbackport.general.workstations.extrafletchingrecipes.short=D'autres recettes de la table d'archerie, sous la forme input=output.
 villagerbackport.general.workstations.blockedfletchinginputs=Entrées d'archerie bloquées
 villagerbackport.general.workstations.blockedfletchinginputs.short=Blocs refusés par la table d'archerie.
+villagerbackport.general.workstations.fletchingsawtab=Onglet Scie de la table d'archerie
+villagerbackport.general.workstations.fletchingsawtab.short=La table d'archerie coupe le bois.
+villagerbackport.general.workstations.fletchingarrowtab=Onglet Flèches de la table d'archerie
+villagerbackport.general.workstations.fletchingarrowtab.short=La table d'archerie fabrique des flèches.
+villagerbackport.general.workstations.derivefletchingarrowrecipes=Recettes apprises de l'onglet Flèches
+villagerbackport.general.workstations.derivefletchingarrowrecipes.short=Les flèches des autres mods, d'après leurs recettes d'artisanat.
+villagerbackport.general.workstations.fletchingarrowyield=Rendement de l'onglet Flèches
+villagerbackport.general.workstations.fletchingarrowyield.short=Flèches fabriquées, multipliées par la quantité de l'établi.
+villagerbackport.general.workstations.extrafletchingarrowrecipes=Recettes de flèches supplémentaires
+villagerbackport.general.workstations.extrafletchingarrowrecipes.short=D'autres recettes de l'onglet Flèches, sous la forme tip+shaft+feather=output.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs=Flèches bloquées
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.short=Les flèches que l'onglet Flèches ne fabrique pas.
 villagerbackport.general.workstations.blockedstonecutterinputs=Entrées du tailleur bloquées
 villagerbackport.general.workstations.blockedstonecutterinputs.short=Blocs refusés par le tailleur de pierre.
 villagerbackport.general.workstations.loomonlybannerpatterns=Motifs au métier à tisser seul
@@ -719,6 +739,12 @@ villagerbackport.general.workstations.extrastonecutterrecipes.tooltip=Découpes 
 villagerbackport.general.workstations.derivefletchingrecipes.tooltip=Déterminer de la même façon ce que la table d'archerie peut découper, mais pour le bois.\n\nLa table d'archerie de la 1.14 ne fait rien du tout : elle donne un métier à un villageois et n'a aucune utilité propre. Ceci en fait la jumelle du tailleur de pierre : une bûche devient des planches, les planches deviennent des escaliers et des dalles, en un clic et sans les chutes qu'aurait laissées une grille de fabrication.\n\nLire les recettes à l'envers fonctionne aussi bien pour le bois que pour la pierre, et couvre le bois de tous les mods sans en nommer aucun.
 villagerbackport.general.workstations.extrafletchingrecipes.tooltip=Découpes supplémentaires pour la table d'archerie, sous la même forme 'input=output' que ci-dessus.\n\nLes valeurs par défaut sont les formes qu'une grille de fabrication tire des planches à perte (une trappe coûte six planches pour deux, un portillon demande des bâtons), que la déduction ne retient pas, car elle ne garde que les découpes sans perte.\n\nLes entrées qui désignent quelque chose de non installé sont ignorées.
 villagerbackport.general.workstations.blockedfletchinginputs.tooltip=Blocs que la table d'archerie refusera, quoi qu'aient décidé les règles. Chaque entrée est 'modid:name' ou 'modid:name:meta'.
+villagerbackport.general.workstations.fletchingsawtab.tooltip=L'onglet Scie de la table d'archerie : bûches en planches, planches en escaliers et dalles.\n\nAvec les deux onglets désactivés, la table d'archerie ne fait rien, comme en vanilla.
+villagerbackport.general.workstations.fletchingarrowtab.tooltip=L'onglet Flèches de la table d'archerie : une pointe, une hampe et une plume donnent des flèches.\n\nDu silex, un bâton et une plume donnent des flèches ; de la poudre de pierre lumineuse et une flèche donnent une flèche spectrale ; une potion ou une potion jetable enduit 4 flèches et une potion persistante 8.
+villagerbackport.general.workstations.derivefletchingarrowrecipes.tooltip=Lire sur l'établi les recettes de flèches des autres mods pour l'onglet Flèches.\n\nUne recette compte si elle fabrique une flèche à partir d'une pointe, d'un bâton et d'une plume, ou à partir de flèches et d'un autre objet.
+villagerbackport.general.workstations.fletchingarrowyield.tooltip=Nombre de flèches fabriquées par l'onglet Flèches, multiplié par la quantité de l'établi.\n\nLes flèches fabriquées de zéro, normales et des autres mods. À 2, du silex, un bâton et une plume en donnent 8. Les flèches faites à partir de flèches ne ressortent jamais en plus grand nombre qu'à l'entrée.
+villagerbackport.general.workstations.extrafletchingarrowrecipes.tooltip=Recettes supplémentaires de l'onglet Flèches, sous la forme 'tip+shaft+feather=output'.\n\nLes objets sont 'modid:name', 'modid:name:meta' ou 'ore:name', chacun avec un '*count' facultatif. Utilisez '-' pour aucune plume. Par exemple : minecraft:bone+minecraft:stick+minecraft:feather=minecraft:arrow*4\n\nLes résultats ne peuvent pas porter de potion ; les flèches à effet acceptent déjà n'importe quelle potion.
+villagerbackport.general.workstations.blockedfletchingarrowoutputs.tooltip=Les flèches que l'onglet Flèches ne fabriquera pas. Chaque entrée est 'modid:name' ou 'modid:name:meta'. minecraft:tipped_arrow désactive les flèches à effet.
 villagerbackport.general.workstations.blockedstonecutterinputs.tooltip=Blocs que le tailleur de pierre refusera, quoi qu'aient décidé les règles ci-dessus.\n\nChaque entrée est 'modid:name' ou 'modid:name:meta'. Utilisez ceci si les recettes d'un mod font proposer à la scie quelque chose qu'un pack préférerait éviter.
 villagerbackport.general.workstations.loomonlybannerpatterns.tooltip=Faire du métier à tisser le seul moyen d'appliquer un motif de bannière.\n\nLa 1.14 a purement et simplement retiré les motifs de l'établi : c'est donc le comportement exact de la 1.14. C'est désactivé par défaut parce que cela retire quelque chose : les joueurs d'un monde existant et toute recette de pack basée sur l'établi cesseraient de fonctionner dès son activation.\n\nLe métier à tisser fonctionne dans les deux cas ; ceci décide seulement si l'ancienne méthode fonctionne encore aussi. La copie d'une bannière sur un établi n'est pas touchée, comme dans la 1.14.
 config.villagerbackport.villages.tooltip=Les villages générés : ceux de la 1.14 ou ceux de la 1.12.2.

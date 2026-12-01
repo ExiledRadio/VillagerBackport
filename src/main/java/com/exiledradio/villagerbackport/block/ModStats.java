@@ -86,6 +86,10 @@ public final class ModStats {
         if (container instanceof ContainerLoom) {
             return loom;
         }
+        // Vanilla has no fletching table stat; the table's container is the stonecutter's with a second tab.
+        if (container instanceof ContainerFletchingTable) {
+            return null;
+        }
         if (container instanceof ContainerStonecutter) {
             return stonecutter;
         }

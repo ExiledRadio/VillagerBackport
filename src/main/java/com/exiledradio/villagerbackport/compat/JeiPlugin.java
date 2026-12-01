@@ -32,6 +32,7 @@ public final class JeiPlugin implements IModPlugin {
         if (JeiSmithing.shown()) {
             registry.addRecipeCategories(new JeiSmithing.Category(registry.getJeiHelpers().getGuiHelper()));
         }
+        JeiFletching.registerCategories(registry);
     }
 
     /** Every plugin has registered by now, so the careers' own trades go back. */
@@ -77,5 +78,6 @@ public final class JeiPlugin implements IModPlugin {
             registry.addRecipes(JeiSmithing.recipes(), JeiSmithing.UID);
             registry.addRecipeCatalyst(new ItemStack(JeiSmithing.table()), JeiSmithing.UID);
         }
+        JeiFletching.register(registry);
     }
 }

@@ -19,5 +19,8 @@ public interface IRecipeCategory<T extends IRecipeWrapper> {
         return null;
     }
 
+    default void drawExtras(net.minecraft.client.Minecraft minecraft) {
+    }
+
     void setRecipe(IRecipeLayout recipeLayout, T recipeWrapper, IIngredients ingredients);
 }

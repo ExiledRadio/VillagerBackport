@@ -41,7 +41,9 @@ At dusk they head home to their beds. They breed when they have food and a free 
 
 ![Villagers asleep in their beds](https://media.forgecdn.net/attachments/2173/981/vp-villagers-asleep-jpg.jpg)
 
-Every workstation does its 1.14 job. The fletching table cuts wood the way the stonecutter cuts stone, and the smithing table upgrades diamond gear to netherite when a mod adds netherite.
+Every workstation does its 1.14 job, and the smithing table upgrades diamond gear to netherite when a mod adds netherite.
+
+Vanilla's fletching table does nothing, so this one is our own: a Saw tab cuts wood the way the stonecutter cuts stone, and an Arrows tab makes arrows, spectral arrows and tipped arrows from any potion.
 
 ![The fletching table cutting planks](https://media.forgecdn.net/attachments/1900/418/fletching-png.png)
 

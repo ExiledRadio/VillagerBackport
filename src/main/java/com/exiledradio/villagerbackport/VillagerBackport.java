@@ -65,6 +65,8 @@ public final class VillagerBackport {
         com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.FLETCHING,
                 MOD_ID, args -> com.exiledradio.villagerbackport.block.StonecutterRecipes.probe(
                         com.exiledradio.villagerbackport.block.CutterKind.WOOD, args));
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.FLETCHING_ARROWS,
+                MOD_ID, com.exiledradio.villagerbackport.block.FletchingArrowRecipes::probe);
         com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.SMOKER,
                 MOD_ID, args -> com.exiledradio.villagerbackport.block.CookingBooks.probe(
                         com.exiledradio.villagerbackport.block.FurnaceKind.SMOKER, args));
@@ -217,6 +219,7 @@ public final class VillagerBackport {
         com.exiledradio.villagerbackport.compat.JeiTradeLists.restore();
 
         com.exiledradio.villagerbackport.block.StonecutterRecipes.invalidate();
+        com.exiledradio.villagerbackport.block.FletchingArrowRecipes.invalidate();
     }
 
     /**

@@ -154,6 +154,38 @@ public final class StonecutterRecipes {
         }
     }
 
+    /** @return every cut as {input, output}, for JEI; an input listed for any metadata comes out as metadata 0 */
+    public List<ItemStack[]> all() {
+        build();
+
+        List<ItemStack[]> out = new ArrayList<ItemStack[]>();
+        synchronized (RESULTS) {
+            for (Map.Entry<Long, List<ItemStack>> entry : RESULTS.entrySet()) {
+                long key = entry.getKey();
+                Item item = Item.getItemById((int) (key >>> 32));
+                int meta = (int) key;
+                if (item == null || item == net.minecraft.init.Items.AIR) {
+                    continue;
+                }
+                ItemStack input = new ItemStack(item, 1, meta == ANY_META ? 0 : meta);
+                for (ItemStack output : entry.getValue()) {
+                    out.add(new ItemStack[] {input, output.copy()});
+                }
+            }
+        }
+        Collections.sort(out, new Comparator<ItemStack[]>() {
+            @Override
+            public int compare(ItemStack[] a, ItemStack[] b) {
+                int byInput = String.valueOf(a[0].getItem().getRegistryName()).compareTo(String.valueOf(b[0].getItem().getRegistryName()));
+                if (byInput != 0) {
+                    return byInput;
+                }
+                return Integer.compare(a[0].getMetadata(), b[0].getMetadata());
+            }
+        });
+        return out;
+    }
+
     public boolean isInput(ItemStack stack) {
         return !resultsFor(stack).isEmpty();
     }
