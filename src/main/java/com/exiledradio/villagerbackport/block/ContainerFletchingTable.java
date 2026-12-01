@@ -39,11 +39,11 @@ public class ContainerFletchingTable extends ContainerStonecutter {
     private static final int PROPERTY_TAB = 1;
     private static final int PROPERTY_TABS = 2;
 
-    /** Where the arrow slots are on screen. */
-    public static final int ARROW_SLOT_X = 48;
-    public static final int ARROW_SLOT_Y = 17;
-    public static final int ARROW_RESULT_X = 116;
-    public static final int ARROW_RESULT_Y = 35;
+    /** Where the arrow slots are on screen: tip, shaft and feather in a row on the saw's input line, then the result. */
+    public static final int ARROW_SLOT_X = 29;
+    public static final int ARROW_SLOT_Y = 33;
+    public static final int ARROW_RESULT_X = 127;
+    public static final int ARROW_RESULT_Y = 33;
 
     private final int tipIndex;
     private final int resultIndex;
@@ -77,7 +77,7 @@ public class ContainerFletchingTable extends ContainerStonecutter {
 
         this.tipIndex = this.inventorySlots.size();
         for (int i = 0; i < 3; i++) {
-            this.arrowSlots[i] = addSlotToContainer(new ArrowSlot(this.arrows, i, ARROW_SLOT_X, ARROW_SLOT_Y + i * 18));
+            this.arrowSlots[i] = addSlotToContainer(new ArrowSlot(this.arrows, i, ARROW_SLOT_X + i * 18, ARROW_SLOT_Y));
         }
         this.resultIndex = this.inventorySlots.size();
         addSlotToContainer(new ArrowResultSlot(this.arrowResult, 0, ARROW_RESULT_X, ARROW_RESULT_Y));

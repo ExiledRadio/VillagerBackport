@@ -1,3 +1,8 @@
+# 2.8.2
+
+*   Fixed: the fletching table's Arrows tab was squashed, its three slots stacked against the title and the Inventory label. They're in a row now, tip, shaft and feather, then the arrow and the result.
+*   Fixed: with Backport Core's 1.19.3 or later look, the fletching table's tabs were cut from the wrong part of the tab texture, with a stray strip beside the selected one. They're drawn as the creative menu's tabs now, in every look.
+
 # 2.8.1
 
 *   **The fletching table has two tabs**: Saw, the wood cutting it already did, and Arrows. Arrows takes a tip, a shaft and a feather: flint, a stick and a feather make 8 arrows; glowstone dust and an arrow make a spectral arrow; any potion or splash potion tips 4 arrows and a lingering potion 8. Other mods' arrows work too, from their crafting recipes; arrows made from arrows never come out more than went in. Each tab can be turned off in the config, and with both off the table does nothing, as in vanilla. With Future MC, its fletching table opens this one.

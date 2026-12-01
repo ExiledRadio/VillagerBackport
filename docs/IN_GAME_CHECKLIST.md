@@ -87,8 +87,9 @@ Our own design: vanilla's fletching table has no screen. Self-test: `gradlew run
 docs/FLETCHING_TABLE_PLAN.md.
 
 - [ ] **Tabs**: two creative-style tabs above the panel, planks (Saw) and an arrow (Arrows). The open one joins the
-      panel; hovering names it. Clicking a tab while holding an item doesn't drop it.
-- [ ] **Arrows panel**: covers the saw's grid and scrollbar completely; three slots in a column with faded
+      panel; hovering names it. Clicking a tab while holding an item doesn't drop it. With Core's 1.19.3+ look
+      they are 1.19.3's narrower tabs, as in the creative menu, with no strip beside the selected one.
+- [ ] **Arrows panel**: covers the saw's grid and scrollbar completely; three slots in a row with faded
       flint, stick and feather, the crafting arrow, a large result slot. Hovering an empty slot says Tip, Shaft
       or Feather.
 - [ ] **Crafting**: flint, stick, feather give 8 arrows; holding the mouse on the result keeps crafting;
