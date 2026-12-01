@@ -107,6 +107,8 @@ public final class Mechanics {
                 return crouch();
             }
         });
+        // Backport Core's crawling rule, shared with Update Aquatic Backport: on while either mod has it on.
+        PoseRules.enableCrawling(VillagerBackport.MOD_ID, Mechanics::crawling);
         // Backport Core's patch P35.
         BlockRules.torchesOnPanes(() -> ModConfig.mechanics.torchesOnPanes);
         Cartography.preInit();
@@ -117,6 +119,11 @@ public final class Mechanics {
         if (ModConfig.mechanics.parrotsImitateRaiders) {
             MechanicsSounds.registerImitations();
         }
+    }
+
+    /** @return this mod's crawling switch: the server's, which a client is told when it joins (see CrouchSync) */
+    public static boolean crawling() {
+        return CrouchSync.crawling();
     }
 
     /** @return the short crouch's switch: the server's, which a client is told when it joins (see CrouchSync) */

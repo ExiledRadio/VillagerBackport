@@ -1415,6 +1415,16 @@ public final class ModConfig {
         @Setting.Server
         public boolean shortCrouch = true;
 
+        @Config.Comment({
+                "With no room to stand or sneak, you crawl instead, flat on the ground at sneaking speed, until",
+                "there is room again: under a closed trapdoor, or in a one-block gap. With Update Aquatic",
+                "Backport installed, you crawl if either mod has crawling on. On a server, the server's setting",
+                "counts."
+        })
+        @Setting.Vanilla("false")
+        @Setting.Server
+        public boolean crawling = true;
+
         @Config.Comment("Vindicators in a raid break wooden doors, on Normal and Hard, as in 1.14.")
         @Setting.Vanilla("false")
         public boolean vindicatorsBreakDoors = true;

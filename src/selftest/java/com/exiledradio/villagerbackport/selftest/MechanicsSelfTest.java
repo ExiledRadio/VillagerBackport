@@ -1,11 +1,13 @@
 package com.exiledradio.villagerbackport.selftest;
 
+import com.exiledradio.backportcore.pose.Crawling;
 import com.exiledradio.backportcore.pose.Pose;
 import com.exiledradio.backportcore.pose.Poses;
 import com.exiledradio.villagerbackport.ModConfig;
 import com.exiledradio.villagerbackport.illager.EntityPillager;
 import com.exiledradio.villagerbackport.illager.EntityRavager;
 import com.exiledradio.villagerbackport.mechanics.Cartography;
+import com.exiledradio.villagerbackport.mechanics.CrouchSync;
 import com.exiledradio.villagerbackport.mechanics.EntityAIRaidBreakDoor;
 import com.exiledradio.villagerbackport.mechanics.MechanicsSounds;
 import com.exiledradio.villagerbackport.mechanics.ModernSiege;
@@ -103,6 +105,7 @@ public final class MechanicsSelfTest implements SelfTest {
         this.world.getWorldInfo().setDifficulty(EnumDifficulty.NORMAL);
         try {
             crouch(c);
+            crawl(c);
             doors(c);
             explosions(c);
             sticks(c);
@@ -207,6 +210,93 @@ public final class MechanicsSelfTest implements SelfTest {
         p.onUpdateEntity();
         c.ok(sized(p, 1.65F, 1.54F), "setting off: 1.12.2's 1.65 crouch, eyes 1.54 (" + size(p) + ")");
         ModConfig.mechanics.shortCrouch = was;
+    }
+
+    /** Update Aquatic Backport's crawling switch ({@code swimming.crawling}), when it is installed. */
+    private static Object uaSwimming() throws ReflectiveOperationException {
+        return Class.forName("com.exiledradio.updateaquaticbackport.ModConfig").getField("swimming").get(null);
+    }
+
+    private void crawl(Check c) throws ReflectiveOperationException {
+        boolean ua = net.minecraftforge.fml.common.Loader.isModLoaded("updateaquaticbackport");
+        Object swimming = ua ? uaSwimming() : null;
+        java.lang.reflect.Field uaCrawl = ua ? swimming.getClass().getField("crawling") : null;
+        boolean uaWas = ua && uaCrawl.getBoolean(swimming);
+        boolean was = ModConfig.mechanics.crawling;
+        boolean crouchWas = ModConfig.mechanics.shortCrouch;
+        ModConfig.mechanics.crawling = true;
+        // A closed bottom-half trapdoor at head height: 1.0 of room, too little to stand or crouch (even 1.5).
+        fill(at(-3, -1, -3), at(6, -1, 3), Blocks.STONE.getDefaultState());
+        fill(at(-3, 0, -3), at(6, 3, 3), Blocks.AIR.getDefaultState());
+        fill(at(-1, 1, -1), at(1, 1, 1), Blocks.TRAPDOOR.getDefaultState()
+                .withProperty(net.minecraft.block.BlockTrapDoor.HALF, net.minecraft.block.BlockTrapDoor.DoorHalf.BOTTOM)
+                .withProperty(net.minecraft.block.BlockTrapDoor.OPEN, false));
+        c.ok(Crawling.asked(com.exiledradio.villagerbackport.VillagerBackport.MOD_ID), "crawling: switched on through Backport Core (PoseRules.enableCrawling)");
+        c.ok(Crawling.on(com.exiledradio.villagerbackport.VillagerBackport.MOD_ID) && Crawling.on() && Poses.active(), "crawling: on by default, pose engine active");
+        c.ok(ua == Crawling.asked("updateaquaticbackport"), "crawling: Update Aquatic Backport asks too only when installed: " + ua);
+        c.ok(Crawling.slowedHere(), "crawling: Backport Core slows crawlers to sneaking speed");
+        if (ua) {
+            uaCrawl.setBoolean(swimming, false);
+        }
+        for (boolean crouch : new boolean[] {true, false}) {
+            ModConfig.mechanics.shortCrouch = crouch;
+            EntityPlayerMP p = player("crawl" + crouch);
+            p.setLocationAndAngles(X + 0.5D, Y, Z + 0.5D, 0.0F, 0.0F);
+            p.onUpdateEntity();
+            c.ok(Poses.isCrawling(p) && sized(p, 0.6F, 0.4F), (ua ? "V&P on, UA off" : "V&P only") + ", short crouch " + crouch
+                    + ": under a trapdoor: crawls, 0.6 x 0.6, eyes 0.4 (" + size(p) + ")");
+            float start = p.getHealth();
+            boolean inside = false;
+            for (int i = 0; i < 60; i++) {
+                p.onUpdateEntity();
+                inside |= p.isEntityInsideOpaqueBlock();
+            }
+            c.ok(Poses.isCrawling(p) && !inside && p.getHealth() >= start, "60 ticks under the trapdoor: still crawling, no damage (" + size(p) + ")");
+        }
+        ModConfig.mechanics.shortCrouch = crouchWas;
+        EntityPlayerMP p = player("crawlstand");
+        p.setLocationAndAngles(X + 0.5D, Y, Z + 0.5D, 0.0F, 0.0F);
+        p.onUpdateEntity();
+        fill(at(-1, 1, -1), at(1, 1, 1), Blocks.AIR.getDefaultState());
+        p.onUpdateEntity();
+        c.ok(Poses.get(p) == Pose.STANDING && sized(p, 1.8F, 1.62F), "trapdoors gone: the crawler stands (" + size(p) + ")");
+        fill(at(-1, 1, -1), at(1, 1, 1), Blocks.TRAPDOOR.getDefaultState()
+                .withProperty(net.minecraft.block.BlockTrapDoor.HALF, net.minecraft.block.BlockTrapDoor.DoorHalf.BOTTOM)
+                .withProperty(net.minecraft.block.BlockTrapDoor.OPEN, false));
+
+        ModConfig.mechanics.crawling = false;
+        c.ok(!Crawling.on(com.exiledradio.villagerbackport.VillagerBackport.MOD_ID) && !Crawling.on(), ua ? "both off (V&P's mechanics.crawling, UA's swimming.crawling): crawling off"
+                : "V&P only, mechanics.crawling off: crawling off");
+        EntityPlayerMP q = player("crawloff");
+        q.setLocationAndAngles(X + 0.5D, Y, Z + 0.5D, 0.0F, 0.0F);
+        q.onUpdateEntity();
+        c.ok(!Poses.isCrawling(q) && q.height != 0.6F, "crawling off: no crawl under the trapdoor (" + size(q) + ")");
+        if (ua) {
+            uaCrawl.setBoolean(swimming, true);
+            EntityPlayerMP r = player("crawlua");
+            r.setLocationAndAngles(X + 0.5D, Y, Z + 0.5D, 0.0F, 0.0F);
+            r.onUpdateEntity();
+            c.ok(Crawling.on() && Poses.isCrawling(r), "V&P off, UA on: under a trapdoor: crawls (either mod's switch is enough) (" + size(r) + ")");
+            ModConfig.mechanics.crawling = true;
+            r.onUpdateEntity();
+            c.ok(Crawling.on() && Poses.isCrawling(r), "both on: crawls (" + size(r) + ")");
+            uaCrawl.setBoolean(swimming, uaWas);
+        }
+        ModConfig.mechanics.crawling = was;
+        fill(at(-1, 1, -1), at(1, 1, 1), Blocks.AIR.getDefaultState());
+
+        // The server's switches reach clients in one packet: the short crouch, then crawling (a 2.8.1 packet has no
+        // second byte and means no crawling).
+        io.netty.buffer.ByteBuf buf = io.netty.buffer.Unpooled.buffer();
+        new CrouchSync.Packet(false, true).toBytes(buf);
+        CrouchSync.Packet back = new CrouchSync.Packet();
+        back.fromBytes(buf);
+        c.ok(!back.shortCrouch() && back.crawling() && buf.writerIndex() == 2, "crouch packet round trip: crouch off, crawling on, 2 bytes");
+        io.netty.buffer.ByteBuf old = io.netty.buffer.Unpooled.buffer();
+        old.writeBoolean(true);
+        CrouchSync.Packet fromOld = new CrouchSync.Packet();
+        fromOld.fromBytes(old);
+        c.ok(fromOld.shortCrouch() && !fromOld.crawling(), "a 2.8.1 server's one-byte packet: crouch on, no crawling");
     }
 
     private void doors(Check c) {
