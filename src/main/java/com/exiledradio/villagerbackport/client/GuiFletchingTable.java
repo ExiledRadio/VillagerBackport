@@ -1,5 +1,6 @@
 package com.exiledradio.villagerbackport.client;
 
+import com.exiledradio.backportcore.creative.client.ModernTabs;
 import com.exiledradio.villagerbackport.block.ContainerFletchingTable;
 import com.exiledradio.villagerbackport.block.Names;
 
@@ -22,8 +23,8 @@ import java.io.IOException;
 /**
  * The fletching table screen: the saw's screen with two tabs on top, Saw and Arrows, drawn as the creative inventory's.
  *
- * <p>The Arrows tab covers the saw's grid and draws three slots (tip, shaft, feather), the crafting table's arrow and
- * a result slot. Empty slots show a faded flint, stick and feather, as the 1.20 smithing table shows its templates.
+ * <p>The Arrows tab covers the saw's grid and draws a row of three slots (tip, shaft, feather) on the saw's input
+ * line, the crafting table's arrow and a result slot. Empty slots show a faded flint, stick and feather, as the 1.20 smithing table shows its templates.
  * Everything is drawn from the stonecutter's texture and vanilla's own, so resource packs carry over.
  */
 @SideOnly(Side.CLIENT)
@@ -35,6 +36,7 @@ public class GuiFletchingTable extends GuiStonecutter {
             new ResourceLocation("textures/gui/container/crafting_table.png");
 
     private static final int TAB_WIDTH = 28;
+    private static final int MODERN_TAB_WIDTH = 26;
     private static final int TAB_HEIGHT = 32;
 
     /** The tab the player last picked, for the next time a table opens. Not saved. */
@@ -110,16 +112,16 @@ public class GuiFletchingTable extends GuiStonecutter {
         this.mc.getTextureManager().bindTexture(TEXTURE);
         for (int i = 0; i < 3; i++) {
             // The saw's input slot frame.
-            drawTexturedModalRect(left + ContainerFletchingTable.ARROW_SLOT_X - 1,
-                    top + ContainerFletchingTable.ARROW_SLOT_Y - 1 + i * 18, 19, 32, 18, 18);
+            drawTexturedModalRect(left + ContainerFletchingTable.ARROW_SLOT_X - 1 + i * 18,
+                    top + ContainerFletchingTable.ARROW_SLOT_Y - 1, 19, 32, 18, 18);
         }
         // The saw's large result frame.
         drawTexturedModalRect(left + ContainerFletchingTable.ARROW_RESULT_X - 5,
                 top + ContainerFletchingTable.ARROW_RESULT_Y - 5, 138, 28, 26, 26);
 
-        // The crafting table's arrow.
+        // The crafting table's arrow, midway between the feather slot and the result.
         this.mc.getTextureManager().bindTexture(CRAFTING);
-        drawTexturedModalRect(left + 78, top + 35, 90, 35, 22, 15);
+        drawTexturedModalRect(left + 91, top + 34, 90, 35, 22, 15);
 
         // Faded flint, stick and feather in empty slots.
         RenderHelper.enableGUIStandardItemLighting();
@@ -146,21 +148,46 @@ public class GuiFletchingTable extends GuiStonecutter {
         return this.table.arrowSlot(which);
     }
 
+    /**
+     * @return true while the creative menu shows 1.19.3's tabs (Core's look): {@code tabs.png} is then Core's 1.19.3
+     *         sheet, 26 pixels to a tab, and the tabs sit 27 apart
+     */
+    private static boolean modernTabs() {
+        return ModernTabs.active();
+    }
+
+    private static int tabWidth() {
+        return modernTabs() ? MODERN_TAB_WIDTH : TAB_WIDTH;
+    }
+
+    /** Drawn as Core's creative screen draws its tabs, so both look the same in every look and resource pack. */
     private void drawTab(int tab, boolean selected) {
         int x = tabX(tab);
         int y = this.guiTop - TAB_HEIGHT + 4;
+        int v = selected ? TAB_HEIGHT : 0;
+        boolean modern = modernTabs();
 
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.disableLighting();
+        GlStateManager.enableBlend();
         this.mc.getTextureManager().bindTexture(TABS);
-        drawTexturedModalRect(x, y, tab * TAB_WIDTH, selected ? TAB_HEIGHT : 0, TAB_WIDTH, TAB_HEIGHT);
+        if (!modern) {
+            drawTexturedModalRect(x, y, tab * TAB_WIDTH, v, TAB_WIDTH, TAB_HEIGHT);
+        } else if (ModernTabs.modernSprites()) {
+            drawTexturedModalRect(x, y, tab * MODERN_TAB_WIDTH, v, MODERN_TAB_WIDTH, TAB_HEIGHT);
+        } else {
+            // A resource pack's 1.12.2 sheet at 1.19.3's width: the first or a middle sprite's left and right 13 pixels.
+            int old = tab == 0 ? 0 : 1;
+            drawTexturedModalRect(x, y, old * TAB_WIDTH, v, 13, TAB_HEIGHT);
+            drawTexturedModalRect(x + 13, y, old * TAB_WIDTH + 15, v, 13, TAB_HEIGHT);
+        }
 
         this.zLevel = 100.0F;
         this.itemRender.zLevel = 100.0F;
         GlStateManager.enableLighting();
         GlStateManager.enableRescaleNormal();
         RenderHelper.enableGUIStandardItemLighting();
-        this.itemRender.renderItemAndEffectIntoGUI(this.icons[tab], x + 6, y + 9 + (selected ? 0 : 1));
+        this.itemRender.renderItemAndEffectIntoGUI(this.icons[tab], x + (modern ? 5 : 6), y + 9 + (selected ? 0 : 1));
         RenderHelper.disableStandardItemLighting();
         GlStateManager.disableLighting();
         this.itemRender.zLevel = 0.0F;
@@ -168,7 +195,7 @@ public class GuiFletchingTable extends GuiStonecutter {
     }
 
     private int tabX(int tab) {
-        return this.guiLeft + tab * (TAB_WIDTH + 1);
+        return this.guiLeft + tab * (tabWidth() + 1);
     }
 
     private int tabAt(int mouseX, int mouseY) {
@@ -178,7 +205,7 @@ public class GuiFletchingTable extends GuiStonecutter {
         int y = this.guiTop - TAB_HEIGHT + 4;
         for (int tab = 0; tab < 2; tab++) {
             int x = tabX(tab);
-            if (mouseX >= x && mouseX < x + TAB_WIDTH && mouseY >= y && mouseY < this.guiTop) {
+            if (mouseX >= x && mouseX < x + tabWidth() && mouseY >= y && mouseY < this.guiTop) {
                 return tab;
             }
         }

@@ -54,10 +54,11 @@ public final class ClientSetup {
         // `runClient -Pselftest=client`: the look-and-feel title-screen check, reached by name (a release jar has no test classes).
         String selftest = System.getProperty(com.exiledradio.villagerbackport.VillagerBackport.MOD_ID + ".selftest");
         // `-Pselftest=clientbabies`: 26.1's babies photographed in a flat world instead.
+        // `-Pselftest=clientfletching`: the fletching table screen photographed on both tabs.
         if (selftest != null && selftest.contains("client")) {
             try {
                 Class.forName("com.exiledradio.villagerbackport.selftest."
-                        + (selftest.equals("clientbabies") ? "ClientBabiesTest" : "ClientLookFeelTest")).getMethod("register").invoke(null);
+                        + (selftest.equals("clientbabies") ? "ClientBabiesTest" : selftest.equals("clientfletching") ? "ClientFletchingTest" : "ClientLookFeelTest")).getMethod("register").invoke(null);
             } catch (ReflectiveOperationException e) {
                 com.exiledradio.villagerbackport.VillagerBackport.LOGGER.error("CLIENT SELFTEST DONE pass=0 fail=1: the test classes are not in this build", e);
             }

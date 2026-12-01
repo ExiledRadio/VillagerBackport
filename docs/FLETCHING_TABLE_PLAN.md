@@ -3,6 +3,8 @@
 Status: **approved 2026-11-30, built for 2.8.1** (Core 1.5.1). Differences from the plan: the slot names are
 tooltips on the faded icons rather than printed labels (they don't fit in every language); the Saw settings kept
 their names; no new texture, the screen draws from the stonecutter's, vanilla's crafting arrow and creative tabs.
+2.8.2: the three slots are in a row on the saw's input line (the 2.8.1 column filled the panel from the title to
+the Inventory label), and the tabs follow Core's creative tabs: 26 wide, 27 apart, under its 1.19.3+ look.
 
 Vanilla's fletching table does nothing in any version, so everything below except the fletcher's job and
 work sound is our own design. Where vanilla does define something (arrow recipes, tipped arrow yield,
@@ -51,16 +53,15 @@ Saw tab: unchanged from today.
  +-----------++-----------+--------------------------+
  | Fletching Table - Arrows                           |
  |                                                    |
- |   Tip    [ ]                                       |
- |   Shaft  [ ]    ---->   [out]                      |
- |   Feather[ ]                                       |
+ |                                                    |
+ |      [tip][shaft][feather]   ---->   [out]         |
  |                                                    |
  | Inventory                                          |
  |  [player inventory, 3x9 + hotbar]                  |
  +----------------------------------------------------+
 ```
 
-Arrows tab: three labeled slots in a column (tip, shaft, feather), an arrow, one result slot. No picker:
+Arrows tab: three slots in a row (tip, shaft, feather), an arrow, one result slot. No picker:
 a set of inputs matches at most one recipe, as in a crafting grid. Empty slot outlines show a faint
 flint, stick and feather so it's clear what goes where.
 
