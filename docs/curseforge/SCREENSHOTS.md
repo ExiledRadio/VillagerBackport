@@ -33,6 +33,33 @@ All prefixed with `https://media.forgecdn.net/attachments/`.
 
 Still worth capturing for the Images tab: an iron golem spawning and `/village` run at night with the bed boxes drawn.
 
+## Revamp, 2026-12-01 (REVAMP_PLAN R2, R5)
+
+This replaces only the weak shots: the librarian and raid shots that showed chat or the HUD, and the GUI shots cropped with black gutters, including the fletching table's old layout. It also adds one GIF. The workstation semicircle (`vp-workstations`) stays as published: the user turned down every closer version. The drafts were approved on 2026-12-01 and the finals are shot.
+
+* **Where the scenes are built:** a copy of the instance's `Backport Showcase` world at `G:\VBPTest\showcase-vpnu` (Forge 2860, ports 26460/26461, the 1.5.1 jar set with V&P 2.8.2). Start it with `bash G:\VBPTest\showcase-vpnu	ools\start_server.sh`. Scripts: `toolsinals.py <name>` holds each shot's whole setup, `tools\scenespr_librarian.py`, `vpr_trader_offers.py` and `tools\guishots.py`.
+* **Finals:** shot with the Backport Showcase shader setup (OptiFine HD U G5, Complementary Reimagined r5.7.1 at its defaults), 1920x1080, FOV 70, GUI scale 4 for the GUIs. The files are in `E:\MincraftModding\Releases\screenshot-scenesp-nu-revampinals`; none are uploaded yet. The fletching shots need 2.8.2's layout, and the instance still has 2.8.1.
+* **HUD:** the capture client hides every HUD element except the one a shot is about. The librarian shot shows only the chat line, with chat cleared first so no teleport or command lines appear. The raid shot shows only the boss bar, with no hotbar, hand or sword.
+
+| File | Replaces | Setup | In frame | Brightness |
+| --- | --- | --- | --- | --- |
+| `vp-librarian-roll-tooltip` | `2173/994` (Rerolling) | -542.5 64 -813.3 180 14, time 2000; the lectern broken and replaced until a book rolls, then chat opened and the roll line hovered | The cottage library, the new librarian by its lectern, the single "Rolled:" line with its tooltip | 83 |
+| `vp-raid-in-progress` | `2173/989` (Raids) | 1658.5 71 862.5 -155.7 12, time 12000; a real raid started with `/raid start`, then the shot when wave 1 arrives | The posed raiders and the arriving wave at sunset, the raid bar alone at the top | 129 |
+| `vp-raid-in-progress-close` | alternative to the one above | 1658.9 67.5 859.5 -152 10 | The same scene closer: ravager and rider, pillagers, the witch | 119 |
+| `vp-trade-screen` | `1900/425` (Villagers) | a master weaponsmith parked at 663.5 64 214.5 with the full 1.14 list; camera 663.5 64 211.9 0 6 | The 1.14 trade screen over the village | 125 |
+| `vp-demand-pricing` | `1900/417` (Villagers) | the same villager with demand raised on the coal trade | 15 coal struck through, now 27 | 125 |
+| `vp-fletching-saw` | `1900/418` (Villagers) | the fletching table in the workstation square | The Saw tab cutting oak planks into stairs, a trapdoor and slabs | 64 |
+| `vp-fletching-arrows` | new, beside the Saw shot | the same table | The Arrows tab: flint, stick and feather making 8 arrows | 68 |
+| `vp-stonecutter` | `1900/423` (gallery) | the square's stonecutter | Stone bricks into slabs, stairs, chiseled and walls | 62 |
+| `vp-cartography` | `1900/421` (gallery) | the square's cartography table | A map being zoomed out | 64 |
+| `vp-loom` | `1900/420` (gallery) | the square's loom | A white banner with a blue saltire | 62 |
+| `gifs/vp-villagers-working.gif` | new (Villagers) | the 13 villagers woken at work time, from the published workstation camera | The villagers at their job blocks, turning to work and wandering between stations | 13.2 MB |
+
+### Found while shooting
+
+* With the Saw input full, switching the fletching table to Arrows left the saw's recipe icons drawn over the Arrows slots (2.8.2).
+* A villager summoned from the console with the unemployed nitwit career becomes a real nitwit, so summon an untraded librarian instead. NoAI villagers never unlock higher trade tiers (level-ups run on the AI tick), so the posed masters in the square have only their first tier.
+
 ## Icon
 
 `project-avatar.png` in the project root is the 512x512 CurseForge avatar: a bed with the
