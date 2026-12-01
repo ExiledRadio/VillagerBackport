@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=Uccidi due fantasm
 advancements.villagerbackport.arbalistic.title=Arte del balestriere
 advancements.villagerbackport.arbalistic.description=Uccidi cinque creature differenti con un singolo colpo di balestra.
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=Fuoco da campo
-subtitles.villagerbackport.block.campfire.crackle=Fuoco da campo crepita
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=Mercante ambulante
 entity.villagerbackport.trader_llama.name=Lama di mercante
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=Panda nelle giungle
 villagerbackport.general.bamboo.pandajungleweight.short=Peso di comparsa nelle giungle normali. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=Panda nelle giungle di bambù
 villagerbackport.general.bamboo.pandabamboojungleweight.short=Peso di comparsa nelle giungle di bambù. 1.14: 80.
-villagerbackport.general.campfire.enabled=Fuoco da campo
-villagerbackport.general.campfire.enabled.short=Aggiunge il fuoco da campo.
 villagerbackport.general.campfire.cooktime=Tempo di cottura
 villagerbackport.general.campfire.cooktime.short=Tick per oggetto. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=Cibi extra

@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=Убийте дв�
 advancements.villagerbackport.arbalistic.title=Арбалістика
 advancements.villagerbackport.arbalistic.description=Убийте п’ять різних мобів одним пострілом з арбалета
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=Багаття
-subtitles.villagerbackport.block.campfire.crackle=Багаття потріскує
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=Мандрівний крамар
 entity.villagerbackport.trader_llama.name=Лама крамаря
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=Панди в джунглях
 villagerbackport.general.bamboo.pandajungleweight.short=Вага появи у звичайних джунглях. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=Панди в бамбукових джунглях
 villagerbackport.general.bamboo.pandabamboojungleweight.short=Вага появи в бамбукових джунглях. 1.14: 80.
-villagerbackport.general.campfire.enabled=Багаття
-villagerbackport.general.campfire.enabled.short=Додає багаття.
 villagerbackport.general.campfire.cooktime=Час готування
 villagerbackport.general.campfire.cooktime.short=Час на один предмет, у тактах. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=Дод. їжа

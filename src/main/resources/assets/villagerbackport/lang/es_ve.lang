@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=Mata a dos phantom
 advancements.villagerbackport.arbalistic.title=Ballestería avanzada
 advancements.villagerbackport.arbalistic.description=Mata a cinco criaturas de diferente especie con un solo tiro de ballesta 
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=Fogata
-subtitles.villagerbackport.block.campfire.crackle=Chispas de fogata
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=Comerciante nómada
 entity.villagerbackport.trader_llama.name=Llama de comerciante
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=Pandas en junglas
 villagerbackport.general.bamboo.pandajungleweight.short=Peso de aparición en junglas normales. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=Pandas en junglas de bambú
 villagerbackport.general.bamboo.pandabamboojungleweight.short=Peso de aparición en junglas de bambú. 1.14: 80.
-villagerbackport.general.campfire.enabled=Fogata
-villagerbackport.general.campfire.enabled.short=Añade la fogata.
 villagerbackport.general.campfire.cooktime=Tiempo de cocción
 villagerbackport.general.campfire.cooktime.short=Ticks por objeto. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=Más alimentos

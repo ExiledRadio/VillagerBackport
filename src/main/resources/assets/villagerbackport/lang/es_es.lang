@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=Mata a dos fantasm
 advancements.villagerbackport.arbalistic.title=As de ases
 advancements.villagerbackport.arbalistic.description=Mata a cinco criaturas únicas con un solo disparo de ballesta.
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=Hoguera
-subtitles.villagerbackport.block.campfire.crackle=Hoguera chisporrotea
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=Vendedor ambulante
 entity.villagerbackport.trader_llama.name=Llama ambulante
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=Pandas en junglas
 villagerbackport.general.bamboo.pandajungleweight.short=Peso de aparición en junglas normales. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=Pandas en junglas de bambú
 villagerbackport.general.bamboo.pandabamboojungleweight.short=Peso de aparición en junglas de bambú. 1.14: 80.
-villagerbackport.general.campfire.enabled=Hoguera
-villagerbackport.general.campfire.enabled.short=Añade la hoguera.
 villagerbackport.general.campfire.cooktime=Tiempo de cocción
 villagerbackport.general.campfire.cooktime.short=Ticks por objeto. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=Más alimentos

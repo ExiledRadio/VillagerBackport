@@ -146,9 +146,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=Kill two Phantoms 
 advancements.villagerbackport.arbalistic.title=Arbalistic
 advancements.villagerbackport.arbalistic.description=Kill five unique mobs with one crossbow shot
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=Campfire
-subtitles.villagerbackport.block.campfire.crackle=Campfire crackles
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=Wandering Trader
 entity.villagerbackport.trader_llama.name=Trader Llama
@@ -662,8 +659,6 @@ villagerbackport.general.bamboo.pandajungleweight=Pandas in Jungles
 villagerbackport.general.bamboo.pandajungleweight.short=Spawn weight in ordinary jungles. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=Pandas in Bamboo Jungles
 villagerbackport.general.bamboo.pandabamboojungleweight.short=Spawn weight in bamboo jungles. 1.14: 80.
-villagerbackport.general.campfire.enabled=Campfire
-villagerbackport.general.campfire.enabled.short=Adds the campfire.
 villagerbackport.general.campfire.cooktime=Cook Time
 villagerbackport.general.campfire.cooktime.short=Ticks per item. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=Extra Foods

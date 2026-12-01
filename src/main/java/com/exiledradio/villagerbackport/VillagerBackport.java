@@ -74,7 +74,12 @@ public final class VillagerBackport {
                 MOD_ID, args -> com.exiledradio.villagerbackport.block.CookingBooks.probe(
                         com.exiledradio.villagerbackport.block.FurnaceKind.BLAST_FURNACE, args));
         com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.CAMPFIRE,
-                MOD_ID, args -> com.exiledradio.villagerbackport.campfire.CampfireRecipes.probe(args));
+                MOD_ID, args -> com.exiledradio.backportcore.shared.campfire.CampfireRecipes.probe(args));
+        // The campfire is Backport Core's since 2.8.1; its cooking settings and statistic stay here.
+        com.exiledradio.backportcore.shared.campfire.CampfireContent.settings(MOD_ID, () -> ModConfig.campfire.cookTime,
+                () -> ModConfig.campfire.extraFoods, () -> ModConfig.campfire.excludedFoods);
+        com.exiledradio.backportcore.shared.campfire.CampfireContent.cookStat(player ->
+                com.exiledradio.villagerbackport.block.ModStats.award(player, com.exiledradio.villagerbackport.block.ModStats.campfire));
         com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.COMPOSTER,
                 MOD_ID, args -> com.exiledradio.villagerbackport.block.Compostables.probe(args));
         com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.VILLAGER_TRADES,

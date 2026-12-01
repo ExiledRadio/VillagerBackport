@@ -4,7 +4,7 @@ import com.exiledradio.backportcore.migrate.FutureMcTable;
 import com.exiledradio.villagerbackport.ModConfig;
 import com.exiledradio.villagerbackport.VillagerBackport;
 import com.exiledradio.villagerbackport.block.TileEntityLectern;
-import com.exiledradio.villagerbackport.campfire.TileEntityCampfire;
+import com.exiledradio.backportcore.shared.campfire.TileEntityCampfire;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -46,6 +46,7 @@ public final class FutureMcPairs {
         for (String path : com.exiledradio.backportcore.shared.SharedBlocks.woodNames()) {
             table.rename(path, "backportcore:" + path);
         }
+        table.rename("campfire", "backportcore:campfire");
         // 1.14's bark-on-all-sides wood is 1.12.2's own six-sided log. 1.12.2 draws it the same from
         // every side, so its axis is "none" whichever way Future MC's faced.
         table.rename("oak_wood", "minecraft:log|variant=oak,axis=none");

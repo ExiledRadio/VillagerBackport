@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=Mate dois Espectro
 advancements.villagerbackport.arbalistic.title=Tiro certeiro
 advancements.villagerbackport.arbalistic.description=Mate cinco criaturas diferentes com um só tiro de Besta
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=Fogueira
-subtitles.villagerbackport.block.campfire.crackle=Fogueira crepita
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=Mercador Ambulante
 entity.villagerbackport.trader_llama.name=Lhama de Mercador
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=Pandas nas selvas
 villagerbackport.general.bamboo.pandajungleweight.short=Peso de geração nas selvas comuns. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=Pandas nas Selvas de bambu
 villagerbackport.general.bamboo.pandabamboojungleweight.short=Peso de geração nas Selvas de bambu. 1.14: 80.
-villagerbackport.general.campfire.enabled=Fogueira
-villagerbackport.general.campfire.enabled.short=Adiciona a Fogueira.
 villagerbackport.general.campfire.cooktime=Tempo de cozimento
 villagerbackport.general.campfire.cooktime.short=Tiques por item. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=Comidas extras

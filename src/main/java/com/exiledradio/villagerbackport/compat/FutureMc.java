@@ -80,7 +80,6 @@ public final class FutureMc {
             {"stonecutter", "mason"},
             {"bell", null},
             {"lantern", null},
-            {"campfire", null},
     };
 
     private FutureMc() {
@@ -136,6 +135,10 @@ public final class FutureMc {
                     && com.exiledradio.backportcore.shared.SharedBlocks.registers(path)) {
                 names.add(new String[] {path, path});
             }
+        }
+        // And the campfire, also Core's since 2.8.1.
+        if (com.exiledradio.backportcore.shared.SharedBlocks.registers("campfire")) {
+            names.add(new String[] {"campfire", "campfire"});
         }
         return names;
     }

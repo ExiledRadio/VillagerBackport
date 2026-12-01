@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=Убейте дв�
 advancements.villagerbackport.arbalistic.title=Арбаллистика
 advancements.villagerbackport.arbalistic.description=Убейте одним выстрелом из арбалета пять разных мобов
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=Костёр
-subtitles.villagerbackport.block.campfire.crackle=Костёр потрескивает
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=Странствующий торговец
 entity.villagerbackport.trader_llama.name=Лама торговца
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=Панды в джунглях
 villagerbackport.general.bamboo.pandajungleweight.short=Вес появления в обычных джунглях. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=Панды в бамбуковых зарослях
 villagerbackport.general.bamboo.pandabamboojungleweight.short=Вес появления в бамбуковых зарослях. 1.14: 80.
-villagerbackport.general.campfire.enabled=Костёр
-villagerbackport.general.campfire.enabled.short=Добавляет костёр.
 villagerbackport.general.campfire.cooktime=Время готовки
 villagerbackport.general.campfire.cooktime.short=Время на один предмет, в тактах. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=Доп. еда

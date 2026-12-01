@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=使用貫穿箭矢
 advancements.villagerbackport.arbalistic.title=重弩手
 advancements.villagerbackport.arbalistic.description=用弩一擊射殺五種生物
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=營火
-subtitles.villagerbackport.block.campfire.crackle=營火劈啪聲
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=流浪商人
 entity.villagerbackport.trader_llama.name=商駝
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=叢林中的貓熊
 villagerbackport.general.bamboo.pandajungleweight.short=在一般叢林中的生成權重。1.14：1。
 villagerbackport.general.bamboo.pandabamboojungleweight=竹林中的貓熊
 villagerbackport.general.bamboo.pandabamboojungleweight.short=在竹林中的生成權重。1.14：80。
-villagerbackport.general.campfire.enabled=營火
-villagerbackport.general.campfire.enabled.short=加入營火。
 villagerbackport.general.campfire.cooktime=烹飪時間
 villagerbackport.general.campfire.cooktime.short=每個物品的刻數。1.14：600。
 villagerbackport.general.campfire.extrafoods=額外食物

@@ -94,7 +94,7 @@ public final class ModConfig {
 
     @Config.LangKey("config.villagerbackport.campfire")
     @Config.Comment("The campfire.")
-    @Setting.Feature(icon = "villagerbackport:campfire")
+    @Setting.Feature(icon = "backportcore:campfire")
     public static final Campfire campfire = new Campfire();
 
     @Config.LangKey("config.villagerbackport.flora")
@@ -1771,13 +1771,7 @@ public final class ModConfig {
     /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
     public static final class Campfire {
 
-        @Config.Comment({
-                "Whether this mod adds the campfire.",
-                "When false it is not registered: villages place Future MC's campfire if it is installed,",
-                "and leave the spot empty if not."
-        })
-        @Config.RequiresMcRestart
-        public boolean enabled = true;
+        // No "enabled" since 2.8.1: the campfire is Backport Core's (its shared blocks), in every game.
 
         @Config.Comment({
                 "How long one item takes to cook, in ticks. 1.14's is 600 (30 seconds), three times",

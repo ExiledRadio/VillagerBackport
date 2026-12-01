@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=Dood twee fantomen
 advancements.villagerbackport.arbalistic.title=Arbalistiek
 advancements.villagerbackport.arbalistic.description=Dood vijf unieke wezens met één kruisboogschot
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=Kampvuur
-subtitles.villagerbackport.block.campfire.crackle=Kampvuur knettert
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=Rondreizende handelaar
 entity.villagerbackport.trader_llama.name=Handelaarslama
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=Panda's in oerwouden
 villagerbackport.general.bamboo.pandajungleweight.short=Spawngewicht in gewone oerwouden. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=Panda's in bamboe-oerwouden
 villagerbackport.general.bamboo.pandabamboojungleweight.short=Spawngewicht in bamboe-oerwouden. 1.14: 80.
-villagerbackport.general.campfire.enabled=Kampvuur
-villagerbackport.general.campfire.enabled.short=Voegt het kampvuur toe.
 villagerbackport.general.campfire.cooktime=Kooktijd
 villagerbackport.general.campfire.cooktime.short=Ticks per voorwerp. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=Extra voedsel

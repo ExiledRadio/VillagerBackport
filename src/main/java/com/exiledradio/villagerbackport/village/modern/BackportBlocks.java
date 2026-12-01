@@ -56,7 +56,7 @@ final class BackportBlocks {
     private static final Map<String, String> OWN = new HashMap<String, String>();
 
     static {
-        OWN.put("campfire", "villagerbackport:campfire");
+        OWN.put("campfire", "backportcore:campfire");
     }
 
     /** 1.14 block name, with {@code #double} for a double slab, to the blocks to try in order. */

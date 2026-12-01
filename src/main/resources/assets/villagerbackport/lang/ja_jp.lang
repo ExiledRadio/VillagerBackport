@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=矢を貫通させ
 advancements.villagerbackport.arbalistic.title=クロスボウの達人
 advancements.villagerbackport.arbalistic.description=5種類のMobをクロスボウを使って一度に倒す
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=焚き火
-subtitles.villagerbackport.block.campfire.crackle=焚き火が燃える
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=行商人
 entity.villagerbackport.trader_llama.name=商人のラマ
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=ジャングルのパンダ
 villagerbackport.general.bamboo.pandajungleweight.short=通常のジャングルでのスポーンの重み。1.14：1。
 villagerbackport.general.bamboo.pandabamboojungleweight=竹林のパンダ
 villagerbackport.general.bamboo.pandabamboojungleweight.short=竹林でのスポーンの重み。1.14：80。
-villagerbackport.general.campfire.enabled=焚き火
-villagerbackport.general.campfire.enabled.short=焚き火を追加します。
 villagerbackport.general.campfire.cooktime=調理時間
 villagerbackport.general.campfire.cooktime.short=アイテム1つあたりのティック。1.14：600。
 villagerbackport.general.campfire.extrafoods=追加の食べ物

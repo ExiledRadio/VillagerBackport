@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=Delici bir okla ik
 advancements.villagerbackport.arbalistic.title=Arbalistik
 advancements.villagerbackport.arbalistic.description=Beş farklı canlıyı tek arbalet vuruşu ile öldürün
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=Kamp Ateşi
-subtitles.villagerbackport.block.campfire.crackle=Kamp Ateşi çatırdıyor
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=Seyyar Tüccar
 entity.villagerbackport.trader_llama.name=Tüccar Laması
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=Yağmur Ormanlarında Pandalar
 villagerbackport.general.bamboo.pandajungleweight.short=Sıradan yağmur ormanlarında oluşma ağırlığı. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=Bambu Ormanlarında Pandalar
 villagerbackport.general.bamboo.pandabamboojungleweight.short=Bambu ormanlarında oluşma ağırlığı. 1.14: 80.
-villagerbackport.general.campfire.enabled=Kamp Ateşi
-villagerbackport.general.campfire.enabled.short=Kamp ateşini ekler.
 villagerbackport.general.campfire.cooktime=Pişirme Süresi
 villagerbackport.general.campfire.cooktime.short=Eşya başına birim zaman. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=Ek Yiyecekler

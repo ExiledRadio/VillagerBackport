@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=Zabij dwa fantomy 
 advancements.villagerbackport.arbalistic.title=Szczęśliwy traf
 advancements.villagerbackport.arbalistic.description=Zabij pięć różnych stworzeń jednym strzałem z kuszy
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=Ognisko
-subtitles.villagerbackport.block.campfire.crackle=Ognisko trzaska
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=Wędrowny handlarz
 entity.villagerbackport.trader_llama.name=Lama handlarza
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=Pandy w dżunglach
 villagerbackport.general.bamboo.pandajungleweight.short=Waga pojawiania się w zwykłych dżunglach. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=Pandy w lasach bambusowych
 villagerbackport.general.bamboo.pandabamboojungleweight.short=Waga pojawiania się w lasach bambusowych. 1.14: 80.
-villagerbackport.general.campfire.enabled=Ognisko
-villagerbackport.general.campfire.enabled.short=Dodaje ognisko.
 villagerbackport.general.campfire.cooktime=Czas pieczenia
 villagerbackport.general.campfire.cooktime.short=Czas na jeden przedmiot, w tikach. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=Dodatkowe jedzenie

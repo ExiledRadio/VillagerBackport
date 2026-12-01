@@ -9,7 +9,7 @@ import com.exiledradio.villagerbackport.building.BlockBuildingSlab;
 import com.exiledradio.villagerbackport.building.BlockBuildingStairs;
 import com.exiledradio.villagerbackport.building.BlockBuildingWall;
 import com.exiledradio.villagerbackport.building.BlockWoodSign;
-import com.exiledradio.villagerbackport.campfire.BlockCampfire;
+import com.exiledradio.backportcore.shared.campfire.BlockCampfire;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.init.Blocks;
@@ -162,7 +162,7 @@ public final class WaterlogSelfTest implements SelfTest {
             c.ok(!Waterlogging.canHoldWater(b.getDefaultState(), this.world, spot), name + " holds no water (current Java)");
         }
         for (String name : new String[] {"lantern", "campfire", "scaffolding"}) {
-            Block b = block(name);
+            Block b = "campfire".equals(name) ? com.exiledradio.backportcore.shared.campfire.CampfireContent.campfire : block(name);
             c.ok(b != null && Waterlogging.canHoldWater(b.getDefaultState(), this.world, spot), name + " holds water");
         }
     }
@@ -201,7 +201,8 @@ public final class WaterlogSelfTest implements SelfTest {
     }
 
     private void campfire(Check c) {
-        Block campfire = block("campfire");
+        // Backport Core's since 2.8.1.
+        Block campfire = com.exiledradio.backportcore.shared.campfire.CampfireContent.campfire;
         IBlockState lit = campfire.getDefaultState().withProperty(BlockCampfire.LIT, true);
         holdsWater(c, "campfire", campfire.getDefaultState().withProperty(BlockCampfire.LIT, false), true);
 

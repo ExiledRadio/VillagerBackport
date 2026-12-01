@@ -147,9 +147,6 @@ advancements.villagerbackport.two_birds_one_arrow.description=관통 화살 한 
 advancements.villagerbackport.arbalistic.title=명사수
 advancements.villagerbackport.arbalistic.description=쇠뇌 한 발로 종류가 다른 몹 다섯 마리를 죽이세요
 
-# --- campfire ---
-tile.villagerbackport.campfire.name=모닥불
-subtitles.villagerbackport.block.campfire.crackle=모닥불이 타닥거림
 # --- trader ---
 entity.villagerbackport.wandering_trader.name=떠돌이 상인
 entity.villagerbackport.trader_llama.name=상인 라마
@@ -663,8 +660,6 @@ villagerbackport.general.bamboo.pandajungleweight=정글의 판다
 villagerbackport.general.bamboo.pandajungleweight.short=일반 정글에서의 생성 가중치입니다. 1.14: 1.
 villagerbackport.general.bamboo.pandabamboojungleweight=대나무 정글의 판다
 villagerbackport.general.bamboo.pandabamboojungleweight.short=대나무 정글에서의 생성 가중치입니다. 1.14: 80.
-villagerbackport.general.campfire.enabled=모닥불
-villagerbackport.general.campfire.enabled.short=모닥불을 추가합니다.
 villagerbackport.general.campfire.cooktime=요리 시간
 villagerbackport.general.campfire.cooktime.short=아이템당 틱 수입니다. 1.14: 600.
 villagerbackport.general.campfire.extrafoods=추가 음식
