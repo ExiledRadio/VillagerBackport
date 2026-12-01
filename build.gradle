@@ -59,6 +59,7 @@ minecraft {
 // duplicated workstations is compiled against. JEI is the only thing that loads that plugin, so
 // when the types are needed JEI's real ones are there.
 jar {
+    baseName = release_jar_name
     exclude 'yalter/**'
     exclude 'mezz/**'
 }
@@ -186,7 +187,7 @@ task deployToInstance(type: Copy) {
 	// this project has actually used, so it can only ever match our own artifacts.
 	doFirst {
 		if (deployDir && file(deployDir).isDirectory()) {
-			def names = [archivesBaseName, 'RLCraftVillagerTrading']
+			def names = [archivesBaseName, release_jar_name, 'RLCraftVillagerTrading']
 			file(deployDir).listFiles()?.each { f ->
 				if (names.any { n -> f.name ==~ /^${n}-.*\.jar$/ }) {
 					logger.lifecycle("Removing previous build: ${f.name}")
@@ -198,7 +199,7 @@ task deployToInstance(type: Copy) {
 
 	from jar.archivePath
 	into deployDir ?: "$buildDir/deploy"
-	rename { "${archivesBaseName}-${project.version}.jar" }
+	rename { "${release_jar_name}-${project.version}.jar" }
 }
 
 deployToInstance.dependsOn reobfJar
