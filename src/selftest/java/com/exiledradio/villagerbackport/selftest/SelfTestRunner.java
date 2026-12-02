@@ -43,6 +43,7 @@ public final class SelfTestRunner {
             new Parity114SelfTest(),
             new AuditFixesSelfTest(),
             new FletchingSelfTest(),
+            new VillageNamesSelfTest(),
             new com.exiledradio.villagerbackport.bamboo.BambooWeightSelfTest(),
     };
 
