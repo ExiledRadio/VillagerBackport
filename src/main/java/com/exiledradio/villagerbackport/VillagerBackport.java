@@ -1,5 +1,6 @@
 package com.exiledradio.villagerbackport;
 
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
 import com.exiledradio.villagerbackport.compat.VillagerAccess;
 import com.exiledradio.villagerbackport.network.NetworkHandler;
 import com.exiledradio.villagerbackport.restock.RestockHandler;
@@ -48,6 +49,13 @@ public final class VillagerBackport {
     public static final String VERSION = "@VERSION@";
 
     public static final Logger LOGGER = LogManager.getLogger(MOD_NAME);
+
+    /**
+     * How often the bamboo jungle generates: its line in Backport Core's {@code biomes.weights} list (Core 1.6.0), set on
+     * Core's Biome Weights page. It scales the one-in-{@code bambooJungleRarity} roll (see BambooJungleLayers).
+     */
+    public static final BiomeWeights BIOME_WEIGHTS = BiomeWeights.of(MOD_ID)
+            .register("bamboo_jungle", 1.0D, "villagerbackport:bamboo");
 
     /** Required by Forge's GUI system, which keys screens on the owning mod instance. */
     @Mod.Instance(MOD_ID)

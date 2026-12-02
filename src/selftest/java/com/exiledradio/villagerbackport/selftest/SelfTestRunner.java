@@ -43,6 +43,7 @@ public final class SelfTestRunner {
             new Parity114SelfTest(),
             new AuditFixesSelfTest(),
             new FletchingSelfTest(),
+            new com.exiledradio.villagerbackport.bamboo.BambooWeightSelfTest(),
     };
 
     private final List<String> wanted;
