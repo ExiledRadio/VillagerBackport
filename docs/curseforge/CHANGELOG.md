@@ -5,7 +5,7 @@
 *   Fixed: with Future MC and HEI, the recipe screen had a second Stonecutter tab with no icon, only "St", for Future MC's stonecutter, which this mod hides. That tab is gone now when this mod's stonecutter is the one kept, as with the smithing table.
 *   Fixed: with Village Names, villagers' trades could change on their own: duplicated, reshuffled or erased, which could leave a villager that ignores a right-click. Village Names' Modern Villager Trades rewrote this mod's 1.14 trade lists as if they were 1.12.2's. It now leaves them alone; its names, skins and everything else still work. Villagers already affected keep the trades they have.
 *   **Crawling**, as in 1.14: with no room to stand or sneak, under a closed trapdoor or in a one-block gap, you lie flat and crawl at sneaking speed until there is room again. No longer needs Update Aquatic Backport. Turn it off with Crawling (Mechanics). With Update Aquatic Backport installed too, you crawl if either mod has crawling on.
-*   **The bamboo jungle is on Backport Core's Biome Weights page** (`villagerbackport:bamboo_jungle`). It scales the one-in-ten roll that makes a jungle a bamboo jungle, on top of Bamboo Jungle Rarity. At 1 (the default) worlds generate exactly as before.
+*   **The bamboo jungle is in Backport Core's Biome Weights settings** (the settings screen's Family page) (`villagerbackport:bamboo_jungle`). It scales the one-in-ten roll that makes a jungle a bamboo jungle, on top of Bamboo Jungle Rarity. At 1 (the default) worlds generate exactly as before.
 *   Baby mob models and the baby fox's animation now use Backport Core's shared model and animation code. Nothing changes in game.
 
 Needs Backport Core 1.6.0 or newer.
