@@ -11,6 +11,8 @@
 All of 1.14 Village & Pillage, on Minecraft 1.12.2. It needs Backport Core on the client and the server.
 
 > 💬 [Join the Discord](https://discord.gg/kxQvMDJBTN) for bug reports and questions.
+>
+> 🧩 [Tested mods and known conflicts](https://github.com/ExiledRadio/BackportCore/blob/main/docs/COMPATIBILITY.md): what works with the backports, by version.
 
 ![A village at night, lit by a lantern, with a ravager and pillager behind the villagers](https://media.forgecdn.net/attachments/2169/791/vp-village-night-lantern-raid-jpg.jpg)
 
