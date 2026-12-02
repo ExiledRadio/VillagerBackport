@@ -31,7 +31,7 @@ Mods that add village buildings, like Waystones and RLCraft, add them to 1.14 vi
 
 Villagers take a job from a nearby workstation and go to work every day. They sell 1.14's trades, level up from Novice to Master, and restock twice a day at their workstation.
 
-![Villagers working at their job blocks](https://raw.githubusercontent.com/ExiledRadio/BackportCore/media/gifs/village-pillage/vp-villagers-working.gif)
+![Villagers working at their job blocks](https://media.forgecdn.net/attachments/description/1671232/description_84940b98-86af-4e32-9315-f17b4787c4d7.gif)
 
 Prices climb on trades you use a lot and drift back down when you leave them alone. Villagers remember how you treat them and gossip about it. Curing a zombie villager gives the biggest discount, and the cured villager keeps its old trades.
 
