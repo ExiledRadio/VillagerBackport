@@ -45,6 +45,9 @@ final class JeiFletching {
     static final String SAW = VillagerBackport.MOD_ID + ".fletching_saw";
     static final String ARROWS = VillagerBackport.MOD_ID + ".fletching_arrows";
 
+    /** Future MC's own stonecutter page. Its icon is its catalyst, Future MC's stonecutter. */
+    static final String FUTURE_MC_STONECUTTING = "container.jei.futuremc.stonecutter.name";
+
     private static final ResourceLocation CRAFTING = new ResourceLocation("textures/gui/container/crafting_table.png");
 
     private JeiFletching() {
@@ -68,7 +71,17 @@ final class JeiFletching {
         return out;
     }
 
-    private static boolean stonecutterShown() {
+    /**
+     * @return whether Future MC's stonecutter page should go: ours is shown and theirs is hidden. The page names no
+     * icon, so JEI draws its first catalyst, and a hidden one is skipped - the tab showed only an "S". It would only
+     * be a second, partial list for a block that can no longer be crafted, as with the smithing table.
+     */
+    static boolean futureMcStonecutterRedundant() {
+        Block theirs = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(FutureMc.MOD_ID, "stonecutter"));
+        return stonecutterShown() && FutureMc.isLoaded() && theirs != null && FutureMc.isHidden(theirs);
+    }
+
+    static boolean stonecutterShown() {
         Block block = ours("stonecutter");
         return block != null && !FutureMc.isHidden(block);
     }

@@ -45,6 +45,10 @@ public final class JeiPlugin implements IModPlugin {
         if (JeiSmithing.shown() && JeiSmithing.futureMcTableHidden()) {
             runtime.getRecipeRegistry().hideRecipeCategory(JeiSmithing.FUTURE_MC_UID);
         }
+        // The same for its stonecutter, whose tab had no icon once its block was hidden.
+        if (JeiFletching.futureMcStonecutterRedundant()) {
+            runtime.getRecipeRegistry().hideRecipeCategory(JeiFletching.FUTURE_MC_STONECUTTING);
+        }
     }
 
     @Override
