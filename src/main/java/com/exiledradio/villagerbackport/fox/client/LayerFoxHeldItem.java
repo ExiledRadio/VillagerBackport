@@ -1,7 +1,7 @@
 package com.exiledradio.villagerbackport.fox.client;
 
+import com.exiledradio.backportcore.client.model.ModelPart;
 import com.exiledradio.villagerbackport.babies.client.model.BabyFoxModel;
-import com.exiledradio.villagerbackport.babies.client.model.ModelPart;
 import com.exiledradio.villagerbackport.fox.EntityFox;
 
 import net.minecraft.client.Minecraft;

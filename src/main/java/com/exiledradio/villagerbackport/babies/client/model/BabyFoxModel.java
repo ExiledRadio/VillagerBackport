@@ -1,5 +1,13 @@
 package com.exiledradio.villagerbackport.babies.client.model;
 
+import com.exiledradio.backportcore.client.anim.KeyframeAnimation;
+import com.exiledradio.backportcore.client.model.BabyModel;
+import com.exiledradio.backportcore.client.model.CubeListBuilder;
+import com.exiledradio.backportcore.client.model.LayerDefinition;
+import com.exiledradio.backportcore.client.model.MeshDefinition;
+import com.exiledradio.backportcore.client.model.ModelPart;
+import com.exiledradio.backportcore.client.model.PartDefinition;
+import com.exiledradio.backportcore.client.model.PartPose;
 import com.exiledradio.villagerbackport.fox.EntityFox;
 
 /** 26.3's {@code BabyFoxModel} with {@code FoxModel.setupAnim}. */
@@ -24,7 +32,7 @@ public final class BabyFoxModel extends BabyModel<EntityFox> {
         rightFrontLeg = root.getChild("right_front_leg");
         leftFrontLeg = root.getChild("left_front_leg");
         tail = body.getChild("tail");
-        walk = FoxBabyAnimation.FOX_BABY_WALK.bake(root);
+        walk = KeyframeAnimation.bake(FoxBabyAnimation.FOX_BABY_WALK, root);
     }
 
     static LayerDefinition createBodyLayer() {
