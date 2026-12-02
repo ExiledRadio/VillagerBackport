@@ -37,8 +37,6 @@ Prices climb on trades you use a lot and drift back down when you leave them alo
 
 At dusk they head home to their beds. They breed when they have food and a free bed, so modern breeders work. A scared villager runs and calls an iron golem.
 
-![The 1.14 trade screen](https://media.forgecdn.net/attachments/2315/493/vp-trade-screen-jpg.jpg)
-
 ![Villagers asleep in their beds](https://media.forgecdn.net/attachments/2173/981/vp-villagers-asleep-jpg.jpg)
 
 Every workstation does its 1.14 job, and the smithing table upgrades diamond gear to netherite when a mod adds netherite.
