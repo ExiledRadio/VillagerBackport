@@ -71,6 +71,8 @@ The wandering trader shows up now and then with two llamas and leaves after 40 m
 
 Cats come in eleven coats. Tame one with raw fish and it will bring you gifts in the morning.
 
+![Cats of every coat in a village cottage](https://media.forgecdn.net/attachments/2318/546/vp-cats-jpg.jpg)
+
 Foxes live in taigas. They sleep through the day and hunt at night, carrying whatever they find in their mouths. Sweet berry bushes grow there too, so watch out for the thorns.
 
 Bamboo jungles are home to pandas, each with its own personality. Bamboo makes scaffolding you can climb.

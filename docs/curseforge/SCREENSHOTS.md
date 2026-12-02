@@ -54,6 +54,7 @@ This replaces only the weak shots: the librarian and raid shots that showed chat
 | `vp-cartography` | `1900/421` (gallery) | the square's cartography table | A map being zoomed out | 64 |
 | `vp-loom` | `1900/420` (gallery) | the square's loom | A white banner with a blue saltire | 62 |
 | `gifs/vp-villagers-working.gif` | new (Villagers) | the 13 villagers woken at work time, from the published workstation camera | The villagers at their job blocks, turning to work and wandering between stations | 13.2 MB |
+| `vp-cats` | new (Everything else, after the cats sentence); live URL `2318/546/vp-cats-jpg.jpg` | `G:\VBPTest\showcase-vpnu	ools\scenespr_cats.py`; camera 638.5 66.4 204.5, yaw 180, pitch 7, time 6000 | A cottage living room: seven cat coats on the bed, the oak settle, the bookshelves, a barrel and a red rug | 0.45 MB |
 
 ### Found while shooting
 
