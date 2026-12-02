@@ -4,6 +4,7 @@
 *   Fixed: with Backport Core's 1.19.3 or later look, the fletching table's tabs were cut from the wrong part of the tab texture, with a stray strip beside the selected one. They're drawn as the creative menu's tabs now, in every look.
 *   Fixed: with Future MC and HEI, the recipe screen had a second Stonecutter tab with no icon, only "St", for Future MC's stonecutter, which this mod hides. That tab is gone now when this mod's stonecutter is the one kept, as with the smithing table.
 *   **Crawling**, as in 1.14: with no room to stand or sneak, under a closed trapdoor or in a one-block gap, you lie flat and crawl at sneaking speed until there is room again. No longer needs Update Aquatic Backport. Turn it off with Crawling (Mechanics). With Update Aquatic Backport installed too, you crawl if either mod has crawling on.
+*   **The bamboo jungle is on Backport Core's Biome Weights page** (`villagerbackport:bamboo_jungle`). It scales the one-in-ten roll that makes a jungle a bamboo jungle, on top of Bamboo Jungle Rarity. At 1 (the default) worlds generate exactly as before.
 *   Baby mob models and the baby fox's animation now use Backport Core's shared model and animation code. Nothing changes in game.
 
 Needs Backport Core 1.6.0 or newer.

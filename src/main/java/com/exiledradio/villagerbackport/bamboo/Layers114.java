@@ -109,12 +109,15 @@ final class Layers114 {
         private final int jungle = Biome.getIdForBiome(Biomes.JUNGLE);
         private final int bamboo;
         private final int rarity;
+        /** Backport Core's {@code biomes.weights} line for the bamboo jungle, read when the world's map is built. */
+        private final double weight;
 
         RareBiomeLarge(long salt, GenLayer parent, Biome bamboo, int rarity) {
             super(salt);
             this.parent = parent;
             this.bamboo = Biome.getIdForBiome(bamboo);
             this.rarity = Math.max(1, rarity);
+            this.weight = BambooJungleLayers.weight();
         }
 
         @Override
@@ -125,7 +128,11 @@ final class Layers114 {
                 for (int x = 0; x < areaWidth; x++) {
                     initChunkSeed(areaX + x, areaY + z);
                     int v = in[x + z * areaWidth];
-                    out[x + z * areaWidth] = nextInt(this.rarity) == 0 && v == this.jungle ? this.bamboo : v;
+                    boolean rolled = nextInt(this.rarity) == 0;
+                    if (this.weight != 1.0D) {
+                        rolled = BambooJungleLayers.weighted(rolled, this.rarity, this.weight, nextInt(1 << 24));
+                    }
+                    out[x + z * areaWidth] = rolled && v == this.jungle ? this.bamboo : v;
                 }
             }
             return out;

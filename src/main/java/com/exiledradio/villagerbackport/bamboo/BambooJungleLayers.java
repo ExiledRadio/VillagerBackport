@@ -1,5 +1,6 @@
 package com.exiledradio.villagerbackport.bamboo;
 
+import com.exiledradio.backportcore.worldgen.BiomeWeights;
 import com.exiledradio.villagerbackport.ModConfig;
 import com.exiledradio.villagerbackport.VillagerBackport;
 
@@ -30,6 +31,10 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
  * the same 256-block scale and zoomed in with vanilla's zoom layer; wherever the finished map says jungle
  * and the private map is marked, the jungle becomes bamboo jungle, and jungle hills bamboo jungle hills. The
  * proportion and size of bamboo jungles are 1.14's; their places are not.
+ *
+ * <h2>Biome weight</h2>
+ * Backport Core's {@code biomes.weights} line {@code villagerbackport:bamboo_jungle} scales both maps' one-in-ten roll
+ * ({@link #weighted}): at 1 it is the roll alone, so seeds keep 1.14's map; at 0 there is no bamboo jungle.
  */
 final class BambooJungleLayers {
 
@@ -40,6 +45,19 @@ final class BambooJungleLayers {
     private static final int ZOOMS = 6;
 
     private BambooJungleLayers() {
+    }
+
+    /** @return this server's bamboo jungle weight (Core's Biome Weights page) */
+    static double weight() {
+        return VillagerBackport.BIOME_WEIGHTS.get("bamboo_jungle");
+    }
+
+    /**
+     * The one-in-{@code rarity} roll under a weight other than 1 ({@link BiomeWeights#hit}); {@code draw} is one more
+     * {@code nextInt(1 << 24)} at the cell's own seed, so no other cell changes.
+     */
+    static boolean weighted(boolean rolled, int rarity, double weight, int draw) {
+        return BiomeWeights.hit(rolled, rarity, weight, draw / (double) (1 << 24));
     }
 
     /** High, so the rebuilt map is the one later handlers (Update Aquatic's oceans) work on. */
@@ -103,10 +121,12 @@ final class BambooJungleLayers {
     private static final class Regions extends GenLayer {
 
         private final int rarity;
+        private final double weight;
 
         Regions(long seed, int rarity) {
             super(seed);
             this.rarity = Math.max(1, rarity);
+            this.weight = weight();
         }
 
         @Override
@@ -115,7 +135,11 @@ final class BambooJungleLayers {
             for (int z = 0; z < areaHeight; z++) {
                 for (int x = 0; x < areaWidth; x++) {
                     initChunkSeed(areaX + x, areaY + z);
-                    out[x + z * areaWidth] = nextInt(rarity) == 0 ? 1 : 0;
+                    boolean rolled = nextInt(rarity) == 0;
+                    if (this.weight != 1.0D) {
+                        rolled = weighted(rolled, rarity, this.weight, nextInt(1 << 24));
+                    }
+                    out[x + z * areaWidth] = rolled ? 1 : 0;
                 }
             }
             return out;
@@ -152,7 +176,8 @@ final class BambooJungleLayers {
             int[] base = parent.getInts(areaX, areaY, areaWidth, areaHeight);
             int[] marked = mask.getInts(areaX, areaY, areaWidth, areaHeight);
             int[] out = IntCache.getIntCache(areaWidth * areaHeight);
-            for (int i = 0; i < out.length; i++) {
+            // IntCache arrays can be longer than asked for, and each layer's by a different amount: only the area.
+            for (int i = 0; i < areaWidth * areaHeight; i++) {
                 int id = base[i];
                 if (marked[i] != 0) {
                     if (id == jungle) {
