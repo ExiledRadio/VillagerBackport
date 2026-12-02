@@ -1,12 +1,13 @@
 # 2.8.2
 
-*   Fixed: the fletching table's Arrows tab was squashed, its three slots stacked against the title and the Inventory label. They're in a row now, tip, shaft and feather, then the arrow and the result.
-*   Fixed: with Backport Core's 1.19.3 or later look, the fletching table's tabs were cut from the wrong part of the tab texture, with a stray strip beside the selected one. They're drawn as the creative menu's tabs now, in every look.
-*   Fixed: with Future MC and HEI, the recipe screen had a second Stonecutter tab with no icon, only "St", for Future MC's stonecutter, which this mod hides. That tab is gone now when this mod's stonecutter is the one kept, as with the smithing table.
-*   Fixed: with Village Names, villagers' trades could change on their own: duplicated, reshuffled or erased, which could leave a villager that ignores a right-click. Village Names' Modern Villager Trades rewrote this mod's 1.14 trade lists as if they were 1.12.2's. It now leaves them alone; its names, skins and everything else still work. Villagers already affected keep the trades they have.
-*   **Crawling**, as in 1.14: with no room to stand or sneak, under a closed trapdoor or in a one-block gap, you lie flat and crawl at sneaking speed until there is room again. No longer needs Update Aquatic Backport. Turn it off with Crawling (Mechanics). With Update Aquatic Backport installed too, you crawl if either mod has crawling on.
-*   **The bamboo jungle is in Backport Core's Biome Weights settings** (the settings screen's Family page) (`villagerbackport:bamboo_jungle`). It scales the one-in-ten roll that makes a jungle a bamboo jungle, on top of Bamboo Jungle Rarity. At 1 (the default) worlds generate exactly as before.
-*   Baby mob models and the baby fox's animation now use Backport Core's shared model and animation code. Nothing changes in game.
+*   **Crawling without Update Aquatic Backport**: under a closed trapdoor or in a one-block gap you lie flat and crawl at sneaking speed. Turn it off with Crawling (Mechanics). With Update Aquatic installed too, you crawl if either mod has it on.
+*   **Bamboo jungle weight** in the Biome Weights section at the bottom of Backport Core's Family page, or `biomes.weights` in `config/backportcore.cfg` (`villagerbackport:bamboo_jungle`).
+*   Fixed: with Village Names, villagers' trades could duplicate, reshuffle or vanish, and a villager could stop trading. Villagers already affected keep the trades they have.
+*   Fixed: the fletching table's Arrows tab squashed its slots against the labels.
+*   Fixed: with a 1.19.3 or later look, the fletching table's tabs were drawn from the wrong part of the texture.
+*   Fixed: with Future MC and HEI, a second Stonecutter tab with no icon showed in the recipe screen.
+*   The jar is now named `Backport-VillageAndPillage-2.8.2.jar`. If you install by hand, delete the old `VillagerBackport-*.jar` first, or Forge stops with a duplicate mod error.
+*   For mod authors: baby models and the baby fox's animation use Backport Core's shared code.
 
 Needs Backport Core 1.6.0 or newer.
 
