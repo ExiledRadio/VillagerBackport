@@ -1,3 +1,8 @@
+# 2.9.0
+
+*   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
+*   Needs Backport Core 1.7.0 or later.
+
 # 2.8.2
 
 *   **Crawling without Update Aquatic Backport**: under a closed trapdoor or in a one-block gap you lie flat and crawl at sneaking speed. Turn it off with Crawling (Mechanics). With Update Aquatic installed too, you crawl if either mod has it on.
