@@ -149,11 +149,11 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:item/book/close_put1",
+        "name": "backportcore:modern/item/book/close_put1",
         "stream": false
       },
       {
-        "name": "villagerbackport:item/book/close_put2",
+        "name": "backportcore:modern/item/book/close_put2",
         "stream": false
       }
     ]
@@ -162,17 +162,17 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:item/book/open_flip1",
+        "name": "backportcore:modern/item/book/open_flip1",
         "volume": 2.0,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/book/open_flip2",
+        "name": "backportcore:modern/item/book/open_flip2",
         "volume": 2.0,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/book/open_flip3",
+        "name": "backportcore:modern/item/book/open_flip3",
         "volume": 2.0,
         "stream": false
       }
@@ -255,32 +255,32 @@
     "subtitle": "subtitles.block.generic.break",
     "sounds": [
       {
-        "name": "villagerbackport:block/crop/break1",
+        "name": "backportcore:shared/block/bamboo/sapling_place1",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/crop/break2",
+        "name": "backportcore:shared/block/bamboo/sapling_place2",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/crop/break3",
+        "name": "backportcore:shared/block/bamboo/sapling_place3",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/crop/break4",
+        "name": "backportcore:shared/block/bamboo/sapling_place4",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/crop/break5",
+        "name": "backportcore:shared/block/bamboo/sapling_place5",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/crop/break6",
+        "name": "backportcore:shared/block/bamboo/sapling_place6",
         "volume": 0.9,
         "stream": false
       }
@@ -291,67 +291,67 @@
     "subtitle": "subtitles.block.generic.place",
     "sounds": [
       {
-        "name": "villagerbackport:item/plant/netherwart1",
+        "name": "backportcore:shared/item/plant/netherwart1",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart2",
+        "name": "backportcore:shared/item/plant/netherwart2",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart3",
+        "name": "backportcore:shared/item/plant/netherwart3",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart4",
+        "name": "backportcore:shared/item/plant/netherwart4",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart5",
+        "name": "backportcore:shared/item/plant/netherwart5",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart6",
+        "name": "backportcore:shared/item/plant/netherwart6",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart1",
-        "volume": 0.9,
-        "pitch": 1.12,
-        "stream": false
-      },
-      {
-        "name": "villagerbackport:item/plant/netherwart2",
+        "name": "backportcore:shared/item/plant/netherwart1",
         "volume": 0.9,
         "pitch": 1.12,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart3",
+        "name": "backportcore:shared/item/plant/netherwart2",
         "volume": 0.9,
         "pitch": 1.12,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart4",
+        "name": "backportcore:shared/item/plant/netherwart3",
         "volume": 0.9,
         "pitch": 1.12,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart5",
+        "name": "backportcore:shared/item/plant/netherwart4",
         "volume": 0.9,
         "pitch": 1.12,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart6",
+        "name": "backportcore:shared/item/plant/netherwart5",
+        "volume": 0.9,
+        "pitch": 1.12,
+        "stream": false
+      },
+      {
+        "name": "backportcore:shared/item/plant/netherwart6",
         "volume": 0.9,
         "pitch": 1.12,
         "stream": false
@@ -363,37 +363,37 @@
     "subtitle": "subtitles.block.generic.break",
     "sounds": [
       {
-        "name": "villagerbackport:item/plant/netherwart1",
+        "name": "backportcore:shared/item/plant/netherwart1",
         "volume": 0.9,
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart2",
+        "name": "backportcore:shared/item/plant/netherwart2",
         "volume": 0.9,
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart3",
+        "name": "backportcore:shared/item/plant/netherwart3",
         "volume": 0.9,
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart4",
+        "name": "backportcore:shared/item/plant/netherwart4",
         "volume": 0.9,
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart5",
+        "name": "backportcore:shared/item/plant/netherwart5",
         "volume": 0.9,
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/plant/netherwart6",
+        "name": "backportcore:shared/item/plant/netherwart6",
         "volume": 0.9,
         "pitch": 0.9,
         "stream": false
@@ -404,15 +404,15 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/smithing_table/smithing_table1",
+        "name": "backportcore:shared/block/smithing_table/smithing_table1",
         "stream": false
       },
       {
-        "name": "villagerbackport:block/smithing_table/smithing_table2",
+        "name": "backportcore:shared/block/smithing_table/smithing_table2",
         "stream": false
       },
       {
-        "name": "villagerbackport:block/smithing_table/smithing_table3",
+        "name": "backportcore:shared/block/smithing_table/smithing_table3",
         "stream": false
       }
     ]
@@ -512,12 +512,12 @@
   "entity.villager.work_fisherman": {
     "sounds": [
       {
-        "name": "villagerbackport:block/barrel/open1",
+        "name": "backportcore:modern/block/barrel/open1",
         "volume": 1,
         "pitch": 1
       },
       {
-        "name": "villagerbackport:block/barrel/open2",
+        "name": "backportcore:modern/block/barrel/open2",
         "volume": 1,
         "pitch": 1
       }
@@ -556,15 +556,15 @@
   "entity.villager.work_librarian": {
     "sounds": [
       {
-        "name": "villagerbackport:item/book/open_flip1",
+        "name": "backportcore:modern/item/book/open_flip1",
         "volume": 2
       },
       {
-        "name": "villagerbackport:item/book/open_flip2",
+        "name": "backportcore:modern/item/book/open_flip2",
         "volume": 2
       },
       {
-        "name": "villagerbackport:item/book/open_flip3",
+        "name": "backportcore:modern/item/book/open_flip3",
         "volume": 2
       }
     ]
@@ -606,17 +606,17 @@
   "entity.villager.work_toolsmith": {
     "sounds": [
       {
-        "name": "villagerbackport:block/smithing_table/smithing_table1",
+        "name": "backportcore:shared/block/smithing_table/smithing_table1",
         "volume": 1,
         "pitch": 1
       },
       {
-        "name": "villagerbackport:block/smithing_table/smithing_table2",
+        "name": "backportcore:shared/block/smithing_table/smithing_table2",
         "volume": 1,
         "pitch": 1
       },
       {
-        "name": "villagerbackport:block/smithing_table/smithing_table3",
+        "name": "backportcore:shared/block/smithing_table/smithing_table3",
         "volume": 1,
         "pitch": 1
       }
@@ -944,7 +944,7 @@
     "category": "player",
     "sounds": [
       {
-        "name": "villagerbackport:item/crossbow/loading_end",
+        "name": "backportcore:shared/item/crossbow/loading_end",
         "stream": false
       }
     ],
@@ -954,58 +954,58 @@
     "category": "player",
     "sounds": [
       {
-        "name": "villagerbackport:item/crossbow/loading_middle1",
+        "name": "backportcore:shared/item/crossbow/loading_middle1",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/loading_middle1",
+        "name": "backportcore:shared/item/crossbow/loading_middle1",
         "pitch": 0.95,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/loading_middle1",
+        "name": "backportcore:shared/item/crossbow/loading_middle1",
         "pitch": 1.2,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/loading_middle2",
+        "name": "backportcore:shared/item/crossbow/loading_middle2",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/loading_middle2",
+        "name": "backportcore:shared/item/crossbow/loading_middle2",
         "pitch": 0.9,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/loading_middle2",
+        "name": "backportcore:shared/item/crossbow/loading_middle2",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/loading_middle3",
+        "name": "backportcore:shared/item/crossbow/loading_middle3",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/loading_middle3",
+        "name": "backportcore:shared/item/crossbow/loading_middle3",
         "pitch": 0.9,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/loading_middle3",
+        "name": "backportcore:shared/item/crossbow/loading_middle3",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/loading_middle4",
+        "name": "backportcore:shared/item/crossbow/loading_middle4",
         "volume": 0.65,
         "stream": false
       }
@@ -1015,7 +1015,7 @@
     "category": "player",
     "sounds": [
       {
-        "name": "villagerbackport:item/crossbow/loading_start",
+        "name": "backportcore:shared/item/crossbow/loading_start",
         "volume": 0.3,
         "stream": false
       }
@@ -1026,49 +1026,49 @@
     "category": "player",
     "sounds": [
       {
-        "name": "villagerbackport:item/crossbow/shoot1",
+        "name": "backportcore:shared/item/crossbow/shoot1",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/shoot1",
+        "name": "backportcore:shared/item/crossbow/shoot1",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/shoot1",
+        "name": "backportcore:shared/item/crossbow/shoot1",
         "pitch": 0.9,
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/shoot2",
+        "name": "backportcore:shared/item/crossbow/shoot2",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/shoot2",
+        "name": "backportcore:shared/item/crossbow/shoot2",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/shoot2",
+        "name": "backportcore:shared/item/crossbow/shoot2",
         "pitch": 0.9,
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/shoot3",
+        "name": "backportcore:shared/item/crossbow/shoot3",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/shoot3",
+        "name": "backportcore:shared/item/crossbow/shoot3",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/shoot3",
+        "name": "backportcore:shared/item/crossbow/shoot3",
         "pitch": 0.9,
         "volume": 0.9,
         "stream": false
@@ -1090,29 +1090,29 @@
     "category": "player",
     "sounds": [
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick1_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick1_1",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick1_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick1_1",
         "pitch": 0.9,
         "volume": 0.5,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick1_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick1_2",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick1_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick1_2",
         "pitch": 0.95,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick1_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick1_3",
         "volume": 0.65,
         "stream": false
       }
@@ -1123,46 +1123,46 @@
     "category": "player",
     "sounds": [
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick2_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_1",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick2_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_1",
         "pitch": 0.95,
         "volume": 0.5,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick2_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_2",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick2_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_2",
         "pitch": 0.95,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick2_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_2",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick2_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_3",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick2_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_3",
         "pitch": 0.9,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick2_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick2_3",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
@@ -1174,46 +1174,46 @@
     "category": "player",
     "sounds": [
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick3_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_1",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick3_1",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_1",
         "pitch": 0.95,
         "volume": 0.5,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick3_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_2",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick3_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_2",
         "pitch": 0.95,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick3_2",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_2",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick3_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_3",
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick3_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_3",
         "pitch": 0.9,
         "volume": 0.65,
         "stream": false
       },
       {
-        "name": "villagerbackport:item/crossbow/quick_charge/quick3_3",
+        "name": "backportcore:shared/item/crossbow/quick_charge/quick3_3",
         "pitch": 1.05,
         "volume": 0.65,
         "stream": false
@@ -1912,44 +1912,44 @@
     "category": "neutral",
     "sounds": [
       {
-        "name": "villagerbackport:mob/mooshroom/milk1",
+        "name": "backportcore:mob/mooshroom/milk1",
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk2",
+        "name": "backportcore:mob/mooshroom/milk2",
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk3",
+        "name": "backportcore:mob/mooshroom/milk3",
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk1",
+        "name": "backportcore:mob/mooshroom/milk1",
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk2",
+        "name": "backportcore:mob/mooshroom/milk2",
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk3",
+        "name": "backportcore:mob/mooshroom/milk3",
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk1",
+        "name": "backportcore:mob/mooshroom/milk1",
         "pitch": 1.1,
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk2",
+        "name": "backportcore:mob/mooshroom/milk2",
         "pitch": 1.1,
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk3",
+        "name": "backportcore:mob/mooshroom/milk3",
         "pitch": 1.1,
         "stream": false
       }
@@ -1960,44 +1960,44 @@
     "category": "neutral",
     "sounds": [
       {
-        "name": "villagerbackport:mob/mooshroom/milk1",
+        "name": "backportcore:mob/mooshroom/milk1",
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk2",
+        "name": "backportcore:mob/mooshroom/milk2",
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk3",
+        "name": "backportcore:mob/mooshroom/milk3",
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk1",
+        "name": "backportcore:mob/mooshroom/milk1",
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk2",
+        "name": "backportcore:mob/mooshroom/milk2",
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk3",
+        "name": "backportcore:mob/mooshroom/milk3",
         "pitch": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk1",
+        "name": "backportcore:mob/mooshroom/milk1",
         "pitch": 1.1,
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk2",
+        "name": "backportcore:mob/mooshroom/milk2",
         "pitch": 1.1,
         "stream": false
       },
       {
-        "name": "villagerbackport:mob/mooshroom/milk3",
+        "name": "backportcore:mob/mooshroom/milk3",
         "pitch": 1.1,
         "stream": false
       }
@@ -2008,32 +2008,32 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/bamboo/place1",
+        "name": "backportcore:shared/block/bamboo/place1",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/place2",
+        "name": "backportcore:shared/block/bamboo/place2",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/place3",
+        "name": "backportcore:shared/block/bamboo/place3",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/place4",
+        "name": "backportcore:shared/block/bamboo/place4",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/place5",
+        "name": "backportcore:shared/block/bamboo/place5",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/place6",
+        "name": "backportcore:shared/block/bamboo/place6",
         "volume": 0.8,
         "stream": false
       }
@@ -2044,32 +2044,32 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/bamboo/step1",
+        "name": "backportcore:shared/block/bamboo/step1",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step2",
+        "name": "backportcore:shared/block/bamboo/step2",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step3",
+        "name": "backportcore:shared/block/bamboo/step3",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step4",
+        "name": "backportcore:shared/block/bamboo/step4",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step5",
+        "name": "backportcore:shared/block/bamboo/step5",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step6",
+        "name": "backportcore:shared/block/bamboo/step6",
         "volume": 1,
         "stream": false
       }
@@ -2079,32 +2079,32 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/bamboo/step1",
+        "name": "backportcore:shared/block/bamboo/step1",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step2",
+        "name": "backportcore:shared/block/bamboo/step2",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step3",
+        "name": "backportcore:shared/block/bamboo/step3",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step4",
+        "name": "backportcore:shared/block/bamboo/step4",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step5",
+        "name": "backportcore:shared/block/bamboo/step5",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step6",
+        "name": "backportcore:shared/block/bamboo/step6",
         "volume": 1,
         "stream": false
       }
@@ -2115,32 +2115,32 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/bamboo/place1",
+        "name": "backportcore:shared/block/bamboo/place1",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/place2",
+        "name": "backportcore:shared/block/bamboo/place2",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/place3",
+        "name": "backportcore:shared/block/bamboo/place3",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/place4",
+        "name": "backportcore:shared/block/bamboo/place4",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/place5",
+        "name": "backportcore:shared/block/bamboo/place5",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/place6",
+        "name": "backportcore:shared/block/bamboo/place6",
         "volume": 0.8,
         "stream": false
       }
@@ -2151,34 +2151,34 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/bamboo/step1",
+        "name": "backportcore:shared/block/bamboo/step1",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step2",
-        "volume": 1,
-        "pitch": 0.7,
-        "stream": false
-      },
-      {
-        "name": "villagerbackport:block/bamboo/step3",
-        "volume": 1,
-        "stream": false
-      },
-      {
-        "name": "villagerbackport:block/bamboo/step4",
+        "name": "backportcore:shared/block/bamboo/step2",
         "volume": 1,
         "pitch": 0.7,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step5",
+        "name": "backportcore:shared/block/bamboo/step3",
         "volume": 1,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/step6",
+        "name": "backportcore:shared/block/bamboo/step4",
+        "volume": 1,
+        "pitch": 0.7,
+        "stream": false
+      },
+      {
+        "name": "backportcore:shared/block/bamboo/step5",
+        "volume": 1,
+        "stream": false
+      },
+      {
+        "name": "backportcore:shared/block/bamboo/step6",
         "volume": 1,
         "stream": false
       }
@@ -2189,32 +2189,32 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/bamboo/sapling_place1",
+        "name": "backportcore:shared/block/bamboo/sapling_place1",
         "volume": 0.85,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_place2",
+        "name": "backportcore:shared/block/bamboo/sapling_place2",
         "volume": 0.85,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_place3",
+        "name": "backportcore:shared/block/bamboo/sapling_place3",
         "volume": 0.85,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_place4",
+        "name": "backportcore:shared/block/bamboo/sapling_place4",
         "volume": 0.85,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_place5",
+        "name": "backportcore:shared/block/bamboo/sapling_place5",
         "volume": 0.85,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_place6",
+        "name": "backportcore:shared/block/bamboo/sapling_place6",
         "volume": 0.85,
         "stream": false
       }
@@ -2225,32 +2225,32 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/bamboo/sapling_place1",
+        "name": "backportcore:shared/block/bamboo/sapling_place1",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_place2",
+        "name": "backportcore:shared/block/bamboo/sapling_place2",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_place3",
+        "name": "backportcore:shared/block/bamboo/sapling_place3",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_place4",
+        "name": "backportcore:shared/block/bamboo/sapling_place4",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_place5",
+        "name": "backportcore:shared/block/bamboo/sapling_place5",
         "volume": 0.9,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_place6",
+        "name": "backportcore:shared/block/bamboo/sapling_place6",
         "volume": 0.9,
         "stream": false
       }
@@ -2261,27 +2261,27 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/bamboo/sapling_hit1",
+        "name": "backportcore:shared/block/bamboo/sapling_hit1",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_hit2",
+        "name": "backportcore:shared/block/bamboo/sapling_hit2",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_hit3",
+        "name": "backportcore:shared/block/bamboo/sapling_hit3",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_hit4",
+        "name": "backportcore:shared/block/bamboo/sapling_hit4",
         "volume": 0.8,
         "stream": false
       },
       {
-        "name": "villagerbackport:block/bamboo/sapling_hit5",
+        "name": "backportcore:shared/block/bamboo/sapling_hit5",
         "volume": 0.8,
         "stream": false
       }
@@ -3028,10 +3028,10 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/barrel/open1"
+        "name": "backportcore:modern/block/barrel/open1"
       },
       {
-        "name": "villagerbackport:block/barrel/open2"
+        "name": "backportcore:modern/block/barrel/open2"
       }
     ],
     "subtitle": "subtitles.block.barrel.open"
@@ -3040,7 +3040,7 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/barrel/close"
+        "name": "backportcore:modern/block/barrel/close"
       }
     ],
     "subtitle": "subtitles.block.barrel.close"
@@ -3049,22 +3049,22 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/lantern/break1"
+        "name": "backportcore:modern/block/lantern/break1"
       },
       {
-        "name": "villagerbackport:block/lantern/break2"
+        "name": "backportcore:modern/block/lantern/break2"
       },
       {
-        "name": "villagerbackport:block/lantern/break3"
+        "name": "backportcore:modern/block/lantern/break3"
       },
       {
-        "name": "villagerbackport:block/lantern/break4"
+        "name": "backportcore:modern/block/lantern/break4"
       },
       {
-        "name": "villagerbackport:block/lantern/break5"
+        "name": "backportcore:modern/block/lantern/break5"
       },
       {
-        "name": "villagerbackport:block/lantern/break6"
+        "name": "backportcore:modern/block/lantern/break6"
       }
     ],
     "subtitle": "subtitles.block.generic.break"
@@ -3073,22 +3073,22 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/lantern/break1"
+        "name": "backportcore:modern/block/lantern/break1"
       },
       {
-        "name": "villagerbackport:block/lantern/break2"
+        "name": "backportcore:modern/block/lantern/break2"
       },
       {
-        "name": "villagerbackport:block/lantern/break3"
+        "name": "backportcore:modern/block/lantern/break3"
       },
       {
-        "name": "villagerbackport:block/lantern/break4"
+        "name": "backportcore:modern/block/lantern/break4"
       },
       {
-        "name": "villagerbackport:block/lantern/break5"
+        "name": "backportcore:modern/block/lantern/break5"
       },
       {
-        "name": "villagerbackport:block/lantern/break6"
+        "name": "backportcore:modern/block/lantern/break6"
       }
     ],
     "subtitle": "subtitles.block.generic.footsteps"
@@ -3097,27 +3097,27 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/lantern/place1",
+        "name": "backportcore:modern/block/lantern/place1",
         "pitch": 1.1
       },
       {
-        "name": "villagerbackport:block/lantern/place2",
+        "name": "backportcore:modern/block/lantern/place2",
         "pitch": 1.1
       },
       {
-        "name": "villagerbackport:block/lantern/place3",
+        "name": "backportcore:modern/block/lantern/place3",
         "pitch": 1.1
       },
       {
-        "name": "villagerbackport:block/lantern/place4",
+        "name": "backportcore:modern/block/lantern/place4",
         "pitch": 1.1
       },
       {
-        "name": "villagerbackport:block/lantern/place5",
+        "name": "backportcore:modern/block/lantern/place5",
         "pitch": 1.1
       },
       {
-        "name": "villagerbackport:block/lantern/place6",
+        "name": "backportcore:modern/block/lantern/place6",
         "pitch": 1.1
       }
     ],
@@ -3127,22 +3127,22 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/lantern/place1"
+        "name": "backportcore:modern/block/lantern/place1"
       },
       {
-        "name": "villagerbackport:block/lantern/place2"
+        "name": "backportcore:modern/block/lantern/place2"
       },
       {
-        "name": "villagerbackport:block/lantern/place3"
+        "name": "backportcore:modern/block/lantern/place3"
       },
       {
-        "name": "villagerbackport:block/lantern/place4"
+        "name": "backportcore:modern/block/lantern/place4"
       },
       {
-        "name": "villagerbackport:block/lantern/place5"
+        "name": "backportcore:modern/block/lantern/place5"
       },
       {
-        "name": "villagerbackport:block/lantern/place6"
+        "name": "backportcore:modern/block/lantern/place6"
       }
     ],
     "subtitle": "subtitles.block.generic.hit"
@@ -3151,22 +3151,22 @@
     "category": "block",
     "sounds": [
       {
-        "name": "villagerbackport:block/lantern/break1"
+        "name": "backportcore:modern/block/lantern/break1"
       },
       {
-        "name": "villagerbackport:block/lantern/break2"
+        "name": "backportcore:modern/block/lantern/break2"
       },
       {
-        "name": "villagerbackport:block/lantern/break3"
+        "name": "backportcore:modern/block/lantern/break3"
       },
       {
-        "name": "villagerbackport:block/lantern/break4"
+        "name": "backportcore:modern/block/lantern/break4"
       },
       {
-        "name": "villagerbackport:block/lantern/break5"
+        "name": "backportcore:modern/block/lantern/break5"
       },
       {
-        "name": "villagerbackport:block/lantern/break6"
+        "name": "backportcore:modern/block/lantern/break6"
       }
     ],
     "subtitle": "subtitles.block.generic.fall"
