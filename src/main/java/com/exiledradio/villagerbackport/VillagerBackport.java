@@ -153,7 +153,7 @@ public final class VillagerBackport {
         MinecraftForge.EVENT_BUS.register(new com.exiledradio.villagerbackport.home.BedBreeding());
         MinecraftForge.EVENT_BUS.register(new com.exiledradio.villagerbackport.job.JobSiteAttacher());
         MinecraftForge.EVENT_BUS.register(new com.exiledradio.villagerbackport.job.JobSiteClaims());
-        MinecraftForge.EVENT_BUS.register(new com.exiledradio.villagerbackport.job.JobSiteTickets.Events());
+        MinecraftForge.EVENT_BUS.register(new com.exiledradio.villagerbackport.job.PoiTickets.Events());
         MinecraftForge.EVENT_BUS.register(new com.exiledradio.villagerbackport.job.MobGriefingExemption());
         MinecraftForge.EVENT_BUS.register(new com.exiledradio.villagerbackport.data.VillagerTypes());
         MinecraftForge.EVENT_BUS.register(com.exiledradio.villagerbackport.job.WorkstationIndex.class);

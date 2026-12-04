@@ -31,6 +31,7 @@ public final class SelfTestRunner {
             new CutTreesSelfTest(),
             new JobPathSelfTest(),
             new JobUniqueSelfTest(),
+            new BedUniqueSelfTest(),
             new VillageJobsSelfTest(),
             new MechanicsSelfTest(),
             new Trades26SelfTest(),

@@ -1,5 +1,7 @@
 package com.exiledradio.villagerbackport.home;
 
+import com.exiledradio.villagerbackport.job.PoiTickets;
+
 import com.exiledradio.villagerbackport.ModConfig;
 import com.exiledradio.villagerbackport.data.VillagerTradeData;
 import com.exiledradio.villagerbackport.job.JobSite;
@@ -64,14 +66,31 @@ public final class HomeSite {
         return new BlockPos(tag.getInteger(BED_X), tag.getInteger(BED_Y), tag.getInteger(BED_Z));
     }
 
-    public static void set(EntityVillager villager, BlockPos pos) {
+    /**
+     * Claims the bed, if nobody else holds it - see {@link PoiTickets}.
+     *
+     * @return true if the villager now holds it
+     */
+    public static boolean set(EntityVillager villager, BlockPos pos) {
+        BlockPos old = get(villager);
+        if (!PoiTickets.take(PoiTickets.Kind.HOME, villager.world, pos, villager)) {
+            return false;
+        }
+        if (old != null && !old.equals(pos)) {
+            PoiTickets.release(PoiTickets.Kind.HOME, villager.world, old, villager);
+        }
         NBTTagCompound tag = root(villager);
         tag.setInteger(BED_X, pos.getX());
         tag.setInteger(BED_Y, pos.getY());
         tag.setInteger(BED_Z, pos.getZ());
+        return true;
     }
 
     public static void clear(EntityVillager villager) {
+        BlockPos old = get(villager);
+        if (old != null) {
+            PoiTickets.release(PoiTickets.Kind.HOME, villager.world, old, villager);
+        }
         NBTTagCompound tag = root(villager);
         tag.removeTag(BED_X);
         tag.removeTag(BED_Y);
@@ -89,6 +108,17 @@ public final class HomeSite {
     public static BlockPos validated(EntityVillager villager) {
         BlockPos pos = get(villager);
         if (pos == null) {
+            return null;
+        }
+
+        // One villager per bed. A claim the register gives to somebody else - two villagers on one bed
+        // in a save from before the register, or one made while the other owner was out of sight -
+        // is not this villager's, and it looks for a free bed instead. An old save's shared bed goes
+        // to the villager nearest it; see PoiTickets.settle.
+        if (!PoiTickets.settle(PoiTickets.Kind.HOME, villager.world, pos, villager,
+                HomeSite::get, ModConfig.homes.searchRadius)) {
+            evict(villager, pos);
+            VillageDebug.say(villager, "bed: gave up a bed another villager holds");
             return null;
         }
 
@@ -278,6 +308,6 @@ public final class HomeSite {
             }
         }
 
-        return false;
+        return !PoiTickets.isFreeFor(PoiTickets.Kind.HOME, villager.world, pos, villager);
     }
 }

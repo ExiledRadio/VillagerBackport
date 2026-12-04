@@ -143,17 +143,10 @@ public final class JobSite {
         // villager's - an old save with two villagers on one block, or one made before the register
         // knew of the other - and goes, under the same rule as a broken workstation: a villager never
         // traded with loses the job too, one that has been keeps it and looks for another block.
-        //
-        // A claim the register has never heard of comes from a save made before it existed. If more
-        // than one villager carries it, the one nearest the workstation is given it, not whichever
-        // happened to be asked first.
-        if (JobSiteTickets.holder(villager.world, pos) == null) {
-            EntityVillager nearest = nearestClaimant(villager, pos);
-            if (nearest != villager) {
-                JobSiteTickets.take(villager.world, pos, nearest);
-            }
-        }
-        if (!JobSiteTickets.take(villager.world, pos, villager)) {
+        // A claim the register has never heard of, from an old save, goes to the nearest villager
+        // carrying it - see PoiTickets.settle.
+        if (!PoiTickets.settle(PoiTickets.Kind.JOB, villager.world, pos, villager,
+                JobSite::get, ModConfig.jobs.searchRadius)) {
             clear(villager);
             if (Employment.shouldLoseJob(villager)) {
                 Employment.unassign(villager);
@@ -179,24 +172,6 @@ public final class JobSite {
         }
 
         return pos;
-    }
-
-    /** @return the loaded villager carrying this claim that stands nearest the block. */
-    private static EntityVillager nearestClaimant(EntityVillager villager, BlockPos pos) {
-        EntityVillager best = villager;
-        double bestDist = villager.getDistanceSqToCenter(pos);
-        AxisAlignedBB box = new AxisAlignedBB(pos).grow(ModConfig.jobs.searchRadius);
-        for (EntityVillager other : villager.world.getEntitiesWithinAABB(EntityVillager.class, box)) {
-            if (other == villager || other.isDead || !pos.equals(get(other))) {
-                continue;
-            }
-            double d = other.getDistanceSqToCenter(pos);
-            if (d < bestDist) {
-                best = other;
-                bestDist = d;
-            }
-        }
-        return best;
     }
 
     /** @return true if the villager is close enough to its workstation to be working at it. */

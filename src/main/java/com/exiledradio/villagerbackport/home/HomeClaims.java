@@ -3,6 +3,7 @@ package com.exiledradio.villagerbackport.home;
 import com.exiledradio.villagerbackport.ModConfig;
 import com.exiledradio.villagerbackport.job.ClaimReach;
 import com.exiledradio.villagerbackport.job.JobSite;
+import com.exiledradio.villagerbackport.job.PoiTickets;
 import com.exiledradio.villagerbackport.job.WorkPathing;
 import com.exiledradio.villagerbackport.job.WorkstationIndex;
 
@@ -109,8 +110,11 @@ public final class HomeClaims {
     public static BlockPos claimNearby(EntityVillager villager) {
         BlockPos best = freeBedFor(villager, false);
 
+        if (best != null && !HomeSite.set(villager, best)) {
+            best = null;
+        }
+
         if (best != null) {
-            HomeSite.set(villager, best);
             ClaimReach.reached(villager, ClaimReach.Claim.HOME);
             VillageDebug.say(villager, "bed: claimed one at "
                     + best.getX() + ", " + best.getY() + ", " + best.getZ());
@@ -133,6 +137,7 @@ public final class HomeClaims {
         final BlockPos origin = new BlockPos(villager);
 
         Set<BlockPos> taken = HomeSite.claimsNear(villager, radius);
+        BlockPos own = HomeSite.get(villager);
         List<BlockPos> candidates = new ArrayList<BlockPos>();
 
         int minChunkX = (origin.getX() - radius) >> 4;
@@ -149,7 +154,12 @@ public final class HomeClaims {
                         continue;
                     }
 
-                    if (!taken.contains(pos) && (!needHeadroom || hasHeadroom(world, pos))) {
+                    // Held by a villager out of sight - asleep across the village, past the radius,
+                    // or in a chunk that is not loaded - is still held: see PoiTickets. Its own bed
+                    // is not free either, which matters to a parent finding a bed for a baby.
+                    if (!taken.contains(pos) && !pos.equals(own)
+                            && PoiTickets.isFreeFor(PoiTickets.Kind.HOME, world, pos, villager)
+                            && (!needHeadroom || hasHeadroom(world, pos))) {
                         candidates.add(pos);
                     }
                 }

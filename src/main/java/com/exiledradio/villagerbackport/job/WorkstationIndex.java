@@ -381,6 +381,9 @@ public final class WorkstationIndex {
 
         if (bedHead != null) {
             apply(event.getWorld(), bedHead, false, true);
+            if (!event.isCanceled()) {
+                PoiTickets.releaseBlock(PoiTickets.Kind.HOME, event.getWorld(), bedHead);
+            }
         } else if (JobSiteRegistry.isWorkstation(broken.getBlock())) {
             apply(event.getWorld(), event.getPos(), false, false);
             JobSiteClaims.onWorkstationBroken(event.getWorld(), event.getPos());

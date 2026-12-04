@@ -2,6 +2,7 @@
 
 *   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
 *   Fixed: several villagers could take the same workstation. As in 1.14, each workstation now has one villager, kept through sleep, unloaded chunks and save and load. In existing worlds, a workstation already shared goes to the villager nearest it; the others look for a free one, and a villager you've never traded with loses its job until it finds one.
+*   Fixed: several villagers could claim the same bed, and at night all but the first stood beside it and went looking for another. As in 1.14, each bed now has one villager, kept through unloaded chunks and save and load. In existing worlds, a bed already shared goes to the villager nearest it, and the others find a free bed.
 *   Needs Backport Core 1.7.0 or later.
 
 # 2.8.2

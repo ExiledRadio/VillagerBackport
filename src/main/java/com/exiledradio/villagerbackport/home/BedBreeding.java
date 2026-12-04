@@ -78,7 +78,9 @@ public final class BedBreeding {
                         continue;
                     }
 
-                    if (!taken.contains(bed)) {
+                    if (!taken.contains(bed) && !bed.equals(HomeSite.get(villager))
+                            && com.exiledradio.villagerbackport.job.PoiTickets.isFreeFor(
+                                    com.exiledradio.villagerbackport.job.PoiTickets.Kind.HOME, world, bed, villager)) {
                         return true;
                     }
                 }
