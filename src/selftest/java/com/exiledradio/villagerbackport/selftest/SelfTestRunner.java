@@ -30,6 +30,7 @@ public final class SelfTestRunner {
             new SnowSelfTest(),
             new CutTreesSelfTest(),
             new JobPathSelfTest(),
+            new JobUniqueSelfTest(),
             new VillageJobsSelfTest(),
             new MechanicsSelfTest(),
             new Trades26SelfTest(),

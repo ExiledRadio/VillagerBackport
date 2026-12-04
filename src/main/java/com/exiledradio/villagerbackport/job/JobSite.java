@@ -20,18 +20,15 @@ import java.util.Set;
 /**
  * A villager's claim on a workstation.
  *
- * <h2>Claims without a registry</h2>
- * 1.14 tracks these in {@code PointOfInterestManager}, a per-chunk store with its own save format
- * and a ticket system so two villagers cannot take the same block. Rebuilding that is a great deal
- * of machinery for what it actually needs to answer: which block is mine, and is anyone else on it.
+ * <h2>Where claims are kept</h2>
+ * Each villager records its own claim in the data this mod already keeps on it, and
+ * {@link JobSiteTickets} - 1.14's job-site tickets - decides who is allowed one: a workstation has
+ * at most one holder per dimension, saved with the world.
  *
- * <p>So each villager records its own claim in the data this mod already keeps on it, and a block is
- * taken if any villager nearby has recorded it. Answering by looking at the villagers means there is
- * nothing to keep in sync - no registry to leak entries when a villager dies, no save data to
- * migrate, and a claim cannot outlive its owner because it <em>is</em> its owner.
- *
- * <p>The cost is that checking is a search over nearby villagers rather than a map lookup. That
- * search only runs when a villager is actually looking for work, which is rare.
+ * <p>Claims used to be kept on the villagers alone, with a block counted as taken if a villager near
+ * the one searching had recorded it. That missed every owner that was asleep or wandering beyond the
+ * search radius, or sitting in a chunk that was not loaded, and nothing ever noticed two villagers on
+ * one block afterwards - which is how villagers came to share workstations.
  */
 public final class JobSite {
 
@@ -93,14 +90,31 @@ public final class JobSite {
         return new BlockPos(tag.getInteger(SITE_X), tag.getInteger(SITE_Y), tag.getInteger(SITE_Z));
     }
 
-    public static void set(EntityVillager villager, BlockPos pos) {
+    /**
+     * Claims the workstation, if nobody else holds it.
+     *
+     * @return true if the villager now holds it
+     */
+    public static boolean set(EntityVillager villager, BlockPos pos) {
+        BlockPos old = get(villager);
+        if (!JobSiteTickets.take(villager.world, pos, villager)) {
+            return false;
+        }
+        if (old != null && !old.equals(pos)) {
+            JobSiteTickets.release(villager.world, old, villager);
+        }
         NBTTagCompound tag = root(villager);
         tag.setInteger(SITE_X, pos.getX());
         tag.setInteger(SITE_Y, pos.getY());
         tag.setInteger(SITE_Z, pos.getZ());
+        return true;
     }
 
     public static void clear(EntityVillager villager) {
+        BlockPos old = get(villager);
+        if (old != null) {
+            JobSiteTickets.release(villager.world, old, villager);
+        }
         NBTTagCompound tag = root(villager);
         tag.removeTag(PROVISIONAL_SINCE);
         tag.removeTag(SITE_X);
@@ -125,6 +139,30 @@ public final class JobSite {
             return null;
         }
 
+        // One holder per workstation. A claim the register gives to somebody else is not this
+        // villager's - an old save with two villagers on one block, or one made before the register
+        // knew of the other - and goes, under the same rule as a broken workstation: a villager never
+        // traded with loses the job too, one that has been keeps it and looks for another block.
+        //
+        // A claim the register has never heard of comes from a save made before it existed. If more
+        // than one villager carries it, the one nearest the workstation is given it, not whichever
+        // happened to be asked first.
+        if (JobSiteTickets.holder(villager.world, pos) == null) {
+            EntityVillager nearest = nearestClaimant(villager, pos);
+            if (nearest != villager) {
+                JobSiteTickets.take(villager.world, pos, nearest);
+            }
+        }
+        if (!JobSiteTickets.take(villager.world, pos, villager)) {
+            clear(villager);
+            if (Employment.shouldLoseJob(villager)) {
+                Employment.unassign(villager);
+            }
+            com.exiledradio.villagerbackport.home.VillageDebug.say(villager,
+                    "work: gave up a workstation another villager holds");
+            return null;
+        }
+
         if (!villager.world.isBlockLoaded(pos)) {
             return pos;
         }
@@ -141,6 +179,24 @@ public final class JobSite {
         }
 
         return pos;
+    }
+
+    /** @return the loaded villager carrying this claim that stands nearest the block. */
+    private static EntityVillager nearestClaimant(EntityVillager villager, BlockPos pos) {
+        EntityVillager best = villager;
+        double bestDist = villager.getDistanceSqToCenter(pos);
+        AxisAlignedBB box = new AxisAlignedBB(pos).grow(ModConfig.jobs.searchRadius);
+        for (EntityVillager other : villager.world.getEntitiesWithinAABB(EntityVillager.class, box)) {
+            if (other == villager || other.isDead || !pos.equals(get(other))) {
+                continue;
+            }
+            double d = other.getDistanceSqToCenter(pos);
+            if (d < bestDist) {
+                best = other;
+                bestDist = d;
+            }
+        }
+        return best;
     }
 
     /** @return true if the villager is close enough to its workstation to be working at it. */
@@ -280,6 +336,6 @@ public final class JobSite {
             }
         }
 
-        return false;
+        return !JobSiteTickets.isFreeFor(villager.world, pos, villager);
     }
 }

@@ -256,6 +256,8 @@ public final class JobSiteClaims {
             return;
         }
 
+        JobSiteTickets.releaseBlock(world, pos);
+
         for (EntityVillager villager : villagersNear(world, pos)) {
             if (!pos.equals(JobSite.get(villager))) {
                 continue;
@@ -410,7 +412,10 @@ public final class JobSiteClaims {
                         continue;
                     }
 
-                    if (taken.contains(pos) || UnreachableSites.recentlyFailed(villager, pos, now)) {
+                    // Held by a villager out of sight - asleep across the village, past the radius,
+                    // or in a chunk that is not loaded - is still held: see JobSiteTickets.
+                    if (taken.contains(pos) || !JobSiteTickets.isFreeFor(world, pos, villager)
+                            || UnreachableSites.recentlyFailed(villager, pos, now)) {
                         continue;
                     }
 
@@ -421,8 +426,11 @@ public final class JobSiteClaims {
 
         BlockPos best = chooseReachable(villager, origin, candidates, now);
 
+        if (best != null && !JobSite.set(villager, best)) {
+            best = null;
+        }
+
         if (best != null) {
-            JobSite.set(villager, best);
             if (unemployed) {
                 JobSite.markProvisional(villager);
             }
