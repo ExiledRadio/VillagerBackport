@@ -7,7 +7,6 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IWorldEventListener;
 import net.minecraft.world.World;
@@ -15,13 +14,14 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.MapStorage;
 import net.minecraft.world.storage.WorldSavedData;
 import net.minecraft.block.state.IBlockState;
+import net.minecraftforge.event.entity.EntityTravelToDimensionEvent;
 import net.minecraftforge.event.world.WorldEvent;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 import javax.annotation.Nullable;
 import java.util.EnumMap;
 import java.util.HashMap;
-import java.util.function.Function;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.UUID;
@@ -41,7 +41,8 @@ import java.util.UUID;
  * bed, keyed on its head) each have at most one holder, by UUID, saved with the world. A villager may
  * only claim a block nobody holds, and a villager carrying a claim the register gives to someone else
  * loses it - which is how old saves that already have two villagers on one block sort themselves out:
- * the villager nearest it keeps it.
+ * the first of them to be asked keeps it, and the others look for another without losing anything
+ * else for it.
  *
  * <p>The villager still records its own claim as before; this only decides who is allowed one.
  */
@@ -65,25 +66,44 @@ public final class PoiTickets extends WorldSavedData {
     private static final String NAME = "villagerbackport_jobsites";
 
     /**
-     * How long a holder can go unseen, while somebody wants its block, before the block is freed.
+     * How long a holder may be missing <em>while its block's surroundings are loaded</em> before the
+     * block is freed: three game days.
      *
-     * <p>A holder that is merely in an unloaded chunk keeps its block - that is the point of the
-     * register - but one removed by something that never told anyone (a mod deleting entities, an
-     * edited save) would otherwise hold it forever. A full game day of being asked about it and never
-     * once being loaded is long past anything a living villager does.
+     * <h2>The rule</h2>
+     * As in 1.14, a holder that is merely unloaded keeps its block, however long it stays unloaded -
+     * time with the block's own area unloaded never counts. The clock only runs while the area around
+     * the block ({@link #ABSENT_AREA} blocks) is loaded and the holder is not loaded anywhere in the
+     * dimension, which is what a villager that no longer exists looks like: its village is right there
+     * and it is not in it. Seeing the holder again, anywhere in the dimension, wipes the clock.
+     *
+     * <p>Deaths, profession changes, broken blocks and dimension changes free a block at once; this is
+     * only for owners removed by something that never told anyone (a mod deleting entities, an edited
+     * or trimmed save), which would otherwise hold their block forever. Three days of a loaded village
+     * without its villager is far past anything a living one does.
      */
-    private static final long MISSING_TICKS = 24000L;
+    private static final long ABSENT_LIMIT = 72000L;
+
+    /** How far around the block must be loaded for an absent holder's clock to run. */
+    private static final int ABSENT_AREA = 32;
+
+    /**
+     * The most one check adds to a holder's absence. Checks come at least every autosave (900 ticks);
+     * a longer gap means nobody was looking - the area was very likely unloaded - so it is not counted.
+     */
+    private static final long ABSENT_STEP = 1200L;
 
     private final Map<Kind, Map<BlockPos, UUID>> holders = new EnumMap<Kind, Map<BlockPos, UUID>>(Kind.class);
 
-    /** When each absent holder was first found missing. Not saved: a restart starts the clock again. */
-    private final Map<Kind, Map<BlockPos, Long>> missingSince = new EnumMap<Kind, Map<BlockPos, Long>>(Kind.class);
+    /** Loaded-area ticks each absent holder has been missing, by holder. Saved. */
+    private final Map<UUID, Long> absentTicks = new HashMap<UUID, Long>();
+
+    /** When each absent holder was last checked, or none if that check did not count. Not saved. */
+    private final Map<UUID, Long> lastChecked = new HashMap<UUID, Long>();
 
     public PoiTickets(String name) {
         super(name);
         for (Kind kind : Kind.values()) {
             this.holders.put(kind, new HashMap<BlockPos, UUID>());
-            this.missingSince.put(kind, new HashMap<BlockPos, Long>());
         }
     }
 
@@ -127,14 +147,21 @@ public final class PoiTickets extends WorldSavedData {
         }
         if (data.isStale(kind, world, pos, holder)) {
             data.holders.get(kind).remove(pos);
-            data.missingSince.get(kind).remove(pos);
+            data.forgetIfHoldingNothing(holder);
             data.markDirty();
             return true;
         }
         return false;
     }
 
-    /** Takes the block for this villager if it may; @return true if it now holds it. */
+    /**
+     * Takes the block for this villager if it may; @return true if it now holds it.
+     *
+     * <p>This is also how a claim from a save made before the register existed is settled: the first
+     * villager carrying it to be asked gets the ticket. Whoever else carries it learns it lost only
+     * from partial information - the others may have been unloaded - so callers treat that loss
+     * gently; see {@link JobSite#validated} and {@code HomeSite.validated}.
+     */
     public static boolean take(Kind kind, World world, BlockPos pos, EntityVillager villager) {
         PoiTickets data = of(world);
         if (data == null) {
@@ -148,42 +175,8 @@ public final class PoiTickets extends WorldSavedData {
             data.holders.get(kind).put(key, villager.getUniqueID());
             data.markDirty();
         }
-        data.missingSince.get(kind).remove(key);
+        data.seen(villager.getUniqueID());
         return true;
-    }
-
-    /**
-     * Takes the block for this villager, settling a claim made before the register existed.
-     *
-     * <p>A claim the register has never heard of comes from a save made before it existed. If more than
-     * one loaded villager carries it, the one nearest the block is given it, not whichever happened to
-     * be asked first.
-     *
-     * @param claimOf reads the claim of this kind a villager carries
-     * @param radius how far around the block to look for other villagers carrying it
-     * @return true if this villager holds the block
-     */
-    public static boolean settle(Kind kind, World world, BlockPos pos, EntityVillager villager,
-                                 Function<EntityVillager, BlockPos> claimOf, double radius) {
-        if (holder(kind, world, pos) == null) {
-            EntityVillager best = villager;
-            double bestDist = villager.getDistanceSqToCenter(pos);
-            AxisAlignedBB box = new AxisAlignedBB(pos).grow(radius);
-            for (EntityVillager other : world.getEntitiesWithinAABB(EntityVillager.class, box)) {
-                if (other == villager || other.isDead || !pos.equals(claimOf.apply(other))) {
-                    continue;
-                }
-                double d = other.getDistanceSqToCenter(pos);
-                if (d < bestDist) {
-                    best = other;
-                    bestDist = d;
-                }
-            }
-            if (best != villager) {
-                take(kind, world, pos, best);
-            }
-        }
-        return take(kind, world, pos, villager);
     }
 
     /** Gives the block up, if this villager is the one holding it. */
@@ -191,7 +184,7 @@ public final class PoiTickets extends WorldSavedData {
         PoiTickets data = of(world);
         if (data != null && villager.getUniqueID().equals(data.holders.get(kind).get(pos))) {
             data.holders.get(kind).remove(pos);
-            data.missingSince.get(kind).remove(pos);
+            data.forgetIfHoldingNothing(villager.getUniqueID());
             data.markDirty();
         }
     }
@@ -199,9 +192,12 @@ public final class PoiTickets extends WorldSavedData {
     /** The block itself is gone. */
     public static void releaseBlock(Kind kind, World world, BlockPos pos) {
         PoiTickets data = of(world);
-        if (data != null && data.holders.get(kind).remove(pos) != null) {
-            data.missingSince.get(kind).remove(pos);
-            data.markDirty();
+        if (data != null) {
+            UUID holder = data.holders.get(kind).remove(pos);
+            if (holder != null) {
+                data.forgetIfHoldingNothing(holder);
+                data.markDirty();
+            }
         }
     }
 
@@ -214,14 +210,16 @@ public final class PoiTickets extends WorldSavedData {
         boolean changed = false;
         for (Kind kind : Kind.values()) {
             for (Iterator<Map.Entry<BlockPos, UUID>> it = data.holders.get(kind).entrySet().iterator(); it.hasNext(); ) {
-                Map.Entry<BlockPos, UUID> e = it.next();
-                if (e.getValue().equals(owner)) {
-                    data.missingSince.get(kind).remove(e.getKey());
+                if (it.next().getValue().equals(owner)) {
                     it.remove();
                     changed = true;
                 }
             }
         }
+        if (data.absentTicks.remove(owner) != null) {
+            changed = true;
+        }
+        data.lastChecked.remove(owner);
         if (changed) {
             data.markDirty();
         }
@@ -233,27 +231,101 @@ public final class PoiTickets extends WorldSavedData {
                 : com.exiledradio.villagerbackport.home.HomeSite.get(villager);
     }
 
+    /** @return true if the block at a loaded position is still the kind this ticket is for. */
+    private static boolean isRightBlock(Kind kind, World world, BlockPos pos) {
+        IBlockState state = world.getBlockState(pos);
+        return kind == Kind.JOB ? JobSiteRegistry.isWorkstation(state.getBlock())
+                : com.exiledradio.villagerbackport.home.HomeSite.isBed(state);
+    }
+
+    /** The holder is loaded: its absence clock, if it had one, starts over. */
+    private void seen(UUID holder) {
+        this.lastChecked.remove(holder);
+        if (this.absentTicks.remove(holder) != null) {
+            markDirty();
+        }
+    }
+
+    private void forgetIfHoldingNothing(UUID holder) {
+        for (Map<BlockPos, UUID> map : this.holders.values()) {
+            if (map.containsValue(holder)) {
+                return;
+            }
+        }
+        this.absentTicks.remove(holder);
+        this.lastChecked.remove(holder);
+    }
+
     /**
      * @return true if the holder on record no longer stands behind the ticket: loaded but dead, loaded
-     * but claiming something else, or missing for a day while the block was wanted.
+     * but claiming something else, or missing from a loaded village for {@link #ABSENT_LIMIT} ticks.
+     * A holder that is only unloaded is never stale.
      */
     private boolean isStale(Kind kind, World world, BlockPos pos, UUID holder) {
-        Map<BlockPos, Long> missing = this.missingSince.get(kind);
         Entity entity = world instanceof WorldServer ? ((WorldServer) world).getEntityFromUuid(holder) : null;
         if (entity != null) {
-            missing.remove(pos);
+            seen(holder);
             if (!(entity instanceof EntityVillager) || entity.isDead) {
                 return true;
             }
             return !pos.equals(claimOf(kind, (EntityVillager) entity));
         }
-        long now = world.getTotalWorldTime();
-        Long since = missing.get(pos);
-        if (since == null || since > now) {
-            missing.put(pos.toImmutable(), now);
+        if (!world.isAreaLoaded(pos, ABSENT_AREA, false)) {
+            // Out of sight, as an unloaded owner is too: the clock does not run, and the next check
+            // after the area loads again starts a fresh step rather than counting the gap.
+            this.lastChecked.remove(holder);
             return false;
         }
-        return now - since > MISSING_TICKS;
+        long now = world.getTotalWorldTime();
+        Long last = this.lastChecked.put(holder, now);
+        Long absent = this.absentTicks.get(holder);
+        long total = absent == null ? 0L : absent;
+        if (last != null && now > last) {
+            total += Math.min(now - last, ABSENT_STEP);
+            this.absentTicks.put(holder, total);
+            markDirty();
+        }
+        return total > ABSENT_LIMIT;
+    }
+
+    /**
+     * Drops tickets nothing stands behind any more, on each world save: a loaded block that is no
+     * longer a workstation or a bed (broken while this mod was not watching - another mod, a trimmed
+     * or edited chunk), a loaded holder that is dead or claims something else, and a holder missing
+     * from its loaded village for {@link #ABSENT_LIMIT} ticks. Unloaded blocks and unloaded holders
+     * are left alone. Running this every save is also what keeps an absent holder's clock moving when
+     * nobody happens to want its block.
+     */
+    private void sweep(World world) {
+        boolean changed = false;
+        for (Kind kind : Kind.values()) {
+            for (Iterator<Map.Entry<BlockPos, UUID>> it = this.holders.get(kind).entrySet().iterator(); it.hasNext(); ) {
+                Map.Entry<BlockPos, UUID> e = it.next();
+                BlockPos pos = e.getKey();
+                if (!world.isBlockLoaded(pos, false)) {
+                    continue;
+                }
+                if (!isRightBlock(kind, world, pos) || isStale(kind, world, pos, e.getValue())) {
+                    it.remove();
+                    changed = true;
+                }
+            }
+        }
+        for (Iterator<UUID> it = this.absentTicks.keySet().iterator(); it.hasNext(); ) {
+            UUID holder = it.next();
+            boolean holds = false;
+            for (Map<BlockPos, UUID> map : this.holders.values()) {
+                holds |= map.containsValue(holder);
+            }
+            if (!holds) {
+                it.remove();
+                this.lastChecked.remove(holder);
+                changed = true;
+            }
+        }
+        if (changed) {
+            markDirty();
+        }
     }
 
     @Override
@@ -268,6 +340,13 @@ public final class PoiTickets extends WorldSavedData {
                         new UUID(t.getLong("M"), t.getLong("L")));
             }
         }
+        this.absentTicks.clear();
+        this.lastChecked.clear();
+        NBTTagList absent = nbt.getTagList("Absent", 10);
+        for (int i = 0; i < absent.tagCount(); i++) {
+            NBTTagCompound t = absent.getCompoundTagAt(i);
+            this.absentTicks.put(new UUID(t.getLong("M"), t.getLong("L")), t.getLong("T"));
+        }
     }
 
     @Override
@@ -275,6 +354,15 @@ public final class PoiTickets extends WorldSavedData {
         for (Kind kind : Kind.values()) {
             nbt.setTag(kind.tag, write(this.holders.get(kind)));
         }
+        NBTTagList absent = new NBTTagList();
+        for (Map.Entry<UUID, Long> e : this.absentTicks.entrySet()) {
+            NBTTagCompound t = new NBTTagCompound();
+            t.setLong("M", e.getKey().getMostSignificantBits());
+            t.setLong("L", e.getKey().getLeastSignificantBits());
+            t.setLong("T", e.getValue());
+            absent.appendTag(t);
+        }
+        nbt.setTag("Absent", absent);
         return nbt;
     }
 
@@ -305,14 +393,21 @@ public final class PoiTickets extends WorldSavedData {
         world.getPerWorldStorage().setData(NAME, fresh);
     }
 
+    /** @return a copy of who holds what, straight from the register, for checking a save and load. */
+    public static Map<BlockPos, UUID> holdersForTest(Kind kind, World world) {
+        PoiTickets data = of(world);
+        return data == null ? new HashMap<BlockPos, UUID>() : new HashMap<BlockPos, UUID>(data.holders.get(kind));
+    }
+
     /** Empties the register, as a save from before it existed has none. */
     public static void forgetForTest(World world) {
         PoiTickets data = of(world);
         if (data != null) {
             for (Kind kind : Kind.values()) {
                 data.holders.get(kind).clear();
-                data.missingSince.get(kind).clear();
             }
+            data.absentTicks.clear();
+            data.lastChecked.clear();
             data.markDirty();
         }
     }
@@ -328,11 +423,40 @@ public final class PoiTickets extends WorldSavedData {
                 event.getWorld().addEventListener(new Listener(event.getWorld()));
             }
         }
+
+        @SubscribeEvent
+        public void onWorldSave(WorldEvent.Save event) {
+            PoiTickets data = event.getWorld().isRemote ? null : of(event.getWorld());
+            if (data != null) {
+                data.sweep(event.getWorld());
+            }
+        }
+
+        /**
+         * A villager leaving for another dimension gives up its workstation and its bed here, in the
+         * dimension it is leaving: the blocks are not where it is going. Its claims are cleared before
+         * the copy that arrives on the other side is made, so that copy never looks its old positions
+         * up in the new dimension's register. Not run if another mod cancels the trip.
+         */
+        @SubscribeEvent(priority = EventPriority.LOWEST)
+        public void onTravel(EntityTravelToDimensionEvent event) {
+            if (!(event.getEntity() instanceof EntityVillager) || event.getEntity().world.isRemote) {
+                return;
+            }
+            EntityVillager villager = (EntityVillager) event.getEntity();
+            if (com.exiledradio.villagerbackport.home.HomeSite.isSleeping(villager)) {
+                com.exiledradio.villagerbackport.home.HomeSite.setSleeping(villager, false);
+                villager.setNoGravity(false);
+            }
+            JobSite.clear(villager);
+            com.exiledradio.villagerbackport.home.HomeSite.clear(villager);
+        }
     }
 
     /**
      * A villager removed dead - killed, turned into a zombie villager, gone to another
-     * dimension - gives up its workstation and its bed. Unloading with its chunk is not leaving: it keeps it.
+     * dimension - gives up its workstation and its bed. Unloading with its chunk is not leaving: it
+     * keeps them, however long it stays unloaded.
      */
     private static final class Listener implements IWorldEventListener {
 
@@ -342,8 +466,15 @@ public final class PoiTickets extends WorldSavedData {
             this.world = world;
         }
 
+        /** A holder loaded anywhere in the dimension is not missing, wherever its blocks are. */
         @Override
         public void onEntityAdded(Entity entity) {
+            if (entity instanceof EntityVillager) {
+                PoiTickets data = of(this.world);
+                if (data != null) {
+                    data.seen(entity.getUniqueID());
+                }
+            }
         }
 
         @Override

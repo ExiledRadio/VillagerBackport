@@ -25,8 +25,7 @@ import java.util.Set;
  * <h2>The same shape as a job site, for the same reasons</h2>
  * 1.14 tracks a home the way it tracks a workplace - a point of interest with a ticket, held in the
  * villager's brain as {@code MemoryModuleType.HOME}. This mirrors {@link JobSite}: the claim lives
- * on the villager, and a bed is taken if a villager nearby says it has taken it. No registry, no
- * save format of its own, and a claim cannot outlive its owner because it is part of its owner.
+ * on the villager, and {@link PoiTickets} decides who may hold each bed, one villager per bed.
  *
  * <p>What a home is for is worth saying plainly, because sleeping reads as decoration and is not.
  * From 1.14 a villager only counts towards an iron golem if it has slept within the last day, so a
@@ -38,6 +37,9 @@ public final class HomeSite {
     private static final String BED_X = "HomeX";
     private static final String BED_Y = "HomeY";
     private static final String BED_Z = "HomeZ";
+
+    /** The dimension the bed was claimed in; a claim without it predates the register. */
+    private static final String BED_DIM = "HomeDim";
 
     /** Whether the villager is in bed now, and when it last got out of one. */
     private static final String SLEEPING = "Sleeping";
@@ -83,6 +85,7 @@ public final class HomeSite {
         tag.setInteger(BED_X, pos.getX());
         tag.setInteger(BED_Y, pos.getY());
         tag.setInteger(BED_Z, pos.getZ());
+        tag.setInteger(BED_DIM, villager.world.provider.getDimension());
         return true;
     }
 
@@ -95,6 +98,7 @@ public final class HomeSite {
         tag.removeTag(BED_X);
         tag.removeTag(BED_Y);
         tag.removeTag(BED_Z);
+        tag.removeTag(BED_DIM);
         tag.removeTag(SLEEPING);
     }
 
@@ -111,15 +115,35 @@ public final class HomeSite {
             return null;
         }
 
-        // One villager per bed. A claim the register gives to somebody else - two villagers on one bed
-        // in a save from before the register, or one made while the other owner was out of sight -
-        // is not this villager's, and it looks for a free bed instead. An old save's shared bed goes
-        // to the villager nearest it; see PoiTickets.settle.
-        if (!PoiTickets.settle(PoiTickets.Kind.HOME, villager.world, pos, villager,
-                HomeSite::get, ModConfig.homes.searchRadius)) {
+        // A bed claimed in another dimension - a villager that arrived some way the travel event did
+        // not see - is not here. Dropped without asking this dimension's register.
+        NBTTagCompound tag = root(villager);
+        int dimension = villager.world.provider.getDimension();
+        if (tag.hasKey(BED_DIM, TAG_ANY_NUMBER) && tag.getInteger(BED_DIM) != dimension) {
+            if (isSleeping(villager)) {
+                setSleeping(villager, false);
+                villager.setNoGravity(false);
+            }
+            tag.removeTag(BED_X);
+            tag.removeTag(BED_Y);
+            tag.removeTag(BED_Z);
+            tag.removeTag(BED_DIM);
+            tag.removeTag(SLEEPING);
+            return null;
+        }
+
+        // One villager per bed. A claim the register gives to somebody else is not this villager's,
+        // and it looks for a free bed instead. A claim with no dimension on it is from a save made
+        // before the register, where two villagers may share a bed: the first asked gets the ticket,
+        // since the other may be unloaded, and the other simply finds another bed.
+        boolean legacy = !tag.hasKey(BED_DIM, TAG_ANY_NUMBER);
+        if (!PoiTickets.take(PoiTickets.Kind.HOME, villager.world, pos, villager)) {
             evict(villager, pos);
             VillageDebug.say(villager, "bed: gave up a bed another villager holds");
             return null;
+        }
+        if (legacy) {
+            tag.setInteger(BED_DIM, dimension);
         }
 
         if (!villager.world.isBlockLoaded(pos)) {

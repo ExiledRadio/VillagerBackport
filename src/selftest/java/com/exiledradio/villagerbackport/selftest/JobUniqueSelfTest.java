@@ -4,6 +4,7 @@ import com.exiledradio.villagerbackport.VillagerBackport;
 import com.exiledradio.villagerbackport.data.VillagerTradeData;
 import com.exiledradio.villagerbackport.job.Employment;
 import com.exiledradio.villagerbackport.job.JobSite;
+import com.exiledradio.villagerbackport.job.PoiTickets;
 import com.exiledradio.villagerbackport.job.WorkstationIndex;
 
 import net.minecraft.block.Block;
@@ -29,6 +30,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * One villager per workstation, as 1.14's job-site POIs allow (one ticket each).
@@ -107,7 +109,7 @@ public final class JobUniqueSelfTest implements SelfTest {
         // far: an owner 70 blocks away and asleep (not ticked)
         EntityVillager far = ownerOf(this.sites.get(0));
         int farMax = 1;
-        if (far != null) {
+        if (c.ok(far != null, "far: a workstation owner to send away")) {
             far.setPositionAndUpdate(far.posX + 70, far.posY, far.posZ);
             this.ticked.remove(far);
             farMax = run("far", 600);
@@ -120,7 +122,7 @@ public final class JobUniqueSelfTest implements SelfTest {
         // unload: an owner's chunk unloads, then loads again
         EntityVillager gone = ownerOf(this.sites.get(1));
         int unloadMax = 1;
-        if (gone != null) {
+        if (c.ok(gone != null, "unload: a workstation owner to unload")) {
             NBTTagCompound saved = unload(gone);
             unloadMax = run("unload", 600);
             this.unloaded.remove(saved);
@@ -131,6 +133,7 @@ public final class JobUniqueSelfTest implements SelfTest {
 
         // reload: every villager saved and loaded, and the registry with it
         Map<BlockPos, Integer> before = holders();
+        Map<BlockPos, UUID> ticketsBefore = PoiTickets.holdersForTest(PoiTickets.Kind.JOB, this.world);
         List<NBTTagCompound> all = new ArrayList<NBTTagCompound>();
         for (EntityVillager v : new ArrayList<EntityVillager>(this.ticked)) {
             all.add(unload(v));
@@ -148,6 +151,10 @@ public final class JobUniqueSelfTest implements SelfTest {
             }
         }
         c.eq(before, holders(), "reload: the same claims after a save and load");
+        c.eq(4, ticketsBefore.size(), "reload: the register held all four workstations before the save");
+        c.eq(ticketsBefore, PoiTickets.holdersForTest(PoiTickets.Kind.JOB, this.world),
+                "reload: the register holds the same tickets after a save and load");
+        c.ok(ticketsMatchClaims(ticketsBefore), "reload: every ticket's holder is the villager carrying that claim");
         int reloadMax = run("reload", 600);
         c.eq(0, Math.max(0, reloadMax - 1), "reload: villagers over one on a workstation after a save and load");
 
@@ -163,38 +170,42 @@ public final class JobUniqueSelfTest implements SelfTest {
         }
         int legacyStart = 0;
         int legacyEnd = 0;
-        if (keeper != null && intruder != null) {
+        EntityVillager loser = null;
+        if (c.ok(keeper != null && intruder != null, "legacy: an owner and a villager without a workstation to share it")) {
             // Written straight into the villager's data, as an old save has it: the register would
-            // refuse the claim otherwise. The intruder has traded, so whichever loses keeps its job.
+            // refuse the claim otherwise. Neither has traded, so the loser would lose its job if a
+            // shared old-save claim still cost it one.
             Employment.assign(intruder, "fletcher", false);
-            VillagerTradeData.setXp(intruder, 10);
-            VillagerTradeData.setXp(keeper, 10);
             NBTTagCompound root = VillagerTradeData.root(intruder);
             root.setInteger("JobSiteX", shared.getX());
             root.setInteger("JobSiteY", shared.getY());
             root.setInteger("JobSiteZ", shared.getZ());
+            // A save from before the register: neither claim carries its dimension.
+            root.removeTag("JobSiteDim");
+            VillagerTradeData.root(keeper).removeTag("JobSiteDim");
             forgetRegistry();
             legacyStart = holders().get(shared);
             run("legacy", 300);
             Integer end = holders().get(shared);
             legacyEnd = end == null ? 0 : end;
             EntityVillager winner = ownerOf(shared);
-            EntityVillager loser = winner == keeper ? intruder : keeper;
+            loser = winner == keeper ? intruder : keeper;
             VillagerBackport.LOGGER.info("SELFTEST jobunique legacy: kept by the {} (keeper {} blocks from it, intruder {})", winner == keeper ? "first holder" : "intruder",
                     String.format("%.1f", Math.sqrt(keeper.getDistanceSqToCenter(shared))), String.format("%.1f", Math.sqrt(intruder.getDistanceSqToCenter(shared))));
-            c.ok(!Employment.isUnemployed(loser), "legacy: the villager that lost the workstation, having traded, keeps its job");
+            c.ok(!Employment.isUnemployed(loser), "legacy: the villager that lost the old save's shared workstation keeps its job");
         }
         VillagerBackport.LOGGER.info("SELFTEST jobunique legacy: {} holders at the start, {} after 300 ticks", legacyStart, legacyEnd);
         c.eq(2, legacyStart, "legacy: the old save starts with two on one workstation");
         c.eq(1, legacyEnd, "legacy: an old save's shared workstation ends with one holder");
         int legacyMax = run("legacy-after", 300);
         c.eq(0, Math.max(0, legacyMax - 1), "legacy: no workstation shared afterwards");
+        c.ok(loser != null && !Employment.isUnemployed(loser), "legacy: the loser still has its job afterwards");
 
         // death: the owner dies and someone else takes it
         BlockPos freed = this.sites.get(3);
         EntityVillager dying = ownerOf(freed);
         boolean retaken = false;
-        if (dying != null) {
+        if (c.ok(dying != null, "death: a workstation owner to die")) {
             dying.onDeath(DamageSource.GENERIC);
             dying.setDead();
             this.ticked.remove(dying);
@@ -253,6 +264,17 @@ public final class JobUniqueSelfTest implements SelfTest {
             }
         }
         return out;
+    }
+
+    /** @return true if each ticket's holder is a ticked villager whose own claim is that block. */
+    private boolean ticketsMatchClaims(Map<BlockPos, UUID> tickets) {
+        for (Map.Entry<BlockPos, UUID> e : tickets.entrySet()) {
+            EntityVillager owner = ownerOf(e.getKey());
+            if (owner == null || !owner.getUniqueID().equals(e.getValue())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     private static void add(Map<BlockPos, Integer> out, BlockPos pos) {

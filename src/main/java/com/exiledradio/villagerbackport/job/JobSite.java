@@ -37,6 +37,18 @@ public final class JobSite {
     private static final String SITE_Y = "JobSiteY";
     private static final String SITE_Z = "JobSiteZ";
 
+    /**
+     * The dimension the claim was made in. Written by every claim made through the register, so a
+     * claim without it comes from a save made before the register existed - see {@link #validated}.
+     */
+    private static final String SITE_DIM = "JobSiteDim";
+
+    /**
+     * Set on a villager that gave up an old save's shared workstation: it keeps its profession until
+     * it claims another, however long that takes, rather than paying for a conflict it never caused.
+     */
+    private static final String KEEP_JOB = "KeepsJobFromSharedSite";
+
     /** When the claim was staked, and whether the villager ever actually got there. */
 
     private static final int TAG_ANY_NUMBER = 99;
@@ -107,6 +119,8 @@ public final class JobSite {
         tag.setInteger(SITE_X, pos.getX());
         tag.setInteger(SITE_Y, pos.getY());
         tag.setInteger(SITE_Z, pos.getZ());
+        tag.setInteger(SITE_DIM, villager.world.provider.getDimension());
+        tag.removeTag(KEEP_JOB);
         return true;
     }
 
@@ -115,11 +129,25 @@ public final class JobSite {
         if (old != null) {
             JobSiteTickets.release(villager.world, old, villager);
         }
+        forget(villager);
+    }
+
+    /** Drops the claim from the villager alone, leaving every register as it is. */
+    private static void forget(EntityVillager villager) {
         NBTTagCompound tag = root(villager);
         tag.removeTag(PROVISIONAL_SINCE);
         tag.removeTag(SITE_X);
         tag.removeTag(SITE_Y);
         tag.removeTag(SITE_Z);
+        tag.removeTag(SITE_DIM);
+    }
+
+    /**
+     * @return true if the villager gave up an old save's shared workstation and has not claimed
+     * another since; it does not lose its profession meanwhile.
+     */
+    static boolean keepsJobFromSharedSite(EntityVillager villager) {
+        return root(villager).getBoolean(KEEP_JOB);
     }
 
     /**
@@ -139,21 +167,38 @@ public final class JobSite {
             return null;
         }
 
+        // A claim made in another dimension - a villager that arrived some way the travel event did
+        // not see - is not on any block here. Dropped without asking this dimension's register, which
+        // knows nothing of it; the old dimension's ticket goes when its holder is found missing.
+        NBTTagCompound tag = root(villager);
+        int dimension = villager.world.provider.getDimension();
+        if (tag.hasKey(SITE_DIM, TAG_ANY_NUMBER) && tag.getInteger(SITE_DIM) != dimension) {
+            forget(villager);
+            return null;
+        }
+
         // One holder per workstation. A claim the register gives to somebody else is not this
-        // villager's - an old save with two villagers on one block, or one made before the register
-        // knew of the other - and goes, under the same rule as a broken workstation: a villager never
-        // traded with loses the job too, one that has been keeps it and looks for another block.
-        // A claim the register has never heard of, from an old save, goes to the nearest villager
-        // carrying it - see PoiTickets.settle.
-        if (!PoiTickets.settle(PoiTickets.Kind.JOB, villager.world, pos, villager,
-                JobSite::get, ModConfig.jobs.searchRadius)) {
+        // villager's and goes. Normally that is the same rule as a broken workstation: a villager
+        // never traded with loses the job too, one that has been keeps it and looks for another.
+        //
+        // A claim with no dimension on it is from a save made before the register existed, where
+        // several villagers may share one block. The first of them asked gets the ticket - the others
+        // may well be unloaded, so nothing better can be decided - and losing it that way costs the
+        // others nothing but the block: they keep their profession until they claim another.
+        boolean legacy = !tag.hasKey(SITE_DIM, TAG_ANY_NUMBER);
+        if (!JobSiteTickets.take(villager.world, pos, villager)) {
             clear(villager);
-            if (Employment.shouldLoseJob(villager)) {
+            if (legacy) {
+                tag.setBoolean(KEEP_JOB, true);
+            } else if (Employment.shouldLoseJob(villager)) {
                 Employment.unassign(villager);
             }
             com.exiledradio.villagerbackport.home.VillageDebug.say(villager,
                     "work: gave up a workstation another villager holds");
             return null;
+        }
+        if (legacy) {
+            tag.setInteger(SITE_DIM, dimension);
         }
 
         if (!villager.world.isBlockLoaded(pos)) {

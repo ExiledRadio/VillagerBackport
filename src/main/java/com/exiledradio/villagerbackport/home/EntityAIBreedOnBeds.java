@@ -178,7 +178,10 @@ public final class EntityAIBreedOnBeds extends EntityAIBase {
         }
         child.setLocationAndAngles(this.villager.posX, this.villager.posY, this.villager.posZ, 0.0F, 0.0F);
 
-        this.world.spawnEntity(child);
+        // Another mod can refuse the spawn; a baby that never entered the world takes no bed.
+        if (!this.world.spawnEntity(child)) {
+            return;
+        }
         this.world.setEntityState(child, HEARTS);
 
         // The bed that made the birth possible is the baby's.

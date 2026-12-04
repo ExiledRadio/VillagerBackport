@@ -4,6 +4,7 @@ import com.exiledradio.villagerbackport.VillagerBackport;
 import com.exiledradio.villagerbackport.data.VillagerTradeData;
 import com.exiledradio.villagerbackport.job.Employment;
 import com.exiledradio.villagerbackport.home.HomeSite;
+import com.exiledradio.villagerbackport.job.PoiTickets;
 import com.exiledradio.villagerbackport.job.WorkstationIndex;
 
 import net.minecraft.block.BlockBed;
@@ -26,6 +27,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * One villager per bed, as 1.14's home POIs allow (one ticket per bed, on its head).
@@ -91,7 +93,7 @@ public final class BedUniqueSelfTest implements SelfTest {
 
         EntityVillager far = ownerOf(this.sites.get(0));
         int farMax = 1;
-        if (far != null) {
+        if (c.ok(far != null, "far: a bed owner to send away")) {
             far.setPositionAndUpdate(far.posX + 70, far.posY, far.posZ);
             this.ticked.remove(far);
             farMax = run("far", 600);
@@ -103,7 +105,7 @@ public final class BedUniqueSelfTest implements SelfTest {
 
         EntityVillager gone = ownerOf(this.sites.get(1));
         int unloadMax = 1;
-        if (gone != null) {
+        if (c.ok(gone != null, "unload: a bed owner to unload")) {
             NBTTagCompound saved = unload(gone);
             unloadMax = run("unload", 600);
             this.unloaded.remove(saved);
@@ -113,6 +115,7 @@ public final class BedUniqueSelfTest implements SelfTest {
         c.eq(0, Math.max(0, unloadMax - 1), "unload: villagers over one on a bed across a chunk unload and load");
 
         Map<BlockPos, Integer> before = holders();
+        Map<BlockPos, UUID> ticketsBefore = PoiTickets.holdersForTest(PoiTickets.Kind.HOME, this.world);
         List<NBTTagCompound> all = new ArrayList<NBTTagCompound>();
         for (EntityVillager v : new ArrayList<EntityVillager>(this.ticked)) {
             all.add(unload(v));
@@ -123,6 +126,15 @@ public final class BedUniqueSelfTest implements SelfTest {
             this.ticked.add(load(tag));
         }
         c.eq(before, holders(), "reload: the same claims after a save and load");
+        c.eq(4, ticketsBefore.size(), "reload: the register held all four beds before the save");
+        c.eq(ticketsBefore, PoiTickets.holdersForTest(PoiTickets.Kind.HOME, this.world),
+                "reload: the register holds the same tickets after a save and load");
+        boolean match = true;
+        for (Map.Entry<BlockPos, UUID> e : ticketsBefore.entrySet()) {
+            EntityVillager owner = ownerOf(e.getKey());
+            match &= owner != null && owner.getUniqueID().equals(e.getValue());
+        }
+        c.ok(match, "reload: every ticket's holder is the villager carrying that claim");
         int reloadMax = run("reload", 600);
         c.eq(0, Math.max(0, reloadMax - 1), "reload: villagers over one on a bed after a save and load");
 
@@ -137,11 +149,14 @@ public final class BedUniqueSelfTest implements SelfTest {
         }
         int legacyStart = 0;
         int legacyEnd = 0;
-        if (keeper != null && intruder != null) {
+        if (c.ok(keeper != null && intruder != null, "legacy: an owner and a villager without a bed to share it")) {
             NBTTagCompound root = VillagerTradeData.root(intruder);
             root.setInteger("HomeX", shared.getX());
             root.setInteger("HomeY", shared.getY());
             root.setInteger("HomeZ", shared.getZ());
+            // A save from before the register: neither claim carries its dimension.
+            root.removeTag("HomeDim");
+            VillagerTradeData.root(keeper).removeTag("HomeDim");
             call("forgetForTest");
             legacyStart = holders().get(shared);
             run("legacy", 300);
@@ -162,7 +177,7 @@ public final class BedUniqueSelfTest implements SelfTest {
         BlockPos freed = this.sites.get(3);
         EntityVillager dying = ownerOf(freed);
         boolean retaken = false;
-        if (dying != null) {
+        if (c.ok(dying != null, "death: a bed owner to die")) {
             dying.onDeath(DamageSource.GENERIC);
             dying.setDead();
             this.ticked.remove(dying);

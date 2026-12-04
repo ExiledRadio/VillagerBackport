@@ -328,6 +328,11 @@ public final class Employment {
             return false;
         }
 
+        // Gave up an old save's shared workstation; keeps the job until it claims another.
+        if (JobSite.keepsJobFromSharedSite(villager)) {
+            return false;
+        }
+
         // Another mod's career, which no workstation could give back; see canRegainJob.
         if (!canRegainJob(villager)) {
             return false;
