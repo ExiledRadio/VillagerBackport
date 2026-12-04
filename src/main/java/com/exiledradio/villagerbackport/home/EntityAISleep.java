@@ -145,7 +145,10 @@ public final class EntityAISleep extends EntityAIBase {
         if (HomeSite.isAtBed(this.villager)) {
             // 1.14's SleepAtHomeTask will not start in an occupied bed. The villager stays up beside
             // it, and HomeClaims has it give the bed up - see there.
-            if (!HomeSite.isOccupiedByOther(this.villager, this.bed)) {
+            // Not into bed in the last moments of the night: after a player sleeps the night away, the
+            // day starts with a few ticks of bedtime left and the bed just freed, and the villager would
+            // climb in only to get up again a moment later.
+            if (!HomeSite.isOccupiedByOther(this.villager, this.bed) && bedtimeLeft(this.villager) > LATE) {
                 fallAsleep();
             }
             return;
@@ -294,6 +297,15 @@ public final class EntityAISleep extends EntityAIBase {
      * <p>1.14's schedule turns REST on at 12000 and leaves it at daybreak, so the window runs
      * through midnight - which is why this handles a start later than its end.
      */
+    /** Bedtime left, in ticks, below which a villager no longer gets into bed. */
+    private static final int LATE = 100;
+
+    /** @return ticks until bedtime ends (meaningful during bedtime) */
+    static long bedtimeLeft(EntityVillager villager) {
+        long timeOfDay = villager.world.getWorldTime() % TICKS_PER_DAY;
+        return Math.floorMod(ModConfig.homes.sleepEndTime - timeOfDay, (long) TICKS_PER_DAY);
+    }
+
     public static boolean isBedtime(EntityVillager villager) {
         long timeOfDay = villager.world.getWorldTime() % TICKS_PER_DAY;
         int start = ModConfig.homes.sleepStartTime;
