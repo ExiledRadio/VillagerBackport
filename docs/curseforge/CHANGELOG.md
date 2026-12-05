@@ -1,9 +1,12 @@
 # 2.9.0
 
-*   Sound effects and title panoramas shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds or looks different.
 *   Fixed: several villagers could take the same workstation. As in 1.14, each workstation now has one villager, kept through sleep, unloaded chunks and save and load. In existing worlds, a workstation already shared goes to whichever of its villagers is loaded first; the others look for a free one and keep their jobs while they do. A villager in another dimension, or that is gone for good, gives its workstation up.
 *   Fixed: several villagers could claim the same bed, and at night all but the first stood beside it and went looking for another. As in 1.14, each bed now has one villager, kept through unloaded chunks and save and load. In existing worlds, a bed already shared goes to whichever of its villagers is loaded first, and the others find a free bed.
 *   Fixed: iron golems from scared or gossiping villagers could not spawn in water, so iron farms that wash golems away with a water stream on the spawn floor made none. As in 1.14 and later, a golem can now spawn with water at its feet, as long as the two blocks above it are dry.
+*   Villagers no longer hop into a bed in the last moments of the night, right after a player wakes up.
+*   Fixed: villages popped Biomes O' Plenty's flowers and plants off as items. Only new chunks change.
+*   Enchantments use current Java's `minecraft:` ids. Items in existing worlds keep their enchantments.
+*   Sound effects shared with other backports now come from Backport Core, so the jar is smaller. Nothing sounds different.
 *   Needs Backport Core 1.7.0 or later.
 
 # 2.8.2
