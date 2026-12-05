@@ -41,6 +41,8 @@ Prices climb on trades you use a lot and drift back down when you leave them alo
 
 At dusk they head home to their beds. They breed when they have food and a free bed, so modern breeders work. A scared villager runs and calls an iron golem.
 
+Each bed and each workstation belongs to one villager, as in 1.14. Iron golems can spawn with water at their feet, so iron farms with a water stream on the spawn floor work.
+
 ![Villagers asleep in their beds](https://media.forgecdn.net/attachments/2173/981/vp-villagers-asleep-jpg.jpg)
 
 Every workstation does its 1.14 job, and the smithing table upgrades diamond gear to netherite when a mod adds netherite.
@@ -129,9 +131,11 @@ Mods tested with the backports, with versions: [COMPATIBILITY.md](https://github
 
 ## Requirements
 
-Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.6.0 or newer. The CurseForge app installs Backport Core and Fluidlogged API with it.
+Minecraft 1.12.2 with Forge 14.23.5.2847 or newer, and [Backport Core](https://www.curseforge.com/minecraft/mc-mods/backport-core) 1.7.0 or newer. The CurseForge app installs Backport Core with it.
 
-Delete the old version of this mod before updating.
+Optional: [Fluidlogged API](https://www.curseforge.com/minecraft/mc-mods/fluidlogged-api). When installed, it takes over waterlogging from Backport Core.
+
+Delete the old version of this mod (`Backport-VillageAndPillage-*.jar`, or the older `VillagerBackport-*.jar`) before updating.
 
 ***
 
