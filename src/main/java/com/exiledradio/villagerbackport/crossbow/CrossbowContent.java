@@ -86,6 +86,24 @@ public final class CrossbowContent {
         event.getRegistry().register(crossbow);
     }
 
+    /**
+     * These enchantments go by vanilla's ids ({@code minecraft:quick_charge}), as current Java lists them: a world saved
+     * with this mod's old ids keeps its enchanted items.
+     */
+    @SubscribeEvent
+    public static void remapEnchantments(RegistryEvent.MissingMappings<Enchantment> event) {
+        java.util.List<String> names = java.util.Arrays.asList("quick_charge", "multishot", "piercing");
+        for (RegistryEvent.MissingMappings.Mapping<Enchantment> m : event.getAllMappings()) {
+            if (m.key.getNamespace().equals(VillagerBackport.MOD_ID) && names.contains(m.key.getPath())) {
+                Enchantment e = net.minecraftforge.fml.common.registry.ForgeRegistries.ENCHANTMENTS
+                        .getValue(new net.minecraft.util.ResourceLocation("minecraft", m.key.getPath()));
+                if (e != null) {
+                    m.remap(e);
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void registerEnchantments(RegistryEvent.Register<Enchantment> event) {
         if (!enabled()) {

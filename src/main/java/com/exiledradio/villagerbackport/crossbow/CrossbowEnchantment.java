@@ -23,7 +23,7 @@ final class CrossbowEnchantment extends Enchantment {
         this.maxLevel = maxLevel;
         this.base = base;
         this.perLevel = perLevel;
-        setRegistryName(new ResourceLocation(VillagerBackport.MOD_ID, name));
+        setRegistryName(new ResourceLocation("minecraft", name));
         setName(VillagerBackport.MOD_ID + "." + name);
     }
 
