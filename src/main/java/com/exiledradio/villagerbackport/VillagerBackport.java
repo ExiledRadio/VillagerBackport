@@ -36,7 +36,7 @@ import org.apache.logging.log4j.Logger;
         // hiding, smithing upgrades and the terrain the villages are planned on.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/villagerbackport.json",
-        dependencies = "required-after:backportcore@[1.7.0,)",
+        dependencies = "required-after:backportcore@[1.7.1,)",
         // A client without the mod can still join a server that has it: the trading changes are all
         // server-side, and the server sends the resulting trade list the way it always does. Such a
         // client will not see this mod's blocks, so a server using them should expect it installed.
@@ -94,6 +94,8 @@ public final class VillagerBackport {
                 MOD_ID, args -> com.exiledradio.villagerbackport.trade.ModernTrades.probe(args));
         com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.WANDERING_TRADER,
                 MOD_ID, args -> com.exiledradio.villagerbackport.trader.TraderTrades.probe(args));
+        com.exiledradio.backportcore.tweak.RecipeTweaks.register(com.exiledradio.backportcore.tweak.RecipeTweaks.LOOM,
+                MOD_ID, args -> com.exiledradio.villagerbackport.block.BannerPatterns.probe());
     }
 
     @Mod.EventHandler

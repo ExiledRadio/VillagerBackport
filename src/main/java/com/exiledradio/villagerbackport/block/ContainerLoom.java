@@ -111,7 +111,7 @@ public class ContainerLoom extends Container {
         this.patternSlot = addSlotToContainer(new Slot(this.inputs, SLOT_PATTERN, 23, 45) {
             @Override
             public boolean isItemValid(ItemStack stack) {
-                return stack.getItem() instanceof ItemBannerPattern;
+                return BannerPatterns.isPatternItem(stack);
             }
         });
 
@@ -182,10 +182,8 @@ public class ContainerLoom extends Container {
                 && (BannerPatterns.isFree(this.selected) || !pattern.isEmpty());
 
         if (this.resultSlot.getStack().isEmpty() || usable) {
-            if (pattern.getItem() instanceof ItemBannerPattern) {
-                this.selected = isFull(banner)
-                        ? BannerPatterns.NONE
-                        : BannerPatterns.indexOf(((ItemBannerPattern) pattern.getItem()).getPattern());
+            if (BannerPatterns.isPatternItem(pattern)) {
+                this.selected = isFull(banner) ? BannerPatterns.NONE : BannerPatterns.indexOfItem(pattern);
             }
         } else {
             this.resultSlot.putStack(ItemStack.EMPTY);
@@ -334,7 +332,7 @@ public class ContainerLoom extends Container {
             if (!mergeItemStack(stack, SLOT_DYE, SLOT_DYE + 1, false)) {
                 return ItemStack.EMPTY;
             }
-        } else if (stack.getItem() instanceof ItemBannerPattern) {
+        } else if (BannerPatterns.isPatternItem(stack)) {
             if (!mergeItemStack(stack, SLOT_PATTERN, SLOT_PATTERN + 1, false)) {
                 return ItemStack.EMPTY;
             }
