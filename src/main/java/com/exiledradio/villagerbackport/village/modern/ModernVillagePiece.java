@@ -168,7 +168,15 @@ public class ModernVillagePiece extends StructureComponent
         try (AutoCloseable scope = WorldHeights.enterFullHeight()) {
             StructureBoundingBox full = new StructureBoundingBox(area.minX, WorldHeights.minY(world), area.minZ,
                     area.maxX, WorldHeights.maxYExclusive(world) - 1, area.maxZ);
-            place(element(), world, random, full);
+            // Forge drops nothing while it restores block snapshots: a plant the piece clears or cuts in two
+            // (another mod's double flower) does not pop off as an item, as 1.14's structures drop nothing.
+            boolean quiet = world.restoringBlockSnapshots;
+            world.restoringBlockSnapshots = true;
+            try {
+                place(element(), world, random, full);
+            } finally {
+                world.restoringBlockSnapshots = quiet;
+            }
         } catch (Exception e) {
             // A broken piece must never take the chunk down with it.
             VillagerBackport.LOGGER.warn("Could not place village piece {} #{}.", this.poolName, this.elementIndex, e);
