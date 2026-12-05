@@ -3,6 +3,9 @@ package com.exiledradio.villagerbackport.home;
 import com.exiledradio.villagerbackport.ModConfig;
 import com.exiledradio.villagerbackport.data.VillagerTradeData;
 
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockRailBase;
+import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.nbt.NBTTagCompound;
@@ -201,6 +204,7 @@ public final class GolemSpawner {
             int dx = world.rand.nextInt(16) - 8;
             int dz = world.rand.nextInt(16) - 8;
             int dy = 6;
+            boolean grounded = false;
 
             for (int step = 0; step >= -12; step--) {
                 BlockPos probe = origin.add(dx, dy + step, dz);
@@ -210,8 +214,14 @@ public final class GolemSpawner {
 
                 if (open && world.getBlockState(probe.down()).getMaterial().isOpaque()) {
                     dy += step;
+                    grounded = true;
                     break;
                 }
+            }
+
+            // No ground in this column: the game gives up on it rather than trying the top.
+            if (!grounded) {
+                continue;
             }
 
             BlockPos at = origin.add(dx, dy, dz);
@@ -220,7 +230,7 @@ public final class GolemSpawner {
             golem.setPlayerCreated(false);
             golem.setLocationAndAngles(at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D, 0.0F, 0.0F);
 
-            if (golem.getCanSpawnHere() && golem.isNotColliding()) {
+            if (golem.getCanSpawnHere() && fits(world, golem, at)) {
                 world.spawnEntity(golem);
                 return golem;
             }
@@ -229,5 +239,33 @@ public final class GolemSpawner {
         }
 
         return null;
+    }
+
+    /**
+     * The game's golem obstruction test, in place of 1.12.2's {@code isNotColliding}.
+     *
+     * <p>1.12.2 refuses a mob with any liquid in its box. The game lets a golem stand in water - only
+     * the two blocks above its feet must be dry - which is what the water streams on iron farm floors
+     * rely on. None of the three blocks may be solid, a power source or a rail, and nothing may be in
+     * the way.
+     */
+    private static boolean fits(World world, EntityIronGolem golem, BlockPos at) {
+        for (int up = 0; up < 3; up++) {
+            BlockPos pos = at.up(up);
+            IBlockState state = world.getBlockState(pos);
+
+            if (up > 0 && state.getMaterial().isLiquid()) {
+                return false;
+            }
+            if (state.canProvidePower() || state.getBlock() instanceof BlockRailBase) {
+                return false;
+            }
+            if (state.getCollisionBoundingBox(world, pos) != Block.NULL_AABB) {
+                return false;
+            }
+        }
+
+        return world.getCollisionBoxes(golem, golem.getEntityBoundingBox()).isEmpty()
+                && world.checkNoEntityCollision(golem.getEntityBoundingBox(), golem);
     }
 }
