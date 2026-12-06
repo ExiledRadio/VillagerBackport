@@ -18,7 +18,7 @@
       "trigger": "minecraft:effects_changed",
       "conditions": {
         "effects": {
-          "villagerbackport:bad_omen": {}
+          "minecraft:bad_omen": {}
         }
       }
     }

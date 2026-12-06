@@ -19,7 +19,7 @@
       "trigger": "minecraft:effects_changed",
       "conditions": {
         "effects": {
-          "villagerbackport:hero_of_the_village": {}
+          "minecraft:hero_of_the_village": {}
         }
       }
     }

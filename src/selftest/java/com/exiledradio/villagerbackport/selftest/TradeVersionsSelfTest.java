@@ -81,8 +81,8 @@ public final class TradeVersionsSelfTest implements SelfTest {
         // Fletcher 5: tipped arrows of Game Drops' freezing potions from 26.4 (its #tradeable).
         if (FakeGameDrops.active()) {
             Set<String> arrows = tippedArrowPotions();
-            c.eq(v264, arrows.contains("gamedropsbackport:freezing"), "freezing tipped arrows (26.4)" + at);
-            c.eq(v264, arrows.contains("gamedropsbackport:long_freezing"), "long freezing tipped arrows (26.4)" + at);
+            c.eq(v264, arrows.contains("minecraft:freezing"), "freezing tipped arrows (26.4)" + at);
+            c.eq(v264, arrows.contains("minecraft:long_freezing"), "long freezing tipped arrows (26.4)" + at);
             c.ok(arrows.contains("minecraft:slowness") && !arrows.contains("minecraft:luck"), "vanilla tipped arrows" + at);
         }
         // Cartographer 1 (current Java's table from 1.21): paper stocked 12, 1.14's 16.

@@ -53,8 +53,8 @@ public final class FakeGameDrops {
             return;
         }
         event.getRegistry().register(new PotionType("gamedropsbackport.freezing", new PotionEffect(MobEffects.SLOWNESS, 900))
-                .setRegistryName(new ResourceLocation("gamedropsbackport", "freezing")));
+                .setRegistryName(new ResourceLocation("minecraft", "freezing")));
         event.getRegistry().register(new PotionType("gamedropsbackport.freezing", new PotionEffect(MobEffects.SLOWNESS, 1800))
-                .setRegistryName(new ResourceLocation("gamedropsbackport", "long_freezing")));
+                .setRegistryName(new ResourceLocation("minecraft", "long_freezing")));
     }
 }

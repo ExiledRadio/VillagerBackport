@@ -51,6 +51,7 @@ public final class Raids {
 
     /** Every Hero of the Village effect a mod might grant. The first one registered is used. */
     private static final ResourceLocation[] HERO_EFFECTS = {
+            new ResourceLocation("minecraft", "hero_of_the_village"),
             new ResourceLocation(VillagerBackport.MOD_ID, "hero_of_the_village"),
             new ResourceLocation(RaidsBackportRaids.MOD_ID, "hero_of_the_village")
     };

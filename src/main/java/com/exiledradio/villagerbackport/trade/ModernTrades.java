@@ -74,8 +74,18 @@ public final class ModernTrades {
     /** Stock for enchanted tools, weapons and armour. */
     private static final int GEAR_STOCK = 3;
 
-    /** 26.4's {@code #tradeable} additions, Game Drops Backport's potions: the fletcher's tipped arrows take them. */
-    private static final List<String> FREEZING_POTIONS = Arrays.asList("gamedropsbackport:freezing", "gamedropsbackport:long_freezing");
+    /**
+     * 26.4's {@code #tradeable} additions, Game Drops Backport's potions: the fletcher's tipped arrows take them. Under
+     * {@code minecraft:} as current Java names them, and under Game Drops' own id from a jar before that.
+     */
+    private static final List<String> FREEZING_POTIONS = Arrays.asList("minecraft:freezing", "minecraft:long_freezing",
+            "gamedropsbackport:freezing", "gamedropsbackport:long_freezing");
+    /**
+     * Other backports' potions, also under {@code minecraft:} now: not 1.12.2's own, so not offered, as before they moved
+     * there.
+     */
+    private static final List<String> BACKPORT_POTIONS = Arrays.asList("slow_falling", "long_slow_falling", "turtle_master",
+            "long_turtle_master", "strong_turtle_master", "wind_charged", "weaving", "oozing", "infested");
 
     /** The candles a master librarian sells, by name: Deeper Depths', then Caves &amp; Cliffs Backport's. */
     private static final String[] YELLOW_CANDLES = {"deeperdepths:yellow_candle", "cavesandcliffsbackport:yellow_candle"};
@@ -780,8 +790,9 @@ public final class ModernTrades {
                     // luck, which has an effect but no brewing recipe; another mod's potions are not
                     // 1.14's to offer.
                     // 26.4 adds the freezing potions to #tradeable: Game Drops Backport's.
-                    if (name != null && !type.getEffects().isEmpty() && ("minecraft".equals(name.getNamespace())
-                            ? !"luck".equals(name.getPath()) : freezing && FREEZING_POTIONS.contains(name.toString()))) {
+                    if (name != null && !type.getEffects().isEmpty() && (FREEZING_POTIONS.contains(name.toString()) ? freezing
+                            : "minecraft".equals(name.getNamespace()) && !"luck".equals(name.getPath())
+                                    && !BACKPORT_POTIONS.contains(name.getPath()))) {
                         potions.add(type);
                     }
                 }
