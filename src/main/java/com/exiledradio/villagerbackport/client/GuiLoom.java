@@ -83,10 +83,10 @@ public class GuiLoom extends GuiContainer {
     private static final float BANNER_SHEET = 64.0F;
 
     /** How many rows the whole list of designs comes to. */
-    private static final int TOTAL_ROWS = (BannerPatterns.FREE_COUNT + COLUMNS - 1) / COLUMNS;
+    private final int totalRows = (BannerPatterns.freeCount() + COLUMNS - 1) / COLUMNS;
 
     /** Rows that do not fit, which is how far the scrollbar has to move. */
-    private static final int HIDDEN_ROWS = Math.max(TOTAL_ROWS - ROWS, 1);
+    private final int hiddenRows = Math.max(this.totalRows - ROWS, 1);
 
     private final ContainerLoom loom;
     private final InventoryPlayer playerInventory;
@@ -266,7 +266,7 @@ public class GuiLoom extends GuiContainer {
         if (this.showList) {
             int last = this.firstVisible + VISIBLE;
 
-            for (int i = this.firstVisible; i < last && i <= BannerPatterns.FREE_COUNT; i++) {
+            for (int i = this.firstVisible; i < last && i <= BannerPatterns.freeCount(); i++) {
                 int cell = i - this.firstVisible;
                 int x = left + GRID_X + cell % COLUMNS * CELL;
                 int y = top + GRID_Y + cell / COLUMNS * CELL;
@@ -364,13 +364,13 @@ public class GuiLoom extends GuiContainer {
 
         int wheel = Mouse.getEventDWheel();
         if (wheel != 0 && this.showList) {
-            setScroll(this.scroll - Integer.signum(wheel) / (float) HIDDEN_ROWS);
+            setScroll(this.scroll - Integer.signum(wheel) / (float) this.hiddenRows);
         }
     }
 
     /** Moves the list, which always lands on a whole row - the designs never sit half-shown. */
     private void setScroll(float value) {
         this.scroll = MathHelper.clamp(value, 0.0F, 1.0F);
-        this.firstVisible = 1 + (int) (this.scroll * HIDDEN_ROWS + 0.5D) * COLUMNS;
+        this.firstVisible = 1 + (int) (this.scroll * this.hiddenRows + 0.5D) * COLUMNS;
     }
 }

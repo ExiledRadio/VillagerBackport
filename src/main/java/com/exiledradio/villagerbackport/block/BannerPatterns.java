@@ -1,10 +1,21 @@
 package com.exiledradio.villagerbackport.block;
 
+import com.exiledradio.backportcore.tweak.RecipeTweaks;
+import com.exiledradio.backportcore.tweak.TweakList;
+import com.exiledradio.backportcore.tweak.TweakLoomPattern;
+import com.exiledradio.villagerbackport.VillagerBackport;
+import com.exiledradio.villagerbackport.item.ItemBannerPattern;
+
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.Ingredient;
 import net.minecraft.tileentity.BannerPattern;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The order the loom presents banner patterns in, and where the free ones end.
@@ -52,13 +63,28 @@ public final class BannerPatterns {
             BannerPattern.MOJANG,
     };
 
-    private static final BannerPattern[] ORDER;
+    /** BASE, the free patterns, then the special ones; rebuilt when a script changes the loom. */
+    private static BannerPattern[] order;
+    /** For each special pattern, by position: what pattern item it needs. */
+    private static Ingredient[] items;
+    private static int freeCount;
+    private static int builtAt = -1;
 
     /** The last index a player may pick from the list. Everything above it needs a pattern item. */
-    public static final int FREE_COUNT;
+    public static int freeCount() {
+        build();
+        return freeCount;
+    }
 
-    static {
-        List<BannerPattern> order = new ArrayList<BannerPattern>();
+    /**
+     * The loom's own list (1.14's, with any other mod's patterns among the free ones), run through the scripts'
+     * changes ({@code mods.backport.Loom}). A pattern listed twice keeps its last entry.
+     */
+    private static synchronized void build() {
+        TweakList<TweakLoomPattern> tweaks = RecipeTweaks.LOOM_PATTERNS;
+        if (builtAt == tweaks.changes() && order != null) {
+            return;
+        }
         List<BannerPattern> special = new ArrayList<BannerPattern>();
 
         // The Globe, when there is one, leads the special patterns as in 1.14's enum. Asking for it
@@ -69,18 +95,83 @@ public final class BannerPatterns {
         }
         special.addAll(Arrays.asList(SPECIAL));
 
-        order.add(BannerPattern.BASE);
-
+        List<TweakLoomPattern> own = new ArrayList<TweakLoomPattern>();
         for (BannerPattern pattern : BannerPattern.values()) {
             if (pattern != BannerPattern.BASE && !special.contains(pattern)) {
-                order.add(pattern);
+                own.add(entry(pattern, null));
             }
         }
+        for (BannerPattern pattern : special) {
+            own.add(entry(pattern, new PatternItem(pattern)));
+        }
 
-        FREE_COUNT = order.size() - 1;
-        order.addAll(special);
+        Map<BannerPattern, Ingredient> chosen = new LinkedHashMap<BannerPattern, Ingredient>();
+        for (TweakLoomPattern entry : tweaks.apply(own)) {
+            BannerPattern pattern = byName(entry.pattern);
+            if (pattern == null || pattern == BannerPattern.BASE) {
+                VillagerBackport.LOGGER.warn("mods.backport.Loom: no banner pattern named {}.", entry.pattern);
+                continue;
+            }
+            chosen.remove(pattern);
+            chosen.put(pattern, entry.item);
+        }
 
-        ORDER = order.toArray(new BannerPattern[order.size()]);
+        List<BannerPattern> list = new ArrayList<BannerPattern>();
+        List<Ingredient> needs = new ArrayList<Ingredient>();
+        list.add(BannerPattern.BASE);
+        needs.add(null);
+        for (Map.Entry<BannerPattern, Ingredient> e : chosen.entrySet()) {
+            if (e.getValue() == null) {
+                list.add(e.getKey());
+                needs.add(null);
+            }
+        }
+        freeCount = list.size() - 1;
+        for (Map.Entry<BannerPattern, Ingredient> e : chosen.entrySet()) {
+            if (e.getValue() != null) {
+                list.add(e.getKey());
+                needs.add(e.getValue());
+            }
+        }
+        order = list.toArray(new BannerPattern[list.size()]);
+        items = needs.toArray(new Ingredient[needs.size()]);
+        builtAt = tweaks.changes();
+    }
+
+    private static TweakLoomPattern entry(BannerPattern pattern, @Nullable Ingredient item) {
+        return new TweakLoomPattern(pattern.name(), pattern.getHashname(), item);
+    }
+
+    @Nullable
+    private static BannerPattern byName(String name) {
+        for (BannerPattern pattern : BannerPattern.values()) {
+            if (pattern.name().equalsIgnoreCase(name) || pattern.getHashname().equalsIgnoreCase(name)) {
+                return pattern;
+            }
+        }
+        return null;
+    }
+
+    /** A pattern item of this mod's for one pattern. */
+    private static final class PatternItem extends Ingredient {
+
+        private final BannerPattern pattern;
+
+        PatternItem(BannerPattern pattern) {
+            super(0);
+            this.pattern = pattern;
+        }
+
+        @Override
+        public boolean apply(@Nullable ItemStack stack) {
+            return stack != null && stack.getItem() instanceof ItemBannerPattern
+                    && ((ItemBannerPattern) stack.getItem()).getPattern() == this.pattern;
+        }
+
+        @Override
+        public boolean isSimple() {
+            return false;
+        }
     }
 
     private BannerPatterns() {
@@ -88,18 +179,21 @@ public final class BannerPatterns {
 
     /** @return how many positions there are, {@code BASE} included */
     public static int count() {
-        return ORDER.length;
+        build();
+        return order.length;
     }
 
     /** @return the pattern at a position, or {@code BASE} for anything out of range */
     public static BannerPattern byIndex(int index) {
-        return index >= 0 && index < ORDER.length ? ORDER[index] : BannerPattern.BASE;
+        build();
+        return index >= 0 && index < order.length ? order[index] : BannerPattern.BASE;
     }
 
     /** @return where a pattern sits, or {@link #NONE} if it is not one this mod knows */
     public static int indexOf(BannerPattern pattern) {
-        for (int i = 0; i < ORDER.length; i++) {
-            if (ORDER[i] == pattern) {
+        build();
+        for (int i = 0; i < order.length; i++) {
+            if (order[i] == pattern) {
                 return i;
             }
         }
@@ -109,6 +203,38 @@ public final class BannerPatterns {
 
     /** @return true if this is one of the patterns the loom offers without a pattern item */
     public static boolean isFree(int index) {
-        return index > NONE && index <= FREE_COUNT;
+        return index > NONE && index <= freeCount();
+    }
+
+    /** @return where the pattern this item unlocks sits, or {@link #NONE} if it unlocks none */
+    public static int indexOfItem(ItemStack stack) {
+        build();
+        if (stack.isEmpty()) {
+            return NONE;
+        }
+        for (int i = freeCount + 1; i < order.length; i++) {
+            if (items[i] != null && items[i].apply(stack)) {
+                return i;
+            }
+        }
+        return NONE;
+    }
+
+    /** For {@code /backporttweaks loom}: each pattern in the loom's order, and what it needs. */
+    public static List<String> probe() {
+        build();
+        List<String> out = new ArrayList<String>();
+        for (int i = 1; i < order.length; i++) {
+            Ingredient item = items[i];
+            String needs = item == null ? "free" : item instanceof PatternItem ? "its banner pattern item" : "an item: "
+                    + (item.getMatchingStacks().length == 0 ? "?" : item.getMatchingStacks()[0].getItem().getRegistryName());
+            out.add(i + " " + order[i].name().toLowerCase(java.util.Locale.ROOT) + " (" + order[i].getHashname() + "): " + needs);
+        }
+        return out;
+    }
+
+    /** @return true if this item goes in the loom's pattern slot */
+    public static boolean isPatternItem(ItemStack stack) {
+        return indexOfItem(stack) != NONE;
     }
 }
