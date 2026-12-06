@@ -1,4 +1,4 @@
-# 2.9.1
+# 2.9.2
 
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding foxes, cats and pandas to Two by Two and sweet berries and suspicious stew to A Balanced Diet no longer reloads every player's advancements.
 
