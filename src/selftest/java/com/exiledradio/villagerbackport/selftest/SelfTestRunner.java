@@ -63,6 +63,10 @@ public final class SelfTestRunner {
             JobVillageBench.start();
             return;
         }
+        if ("farmwater".equals(which)) {
+            FarmWaterBench.start();
+            return;
+        }
         if ("census".equals(which)) {
             // Workstations, beds and employment across several generated villages; see VillageCensusBench.
             VillageCensusBench.start();
