@@ -32,8 +32,8 @@ import java.util.Map;
  * cat and a panda bred (criteria {@code minecraft:fox}, {@code minecraft:cat}, {@code minecraft:panda}), and <i>A
  * Balanced Diet</i> ({@code husbandry/balanced_diet}) sweet berries and suspicious stew eaten. 1.12.2 cannot add to
  * another namespace's advancement file, so the loaded advancements get the criteria by reflection whenever the
- * server has loaded new ones (start, {@code /reload}), and players' progress is read again so their listeners
- * include them. Each is added only while its animal or food is in the game: this mod's, or Future MC's where that is
+ * server has loaded new ones (start, {@code /reload}), and players listen for them
+ * ({@link AdvancementListeners}). Each is added only while its animal or food is in the game: this mod's, or Future MC's where that is
  * the copy kept. Criteria other mods add the same way are kept.
  */
 @Mod.EventBusSubscriber(modid = VillagerBackport.MOD_ID)
@@ -78,6 +78,8 @@ public final class VanillaAdvancements {
         if (two == twoByTwo && diet == balancedDiet) {
             return;
         }
+        Map<String, Criterion> twoBefore = two == null ? null : AdvancementListeners.criteria(two);
+        Map<String, Criterion> dietBefore = diet == null ? null : AdvancementListeners.criteria(diet);
         boolean changed = false;
         try {
             if (two != null && two != twoByTwo) {
@@ -98,8 +100,12 @@ public final class VanillaAdvancements {
         twoByTwo = two;
         balancedDiet = diet;
         if (changed) {
-            // Listeners and progress were built from the old criteria: read them again (from the files).
-            server.getPlayerList().reloadResources();
+            if (two != null) {
+                AdvancementListeners.changed(server, two, twoBefore);
+            }
+            if (diet != null) {
+                AdvancementListeners.changed(server, diet, dietBefore);
+            }
         }
     }
 

@@ -1,3 +1,7 @@
+# 2.9.1
+
+*   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding foxes, cats and pandas to Two by Two and sweet berries and suspicious stew to A Balanced Diet no longer reloads every player's advancements.
+
 # 2.9.0
 
 *   Fixed: several villagers could take the same workstation. As in 1.14, each workstation now has one villager, kept through sleep, unloaded chunks and save and load. In existing worlds, a workstation already shared goes to whichever of its villagers is loaded first; the others look for a free one and keep their jobs while they do. A villager in another dimension, or that is gone for good, gives its workstation up.
