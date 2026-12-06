@@ -26,6 +26,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.Rotation;
 import net.minecraft.util.math.BlockPos;
@@ -204,11 +205,23 @@ public class ModernVillagePiece extends StructureComponent
         boolean rigid = element.projection == ModernPools.Projection.RIGID;
         int floor = this.boundingBox.minY + this.groundLevelDelta;
         Set<Long> foundation = new HashSet<Long>();
+        // A rigid piece's cells, and its water, across all its chunks: see holdWater.
+        Set<Long> own = rigid ? new HashSet<Long>() : null;
+        List<BlockPos> water = rigid ? new ArrayList<BlockPos>() : null;
 
         for (ModernTemplate.BlockEntry block : template.blocks) {
             BlockPos rel = ModernTemplate.transform(block.pos, this.rotation);
             int x = this.pos.getX() + rel.getX();
             int z = this.pos.getZ() + rel.getZ();
+            if (rigid) {
+                BlockPos cell = this.pos.add(rel);
+                own.add(cell.toLong());
+                IBlockState planned = template.palette[block.state].state();
+                if (planned != null && planned.getMaterial() == Material.WATER
+                        && planned.getBlock() instanceof net.minecraft.block.BlockLiquid) {
+                    water.add(cell);
+                }
+            }
             if (x < area.minX || x > area.maxX || z < area.minZ || z > area.maxZ) {
                 continue;
             }
@@ -268,6 +281,11 @@ public class ModernVillagePiece extends StructureComponent
 
         for (Long packed : foundation) {
             fillBelow(world, BlockPos.fromLong(packed));
+        }
+        if (rigid) {
+            for (BlockPos at : water) {
+                holdWater(world, at, own, area);
+            }
         }
 
         if (rigid) {
@@ -419,8 +437,40 @@ public class ModernVillagePiece extends StructureComponent
         }
     }
 
-    private static void fillBelow(World world, BlockPos foundation) {
-        IBlockState filler = world.getBiome(foundation).fillerBlock;
+    /**
+     * A rigid piece's water (a farm's channel, a pool) kept in place. 1.14's farms set their water in the bottom
+     * layer with nothing under it, and the foundation only goes under solid blocks, so on a slope the channel hung
+     * over the drop with only air below, or had another piece's crops beside it. 1.12.2's still water stays put only
+     * until a neighbor changes (a farmer harvests the crop next to it, a player walks up), then runs out down the
+     * hill. Here the ground under it is filled as under a house, and a cell beside it that the piece does not own and
+     * that water would flow into (air, a crop, a plant) gets the foundation's filler. The piece's own cells are never
+     * touched, so a pool left open by its template stays as it was; water over water or a lake needs nothing.
+     *
+     * <p>The water's cells and the piece's cells are known in every chunk the piece crosses, so a neighbor cell in
+     * this chunk is held even when the water itself is in the chunk next door.
+     */
+    private static void holdWater(World world, BlockPos water, Set<Long> own, StructureBoundingBox area) {
+        BlockPos below = water.down();
+        if (area.isVecInside(water) && area.isVecInside(below) && !own.contains(below.toLong())
+                && !holdsWater(world.getBlockState(below))) {
+            fillBelow(world, water);
+        }
+        for (EnumFacing side : EnumFacing.Plane.HORIZONTAL) {
+            BlockPos next = water.offset(side);
+            if (area.isVecInside(next) && !own.contains(next.toLong()) && !holdsWater(world.getBlockState(next))) {
+                world.setBlockState(next, filler(world, next), 2);
+            }
+        }
+    }
+
+    /** Whether water beside this stays put: other water, or a block 1.12.2's water cannot flow into. */
+    private static boolean holdsWater(IBlockState state) {
+        Material m = state.getMaterial();
+        return m.isLiquid() || m.blocksMovement();
+    }
+
+    private static IBlockState filler(World world, BlockPos at) {
+        IBlockState filler = world.getBiome(at).fillerBlock;
         if (filler.getBlock() == Blocks.SAND) {
             // Sand would fall straight back out from under a house; 1.12.2 puts sandstone under its
             // own sand for the same reason.
@@ -428,6 +478,11 @@ public class ModernVillagePiece extends StructureComponent
         } else if (filler.getMaterial() == Material.AIR || filler.getBlock() instanceof net.minecraft.block.BlockFalling) {
             filler = Blocks.DIRT.getDefaultState();
         }
+        return filler;
+    }
+
+    private static void fillBelow(World world, BlockPos foundation) {
+        IBlockState filler = filler(world, foundation);
         BlockPos at = foundation.down();
         int bottom = WorldHeights.minY(world);
         for (int i = 0; i < MAX_FOUNDATION && at.getY() > bottom; i++) {

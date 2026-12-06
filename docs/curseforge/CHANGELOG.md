@@ -1,5 +1,6 @@
 # 2.9.2
 
+*   Fixed: on hills, a village farm's water channel could hang over the slope or sit beside another farm's crops, and ran out down the hill as soon as anything changed next to it. The ground under it is now filled in, as under a house, and a block goes beside it where nothing held it. Only new chunks change.
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding foxes, cats and pandas to Two by Two and sweet berries and suspicious stew to A Balanced Diet no longer reloads every player's advancements.
 
 # 2.9.0
