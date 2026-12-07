@@ -27,7 +27,7 @@ import javax.annotation.Nullable;
  * The player's crossbow: the item, its three enchantments and the projectiles it fires.
  *
  * <h2>Stepping aside</h2>
- * Future MC and Crossbows Backport each add a crossbow of their own. With either installed this one
+ * Future MC and Crossbows Backport can each add a crossbow of their own. When one does, this one
  * is not registered at all (unless {@code compat.crossbow} says otherwise), so a pack never has two:
  * everything here is then null, and pillagers, outposts and fletchers use theirs. The recipe and the
  * advancements carry a {@link CrossbowCondition} so they go with it.
@@ -64,7 +64,38 @@ public final class CrossbowContent {
             case OFF:
                 return false;
             default:
-                return !Loader.isModLoaded("futuremc") && !Loader.isModLoaded("crossbows");
+                return !futureMcHasCrossbow() && !Loader.isModLoaded("crossbows");
+        }
+    }
+
+    @Nullable
+    private static Boolean futureMcCrossbow;
+
+    /**
+     * @return true if Future MC is installed and registers its crossbow. Future MC 0.2.x never does: its
+     * {@code villageAndPillage.crossbow} switch is a private final {@code false} with no config key. Stepping
+     * aside for it there left a pack with no 1.14 crossbow at all (RLCraft Dregora: only Better Survival's).
+     * A Future MC this cannot read is taken to have one, as before.
+     */
+    public static boolean futureMcHasCrossbow() {
+        if (futureMcCrossbow == null) {
+            futureMcCrossbow = readFutureMcCrossbow();
+        }
+        return futureMcCrossbow;
+    }
+
+    private static boolean readFutureMcCrossbow() {
+        if (!Loader.isModLoaded("futuremc")) {
+            return false;
+        }
+        try {
+            Class<?> config = Class.forName("thedarkcolour.futuremc.config.FConfig");
+            Object instance = config.getField("INSTANCE").get(null);
+            Object villageAndPillage = config.getMethod("getVillageAndPillage").invoke(instance);
+            Object on = villageAndPillage.getClass().getMethod("getCrossbow").invoke(villageAndPillage);
+            return Boolean.TRUE.equals(on);
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            return true;
         }
     }
 

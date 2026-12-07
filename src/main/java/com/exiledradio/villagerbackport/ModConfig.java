@@ -1011,7 +1011,7 @@ public final class ModConfig {
         @Config.Comment({
                 "Whether this mod adds the crossbow, with Quick Charge, Multishot and Piercing.",
                 "",
-                "  AUTO  only when neither Future MC nor Crossbows Backport is installed",
+                "  AUTO  only when neither Future MC nor Crossbows Backport adds one (Future MC 0.2.x never does)",
                 "  OURS  always, alongside theirs",
                 "  OFF   never",
                 "",
