@@ -67,8 +67,14 @@ public final class SugarCane {
         }
         BlockPos pos = event.getPos();
         boolean any = false;
+        net.minecraft.world.chunk.Chunk chunk = world.getChunk(pos);
         for (EnumFacing side : event.getNotifiedSides()) {
-            if (doomed(world, pos.offset(side))) {
+            BlockPos at = pos.offset(side);
+            // Most changes have no cane beside them: read the neighbor from the changed block's chunk when it is in
+            // it (no second chunk lookup; the same state World.getBlockState gives after its height check).
+            IBlockState near = at.getX() >> 4 == chunk.x && at.getZ() >> 4 == chunk.z && !world.isOutsideBuildHeight(at)
+                    ? chunk.getBlockState(at) : world.getBlockState(at);
+            if (near.getBlock() instanceof BlockReed && doomed(world, at)) {
                 any = true;
                 break;
             }
