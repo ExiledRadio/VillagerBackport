@@ -94,6 +94,13 @@ public final class ModernTemplate {
                     && !this.props.hasKey("face")) {
                 this.props.setString("face", this.sourceProps.getString("face"));
             }
+            // The converter wrote 1.12.2's sandstone slab as variant=sand, its translation key; the
+            // property value is "sandstone". "sand" does not parse, so the slab fell back to its
+            // default, smooth stone, all over desert villages.
+            if ("sand".equals(this.props.getString("variant")) && this.names.length > 0
+                    && ("minecraft:stone_slab".equals(this.names[0]) || "minecraft:double_stone_slab".equals(this.names[0]))) {
+                this.props.setString("variant", "sandstone");
+            }
         }
 
         /** @return the state to place, or null for "place nothing" */

@@ -240,9 +240,9 @@ def map_state(full, props):
     # slabs, stairs, walls in stone
     if n.endswith("_slab"):
         base = n[: -len("_slab")]
-        variant = {"cobblestone": "cobblestone", "mossy_cobblestone": "cobblestone", "sandstone": "sand",
-                   "smooth_sandstone": "sand",
-                   "cut_sandstone": "sand", "smooth_stone": "stone", "stone": "stone", "stone_brick": "stone_brick",
+        variant = {"cobblestone": "cobblestone", "mossy_cobblestone": "cobblestone", "sandstone": "sandstone",
+                   "smooth_sandstone": "sandstone",
+                   "cut_sandstone": "sandstone", "smooth_stone": "stone", "stone": "stone", "stone_brick": "stone_brick",
                    "brick": "brick", "diorite": "quartz", "granite": "stone", "andesite": "stone",
                    "quartz": "quartz"}.get(base)
         if variant is None:
