@@ -2,6 +2,11 @@
 
 *   Fixed: on hills, a village farm's water channel could hang over the slope or sit beside another farm's crops, and ran out down the hill as soon as anything changed next to it. The ground under it is now filled in, as under a house, and a block goes beside it where nothing held it. Only new chunks change.
 *   Fixed a server crash (ConcurrentModificationException in PlayerAdvancements) when a world loaded or after `/reload` in large packs. Adding foxes, cats and pandas to Two by Two and sweet berries and suspicious stew to A Balanced Diet no longer reloads every player's advancements.
+*   Fixed: with Future MC installed, the 1.14 crossbow was missing, since this mod stepped aside for Future MC's, which Future MC 0.2.x never adds. It now steps aside only when Future MC's crossbow is on.
+*   Bad Omen, Raid Omen and Hero of the Village use current Java's `minecraft:` ids. Effects in existing worlds carry over.
+*   CraftTweaker: `mods.backport.Loom` scripts can add and remove loom patterns.
+*   Less lag when world generation places blocks next to this mod's blocks.
+*   Needs Backport Core 1.8.0 or later.
 
 # 2.9.0
 
