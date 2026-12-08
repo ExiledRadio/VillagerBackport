@@ -35,7 +35,7 @@ import java.util.Map;
  * <h2>Caching</h2>
  * Keyed on the combination that produced it, so villagers sharing a look share a texture. The
  * theoretical maximum is seven biomes times fourteen professions times five ranks, and a real world
- * uses a handful. Each is a 64x64 image, so even the pathological case is a few megabytes.
+ * uses a handful. Each is a 64x64 image (larger for an HD pack), so even the pathological case is a few megabytes.
  */
 @SideOnly(Side.CLIENT)
 public final class VillagerSkinComposer {
@@ -85,23 +85,28 @@ public final class VillagerSkinComposer {
     private static ResourceLocation build(String key, @Nullable ResourceLocation hatless,
                                           ResourceLocation[] layers) {
         try {
-            BufferedImage canvas = new BufferedImage(SIZE, SIZE, BufferedImage.TYPE_INT_ARGB);
+            // Built at the widest layer's size, so a 32x or 64x pack keeps its detail; 64 at the least.
+            BufferedImage[] images = new BufferedImage[layers.length];
+            int size = SIZE;
+            for (int i = 0; i < layers.length; i++) {
+                images[i] = layers[i] == null ? null : read(layers[i]);
+                if (images[i] != null) {
+                    size = Math.max(size, Math.min(images[i].getWidth(), 1024));
+                }
+            }
+            BufferedImage canvas = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
             Graphics2D graphics = canvas.createGraphics();
 
             boolean drewAnything = false;
-            for (ResourceLocation layer : layers) {
-                if (layer == null) {
-                    continue;
-                }
-
-                BufferedImage image = read(layer);
-                if (image != null && layer.equals(hatless)) {
-                    image = withoutHat(image);
+            for (int i = 0; i < layers.length; i++) {
+                BufferedImage image = images[i];
+                if (image != null && layers[i].equals(hatless)) {
+                    image = withoutHat(image, size);
                 }
                 if (image != null) {
                     // Default composite is source-over, which is exactly how the layers stack:
                     // transparent areas leave what is underneath showing.
-                    graphics.drawImage(image, 0, 0, SIZE, SIZE, null);
+                    graphics.drawImage(image, 0, 0, size, size, null);
                     drewAnything = true;
                 }
             }
@@ -189,13 +194,14 @@ public final class VillagerSkinComposer {
      * Clears the two hat boxes' areas, as 1.14 does by hiding them for that layer's pass: the hat at
      * 32,0 (8x10x8) and the brim at 30,47 (16x16x1). Nothing else in the layout reaches either area.
      */
-    private static BufferedImage withoutHat(BufferedImage image) {
-        BufferedImage copy = new BufferedImage(SIZE, SIZE, BufferedImage.TYPE_INT_ARGB);
+    private static BufferedImage withoutHat(BufferedImage image, int size) {
+        BufferedImage copy = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
         Graphics2D graphics = copy.createGraphics();
-        graphics.drawImage(image, 0, 0, SIZE, SIZE, null);
+        graphics.drawImage(image, 0, 0, size, size, null);
         graphics.setComposite(java.awt.AlphaComposite.Clear);
-        graphics.fillRect(32, 0, 32, 18);
-        graphics.fillRect(30, 47, 34, 17);
+        int k = size / SIZE;
+        graphics.fillRect(32 * k, 0, 32 * k, 18 * k);
+        graphics.fillRect(30 * k, 47 * k, 34 * k, 17 * k);
         graphics.dispose();
         return copy;
     }
