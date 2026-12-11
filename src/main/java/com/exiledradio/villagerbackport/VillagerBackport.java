@@ -36,7 +36,7 @@ import org.apache.logging.log4j.Logger;
         // hiding, smithing upgrades and the terrain the villages are planned on.
         // Newer releases, read by Forge's update check and Backport Core's settings screen.
         updateJSON = "https://raw.githubusercontent.com/ExiledRadio/BackportCore/main/updates/villagerbackport.json",
-        dependencies = "required-after:backportcore@[1.8.0,)",
+        dependencies = "required-after:backportcore@[1.9.0,)",
         // A client without the mod can still join a server that has it: the trading changes are all
         // server-side, and the server sends the resulting trade list the way it always does. Such a
         // client will not see this mod's blocks, so a server using them should expect it installed.
@@ -115,6 +115,9 @@ public final class VillagerBackport {
 
         // 1.14 (and 1.18) behavior changes to things 1.12.2 already has (mechanics/).
         com.exiledradio.villagerbackport.mechanics.Mechanics.preInit();
+        // Today's triggers pack advancements may use; Backport Core tests their conditions.
+        com.exiledradio.backportcore.advancement.ModernTrigger.handles("minecraft:shot_crossbow", "minecraft:voluntary_exile",
+                "minecraft:hero_of_the_village");
 
         // 1.14's look and feel (panorama, splashes, options, F3 keys) for Backport Core's presentation module.
         com.exiledradio.villagerbackport.lookfeel.LookAndFeel.preInit();

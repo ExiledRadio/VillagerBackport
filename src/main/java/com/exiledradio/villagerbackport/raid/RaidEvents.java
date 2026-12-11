@@ -110,6 +110,9 @@ public final class RaidEvents {
             player.addPotionEffect(new PotionEffect(ModEffects.raidOmen, RAID_OMEN_TICKS, omen.getAmplifier(), false, true));
         } else if (RaidManager.get(world).startOrExtend(pos, omen.getAmplifier() + 1) != null) {
             com.exiledradio.villagerbackport.block.ModStats.award(player, com.exiledradio.villagerbackport.block.ModStats.raidTrigger);
+            if (player instanceof net.minecraft.entity.player.EntityPlayerMP) {
+                com.exiledradio.backportcore.advancement.ModernTriggers.player((net.minecraft.entity.player.EntityPlayerMP) player, "minecraft:voluntary_exile");
+            }
         }
     }
 
@@ -136,6 +139,7 @@ public final class RaidEvents {
         if (RaidManager.get(world).startOrExtend(at, effect.getAmplifier() + 1) != null) {
             com.exiledradio.villagerbackport.block.ModStats.award((EntityPlayer) entity,
                     com.exiledradio.villagerbackport.block.ModStats.raidTrigger);
+            com.exiledradio.backportcore.advancement.ModernTriggers.player((net.minecraft.entity.player.EntityPlayerMP) entity, "minecraft:voluntary_exile");
         }
     }
 

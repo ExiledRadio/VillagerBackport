@@ -289,6 +289,7 @@ public final class ItemCrossbow extends Item {
 
         if (shooter instanceof EntityPlayerMP) {
             CrossbowAdvancements.shot((EntityPlayerMP) shooter);
+            com.exiledradio.backportcore.advancement.ModernTriggers.item((EntityPlayerMP) shooter, "minecraft:shot_crossbow", crossbow);
             net.minecraft.stats.StatBase stat = StatList.getObjectUseStats(crossbow.getItem());
             if (stat != null) {
                 ((EntityPlayerMP) shooter).addStat(stat);

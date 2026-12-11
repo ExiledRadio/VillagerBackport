@@ -401,6 +401,7 @@ public final class VillageRaid implements RaidView.Raid {
                 if (entity instanceof EntityPlayerMP) {
                     com.exiledradio.villagerbackport.block.ModStats.award((EntityPlayerMP) entity,
                             com.exiledradio.villagerbackport.block.ModStats.raidWin);
+                    com.exiledradio.backportcore.advancement.ModernTriggers.player((EntityPlayerMP) entity, "minecraft:hero_of_the_village");
                 }
             }
         }
