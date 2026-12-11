@@ -173,8 +173,10 @@ public final class ModernTrades {
         // another. A shuffle is the same draw. 1.14.4 drew two and kept whatever they gave.
         Collections.shuffle(pool, random);
         int added = 0;
+        // A data pack's trade_set amount (Backport Core 1.9.0), else two.
+        int count = com.exiledradio.backportcore.datapack.registry.PackTrades.villagerAmount(careerKey, tier, random, TRADES_PER_LEVEL);
         for (Trade trade : pool) {
-            if (added >= TRADES_PER_LEVEL) {
+            if (added >= count) {
                 break;
             }
             MerchantRecipe recipe = trade.offer(villager, random);
