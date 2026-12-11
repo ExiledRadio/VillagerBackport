@@ -222,6 +222,7 @@ subtitles.villagerbackport.entity.mooshroom.suspicious_milk=Mooshroom wird selts
 # --- bamboo ---
 tile.villagerbackport.bamboo.name=Bambus
 tile.villagerbackport.bamboo_sapling.name=Bambussprössling
+tile.villagerbackport.potted_bamboo.name=Eingetopfter Bambus
 tile.villagerbackport.scaffolding.name=Gerüst
 entity.villagerbackport.panda.name=Panda
 subtitles.villagerbackport.entity.panda.ambient=Panda hechelt

@@ -222,6 +222,7 @@ subtitles.villagerbackport.entity.mooshroom.suspicious_milk=Mooshroom ordeñada 
 # --- bamboo ---
 tile.villagerbackport.bamboo.name=Bambú
 tile.villagerbackport.bamboo_sapling.name=Esqueje de bambú
+tile.villagerbackport.potted_bamboo.name=Maceta con bambú
 tile.villagerbackport.scaffolding.name=Andamio
 entity.villagerbackport.panda.name=Panda
 subtitles.villagerbackport.entity.panda.ambient=Panda resuella

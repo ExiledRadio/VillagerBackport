@@ -64,6 +64,9 @@ public final class BambooContent {
     public static BlockBambooSapling bambooSapling;
     @Nullable
     public static BlockScaffolding scaffolding;
+    /** 1.14's {@code potted_bamboo}; no item. */
+    @Nullable
+    public static BlockPottedPlant pottedBamboo;
     @Nullable
     public static Item bambooItem;
     @Nullable
@@ -110,7 +113,8 @@ public final class BambooContent {
         bamboo = named(new BlockBamboo(), "bamboo");
         bambooSapling = named(new BlockBambooSapling(), "bamboo_sapling");
         scaffolding = named(new BlockScaffolding(), "scaffolding");
-        event.getRegistry().registerAll(bamboo, bambooSapling, scaffolding);
+        pottedBamboo = named(new BlockPottedPlant(() -> bambooItem), "potted_bamboo");
+        event.getRegistry().registerAll(bamboo, bambooSapling, scaffolding, pottedBamboo);
     }
 
     private static <T extends Block> T named(T block, String name) {
@@ -136,6 +140,7 @@ public final class BambooContent {
         CreativePlacement.place(scaffolding);
 
         event.getRegistry().registerAll(bambooItem, scaffoldingItem);
+        pottedBamboo.link();
 
         // 1.14's fire spread: both catch and burn like leaves.
         Blocks.FIRE.setFireInfo(bamboo, 60, 60);
@@ -246,6 +251,14 @@ public final class BambooContent {
     public static void registerRecipes(RegistryEvent.Register<IRecipe> event) {
         if (enabled()) {
             BambooFutureMc.hide(event.getRegistry());
+        }
+    }
+
+    /** An empty pot right-clicked with bamboo takes it (1.14's {@code FlowerPotBlock.use}). */
+    @SubscribeEvent
+    public static void pot(net.minecraftforge.event.entity.player.PlayerInteractEvent.RightClickBlock event) {
+        if (pottedBamboo != null) {
+            BlockPottedPlant.fill(event);
         }
     }
 

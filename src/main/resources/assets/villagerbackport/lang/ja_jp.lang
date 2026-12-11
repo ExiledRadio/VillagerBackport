@@ -222,6 +222,7 @@ subtitles.villagerbackport.entity.mooshroom.suspicious_milk=ムーシュルー�
 # --- bamboo ---
 tile.villagerbackport.bamboo.name=竹
 tile.villagerbackport.bamboo_sapling.name=タケノコ
+tile.villagerbackport.potted_bamboo.name=竹入り植木鉢
 tile.villagerbackport.scaffolding.name=足場
 entity.villagerbackport.panda.name=パンダ
 subtitles.villagerbackport.entity.panda.ambient=パンダが息切れする

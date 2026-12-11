@@ -222,6 +222,7 @@ subtitles.villagerbackport.entity.mooshroom.suspicious_milk=哞菇：被挤出�
 # --- bamboo ---
 tile.villagerbackport.bamboo.name=竹子
 tile.villagerbackport.bamboo_sapling.name=竹笋
+tile.villagerbackport.potted_bamboo.name=竹子盆栽
 tile.villagerbackport.scaffolding.name=脚手架
 entity.villagerbackport.panda.name=熊猫
 subtitles.villagerbackport.entity.panda.ambient=熊猫：喘息

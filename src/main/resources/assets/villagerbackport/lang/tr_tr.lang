@@ -222,6 +222,7 @@ subtitles.villagerbackport.entity.mooshroom.suspicious_milk=Mooshroom şüpheli 
 # --- bamboo ---
 tile.villagerbackport.bamboo.name=Bambu
 tile.villagerbackport.bamboo_sapling.name=Bambu Filizi
+tile.villagerbackport.potted_bamboo.name=Bambu Saksısı
 tile.villagerbackport.scaffolding.name=İskele
 entity.villagerbackport.panda.name=Panda
 subtitles.villagerbackport.entity.panda.ambient=Panda nefes alıyor

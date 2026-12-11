@@ -222,6 +222,7 @@ subtitles.villagerbackport.entity.mooshroom.suspicious_milk=무시룸에게서 �
 # --- bamboo ---
 tile.villagerbackport.bamboo.name=대나무
 tile.villagerbackport.bamboo_sapling.name=죽순
+tile.villagerbackport.potted_bamboo.name=화분에 심은 대나무
 tile.villagerbackport.scaffolding.name=비계
 entity.villagerbackport.panda.name=판다
 subtitles.villagerbackport.entity.panda.ambient=판다가 헐떡임

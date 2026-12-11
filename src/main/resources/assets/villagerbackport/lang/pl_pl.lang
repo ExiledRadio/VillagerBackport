@@ -222,6 +222,7 @@ subtitles.villagerbackport.entity.mooshroom.suspicious_milk=Podejrzane dojenie m
 # --- bamboo ---
 tile.villagerbackport.bamboo.name=Bambus
 tile.villagerbackport.bamboo_sapling.name=Pęd bambusa
+tile.villagerbackport.potted_bamboo.name=Bambus w doniczce
 tile.villagerbackport.scaffolding.name=Rusztowanie
 entity.villagerbackport.panda.name=Panda
 subtitles.villagerbackport.entity.panda.ambient=Panda dyszy

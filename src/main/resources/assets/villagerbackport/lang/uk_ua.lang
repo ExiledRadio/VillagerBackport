@@ -222,6 +222,7 @@ subtitles.villagerbackport.entity.mooshroom.suspicious_milk=Мушрум під�
 # --- bamboo ---
 tile.villagerbackport.bamboo.name=Бамбук
 tile.villagerbackport.bamboo_sapling.name=Саджанець бамбука
+tile.villagerbackport.potted_bamboo.name=Бамбук у горщику
 tile.villagerbackport.scaffolding.name=Риштування
 entity.villagerbackport.panda.name=Панда
 subtitles.villagerbackport.entity.panda.ambient=Панда пихтить

@@ -47,6 +47,7 @@ public final class SelfTestRunner {
             new FletchingSelfTest(),
             new VillageNamesSelfTest(),
             new com.exiledradio.villagerbackport.bamboo.BambooWeightSelfTest(),
+            new com.exiledradio.villagerbackport.bamboo.PottedBambooSelfTest(),
             new com.exiledradio.villagerbackport.village.modern.DesertSlabSelfTest(),
     };
 
