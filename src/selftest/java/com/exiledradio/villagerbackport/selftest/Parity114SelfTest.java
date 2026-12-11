@@ -501,8 +501,8 @@ public final class Parity114SelfTest implements SelfTest {
         }
         c.ok(ModSounds.barrelOpen != null && ModSounds.barrelClose != null, "the barrel has its own open and close sounds");
         for (String file : new String[]{"barrel/close", "lantern/break1", "lantern/place6"}) {
-            c.ok(Parity114SelfTest.class.getResource("/assets/villagerbackport/sounds/block/" + file + ".ogg") != null,
-                    file + ".ogg is in the jar");
+            c.ok(Parity114SelfTest.class.getResource("/assets/backportcore/sounds/modern/block/" + file + ".ogg") != null,
+                    file + ".ogg is in Core's jar");
         }
 
         // The grindstone.

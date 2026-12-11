@@ -133,7 +133,7 @@ public final class JobUniqueSelfTest implements SelfTest {
 
         // reload: every villager saved and loaded, and the registry with it
         Map<BlockPos, Integer> before = holders();
-        Map<BlockPos, UUID> ticketsBefore = PoiTickets.holdersForTest(PoiTickets.Kind.JOB, this.world);
+        Map<BlockPos, UUID> ticketsBefore = ours(PoiTickets.holdersForTest(PoiTickets.Kind.JOB, this.world));
         List<NBTTagCompound> all = new ArrayList<NBTTagCompound>();
         for (EntityVillager v : new ArrayList<EntityVillager>(this.ticked)) {
             all.add(unload(v));
@@ -152,7 +152,7 @@ public final class JobUniqueSelfTest implements SelfTest {
         }
         c.eq(before, holders(), "reload: the same claims after a save and load");
         c.eq(4, ticketsBefore.size(), "reload: the register held all four workstations before the save");
-        c.eq(ticketsBefore, PoiTickets.holdersForTest(PoiTickets.Kind.JOB, this.world),
+        c.eq(ticketsBefore, ours(PoiTickets.holdersForTest(PoiTickets.Kind.JOB, this.world)),
                 "reload: the register holds the same tickets after a save and load");
         c.ok(ticketsMatchClaims(ticketsBefore), "reload: every ticket's holder is the villager carrying that claim");
         int reloadMax = run("reload", 600);
@@ -248,6 +248,17 @@ public final class JobUniqueSelfTest implements SelfTest {
     }
 
     /** Holders per workstation, loaded villagers and unloaded saved ones together. */
+    /** The register's tickets on this test's workstations: a village the world made nearby has its own. */
+    private Map<BlockPos, UUID> ours(Map<BlockPos, UUID> tickets) {
+        Map<BlockPos, UUID> out = new HashMap<BlockPos, UUID>();
+        for (Map.Entry<BlockPos, UUID> e : tickets.entrySet()) {
+            if (this.sites.contains(e.getKey())) {
+                out.put(e.getKey(), e.getValue());
+            }
+        }
+        return out;
+    }
+
     private Map<BlockPos, Integer> holders() {
         Map<BlockPos, Integer> out = new HashMap<BlockPos, Integer>();
         List<EntityVillager> loaded = this.world.getEntitiesWithinAABB(EntityVillager.class,
