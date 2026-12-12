@@ -58,7 +58,21 @@ public class RenderCat extends RenderLiving<EntityCat> {
     @Override
     protected ResourceLocation getEntityTexture(EntityCat cat) {
         int type = cat.getCatType();
-        return (newBaby(cat) ? BABY_TEXTURES : TEXTURES)[type >= 0 && type < TEXTURES.length ? type : 0];
+        boolean baby = newBaby(cat);
+        String pack = cat.packType();
+        if (pack != null || com.exiledradio.backportcore.datapack.registry.MobVariants.packChanged(com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.CAT)) {
+            // A data pack's coat, or one of ours a pack drew anew (Backport Core 1.9.0's cat_variant).
+            com.exiledradio.backportcore.datapack.registry.MobVariants.Variant v = com.exiledradio.backportcore.datapack.registry.MobVariants.get(com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.CAT,
+                    pack != null ? pack : "minecraft:" + EntityCat.TYPES[type >= 0 && type < TEXTURES.length ? type : 0]);
+            ResourceLocation t = v == null ? null : v.texture(baby ? "baby_adult" : "adult");
+            if (t == null && v != null && baby) {
+                t = v.texture("adult");
+            }
+            if (t != null && (pack != null || !"minecraft".equals(t.getNamespace()))) {
+                return t;
+            }
+        }
+        return (baby ? BABY_TEXTURES : TEXTURES)[type >= 0 && type < TEXTURES.length ? type : 0];
     }
 
     @Override

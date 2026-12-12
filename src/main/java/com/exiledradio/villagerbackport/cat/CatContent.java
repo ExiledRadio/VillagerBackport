@@ -91,6 +91,7 @@ public final class CatContent {
                 .id(new ResourceLocation(VillagerBackport.MOD_ID, "cat"), CAT_ID)
                 .name(VillagerBackport.MOD_ID + ".cat").egg(EGG_PRIMARY, EGG_SECONDARY)
                 .tracker(80, 3, true).build());
+        EntityCat.registerVariants();
 
         // Registered here rather than from a static block: the entity registry event is the first
         // point where the config is known to be loaded and the bus is ready.

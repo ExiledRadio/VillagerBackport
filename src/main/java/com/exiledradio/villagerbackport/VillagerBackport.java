@@ -132,6 +132,9 @@ public final class VillagerBackport {
                 () -> ModConfig.workstations.netheriteNameMatching,
                 () -> ModConfig.workstations.removeCraftingUpgrades);
         registerTweaks();
+        // Data packs' merchant_predicate minecraft:villager/variant reads this mod's biome types (Core 1.9.0).
+        com.exiledradio.backportcore.datapack.registry.PackTrades.villagerType(
+                com.exiledradio.villagerbackport.data.VillagerTypes::of);
         com.exiledradio.backportcore.shared.SharedBlocks.axeStripping(() -> ModConfig.villageBlocks.axeStripping);
         net.minecraftforge.fml.common.network.NetworkRegistry.INSTANCE.registerGuiHandler(this, new GuiHandler());
 

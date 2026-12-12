@@ -89,6 +89,11 @@ public class EntityCat extends EntityTameable {
             new ResourceLocation("villagerbackport", "entities/cat"));
 
     private static final DataParameter<Integer> TYPE = EntityDataManager.createKey(EntityCat.class, DataSerializers.VARINT);
+    /**
+     * A data pack's new coat (Backport Core 1.9.0's {@code cat_variant}): its id, else empty. Its {@code CatType} is
+     * the int Core keeps for it (1000 and up), which a client on a server does not know, so the id is sent too.
+     */
+    private static final DataParameter<String> PACK_TYPE = EntityDataManager.createKey(EntityCat.class, DataSerializers.STRING);
     private static final DataParameter<Boolean> LYING = EntityDataManager.createKey(EntityCat.class, DataSerializers.BOOLEAN);
     private static final DataParameter<Boolean> RELAXED = EntityDataManager.createKey(EntityCat.class, DataSerializers.BOOLEAN);
     private static final DataParameter<Integer> COLLAR = EntityDataManager.createKey(EntityCat.class, DataSerializers.VARINT);
@@ -173,6 +178,7 @@ public class EntityCat extends EntityTameable {
     protected void entityInit() {
         super.entityInit();
         this.dataManager.register(TYPE, 1);
+        this.dataManager.register(PACK_TYPE, "");
         this.dataManager.register(LYING, false);
         this.dataManager.register(RELAXED, false);
         this.dataManager.register(COLLAR, EnumDyeColor.RED.getMetadata());
@@ -187,14 +193,55 @@ public class EntityCat extends EntityTameable {
     }
 
     public void setCatType(int type) {
-        if (type < 0 || type >= TYPES.length) {
+        String pack = "";
+        if (type >= 1000) {
+            // A data pack's coat: its int stays saved even while its pack is away, so putting the pack back restores it.
+            String id = com.exiledradio.backportcore.datapack.registry.MobVariants.byInt(com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.CAT, type);
+            if (id == null) {
+                type = this.rand.nextInt(10);
+            } else {
+                pack = id;
+            }
+        } else if (type < 0 || type >= TYPES.length) {
             type = this.rand.nextInt(10);
         }
         this.dataManager.set(TYPE, type);
+        this.dataManager.set(PACK_TYPE, pack);
     }
 
+    /** @return a data pack's new coat's id, or null for one of the eleven */
+    @Nullable
+    public String packType() {
+        String id = this.dataManager.get(PACK_TYPE);
+        return id.isEmpty() ? null : id;
+    }
+
+    /** @return the coat's name (an advancement criterion); a data pack's new coat's id */
     public String getTypeName() {
-        return TYPES[MathHelper.clamp(getCatType(), 0, TYPES.length - 1)];
+        String pack = packType();
+        return pack != null ? pack : TYPES[MathHelper.clamp(getCatType(), 0, TYPES.length - 1)];
+    }
+
+    /**
+     * Registers the eleven with Backport Core's {@code cat_variant} (1.9.0), each bound to its {@code CatType}, by
+     * 1.14's rule: any coat at random, the black one only under a full moon or always in a witch hut.
+     */
+    static void registerVariants() {
+        for (int i = 0; i < TYPES.length; i++) {
+            java.util.Map<String, ResourceLocation> tex = new java.util.LinkedHashMap<String, ResourceLocation>();
+            tex.put("adult", new ResourceLocation(com.exiledradio.villagerbackport.VillagerBackport.MOD_ID, "textures/entity/cat/" + TYPES[i] + ".png"));
+            tex.put("baby_adult", new ResourceLocation(com.exiledradio.villagerbackport.VillagerBackport.MOD_ID, "textures/entity/cat/cat_" + TYPES[i] + "_baby.png"));
+            java.util.List<com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn> spawns = new java.util.ArrayList<com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn>();
+            if (i == ALL_BLACK) {
+                spawns.add(new com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn((world, pos) -> CatSpawner.isWitchHut(world, pos), 1));
+                spawns.add(new com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn((world, pos) -> world.getCurrentMoonPhaseFactor() > 0.9F, 0));
+            } else {
+                spawns.add(new com.exiledradio.backportcore.datapack.registry.MobVariants.Spawn(null, 0));
+            }
+            ResourceLocation id = new ResourceLocation("minecraft", TYPES[i]);
+            com.exiledradio.backportcore.datapack.registry.MobVariants.register(com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.CAT, id, tex, "normal", spawns, Integer.valueOf(i));
+            com.exiledradio.backportcore.datapack.registry.MobVariants.bindInt(com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.CAT, id.toString(), i);
+        }
     }
 
     public boolean isLying() {
@@ -553,6 +600,19 @@ public class EntityCat extends EntityTameable {
     @Nullable
     public IEntityLivingData onInitialSpawn(DifficultyInstance difficulty, @Nullable IEntityLivingData data) {
         data = super.onInitialSpawn(difficulty, data);
+        if (com.exiledradio.backportcore.datapack.registry.MobVariants.packChanged(com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.CAT)) {
+            // A data pack changed or added coats: today's pick over them all (Backport Core 1.9.0).
+            BlockPos pos = new BlockPos(this);
+            String id = com.exiledradio.backportcore.datapack.registry.MobVariants.pick(com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.CAT, this.world, pos, this.rand);
+            if (id != null) {
+                Object own = com.exiledradio.backportcore.datapack.registry.MobVariants.owner(com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.CAT, id);
+                setCatType(own instanceof Integer ? (Integer) own : com.exiledradio.backportcore.datapack.registry.MobVariants.intId(com.exiledradio.backportcore.datapack.registry.MobVariants.Kind.CAT, id));
+                if (CatSpawner.isWitchHut(this.world, pos)) {
+                    this.enablePersistence();
+                }
+                return data;
+            }
+        }
         if (this.world.getCurrentMoonPhaseFactor() > 0.9F) {
             setCatType(this.rand.nextInt(11));
         } else {

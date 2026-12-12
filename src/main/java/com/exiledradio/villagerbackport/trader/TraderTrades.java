@@ -95,11 +95,16 @@ public final class TraderTrades {
         // 1.14 to 1.20: five ordinary and one special, nothing bought. 1.21 added the buying pool and a second special.
         boolean modern = TradeVersion.current().atLeast(TradeVersion.V1_21);
         if (modern) {
-            pick(list, pool(BUYING, TradeRegistry.TraderPool.BUYING), BUYING_PICKS, random);
+            pick(list, pool(BUYING, TradeRegistry.TraderPool.BUYING), amount(TradeRegistry.TraderPool.BUYING, BUYING_PICKS, random), random);
         }
-        pick(list, pool(SPECIAL, TradeRegistry.TraderPool.SPECIAL), modern ? SPECIAL_PICKS : 1, random);
-        pick(list, pool(ORDINARY, TradeRegistry.TraderPool.ORDINARY), ORDINARY_PICKS, random);
+        pick(list, pool(SPECIAL, TradeRegistry.TraderPool.SPECIAL), amount(TradeRegistry.TraderPool.SPECIAL, modern ? SPECIAL_PICKS : 1, random), random);
+        pick(list, pool(ORDINARY, TradeRegistry.TraderPool.ORDINARY), amount(TradeRegistry.TraderPool.ORDINARY, ORDINARY_PICKS, random), random);
         return list;
+    }
+
+    /** @return how many to pick from a pool: a data pack's {@code trade_set} amount (Backport Core 1.9.0), else ours */
+    private static int amount(TradeRegistry.TraderPool pool, int own, Random random) {
+        return com.exiledradio.backportcore.datapack.registry.PackTrades.traderAmount(pool, random, own);
     }
 
     /** @return every trade the three pools can produce in this game, one example each - for listings */
