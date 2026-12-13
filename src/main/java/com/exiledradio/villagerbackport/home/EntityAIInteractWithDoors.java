@@ -1,8 +1,7 @@
 package com.exiledradio.villagerbackport.home;
 
-import net.minecraft.block.Block;
+import com.exiledradio.backportcore.entity.DoorPath;
 import net.minecraft.block.BlockDoor;
-import net.minecraft.block.material.Material;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.ai.EntityAIBase;
 import net.minecraft.entity.passive.EntityVillager;
@@ -156,12 +155,8 @@ public final class EntityAIInteractWithDoors extends EntityAIBase {
         return new BlockPos(p.x, p.y, p.z);
     }
 
-    /** @return true for the lower or upper half of a wooden door (the game's {@code WOODEN_DOORS} tag) */
+    /** @return true for the lower or upper half of a wooden or copper door (the game's {@code MOB_INTERACTABLE_DOORS} tag) */
     static boolean isWoodenDoor(@Nullable IBlockState state) {
-        if (state == null) {
-            return false;
-        }
-        Block block = state.getBlock();
-        return block instanceof BlockDoor && state.getMaterial() == Material.WOOD;
+        return state != null && DoorPath.opensByHand(state);
     }
 }

@@ -1,5 +1,6 @@
 # Next version
 
+*   Villagers open copper doors, as in current Java, with a Tricky Trials Backport that marks them for Backport Core.
 *   Fixed: a barrel named in an anvil lost its name when the world was loaded again.
 
 # 2.9.2
