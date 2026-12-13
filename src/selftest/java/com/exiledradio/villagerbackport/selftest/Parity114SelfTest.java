@@ -500,6 +500,11 @@ public final class Parity114SelfTest implements SelfTest {
                     && lantern.getSoundType().getPlaceSound() == ModSounds.lanternPlace, "a lantern sounds like 1.14's lantern");
         }
         c.ok(ModSounds.barrelOpen != null && ModSounds.barrelClose != null, "the barrel has its own open and close sounds");
+        com.exiledradio.villagerbackport.block.TileEntityBarrel named = new com.exiledradio.villagerbackport.block.TileEntityBarrel();
+        named.setCustomName("Loot");
+        com.exiledradio.villagerbackport.block.TileEntityBarrel loaded = new com.exiledradio.villagerbackport.block.TileEntityBarrel();
+        loaded.readFromNBT(named.writeToNBT(new net.minecraft.nbt.NBTTagCompound()));
+        c.ok(loaded.hasCustomName() && "Loot".equals(loaded.getName()), "a named barrel keeps its name when it is saved and loaded");
         for (String file : new String[]{"barrel/close", "lantern/break1", "lantern/place6"}) {
             c.ok(Parity114SelfTest.class.getResource("/assets/backportcore/sounds/modern/block/" + file + ".ogg") != null,
                     file + ".ogg is in Core's jar");

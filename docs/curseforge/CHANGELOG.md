@@ -1,3 +1,7 @@
+# Next version
+
+*   Fixed: a barrel named in an anvil lost its name when the world was loaded again.
+
 # 2.9.2
 
 *   Fixed: on hills, a village farm's water channel could hang over the slope or sit beside another farm's crops, and ran out down the hill as soon as anything changed next to it. The ground under it is now filled in, as under a house, and a block goes beside it where nothing held it. Only new chunks change.
