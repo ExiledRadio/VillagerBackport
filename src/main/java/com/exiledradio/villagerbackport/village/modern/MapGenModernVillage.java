@@ -319,6 +319,21 @@ public class MapGenModernVillage extends MapGenVillage {
         return typeAt(world.getBiomeProvider().getBiome(new net.minecraft.util.math.BlockPos((chunkX << 4) + 9, 0, (chunkZ << 4) + 9)));
     }
 
+    /** @return the id of the village with a piece at this position, "" for none, or null in a 1.12.2 one */
+    @javax.annotation.Nullable
+    public String idInside(net.minecraft.world.World world, net.minecraft.util.math.BlockPos pos) {
+        if (this.world == null) {
+            this.world = world;
+        }
+        initializeStructureData(world);
+        StructureStart start = getStructureAt(pos);
+        if (start == null) {
+            return "";
+        }
+        ModernVillageStart.Type type = startTypeAt(world, start.getChunkPosX(), start.getChunkPosZ());
+        return type == null ? null : VillageLocate.id(type);
+    }
+
     /** @return the overworld's village generator if it is this one and builds 1.14 villages, else null */
     @javax.annotation.Nullable
     public static MapGenModernVillage of(net.minecraft.world.World world) {

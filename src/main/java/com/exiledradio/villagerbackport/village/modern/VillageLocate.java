@@ -58,6 +58,15 @@ public final class VillageLocate {
             });
         }, ids);
         StructureLocate.tag("minecraft:village", ids);
+        // Core 1.9.0: data packs' location tests ("structures"), which tell one village type from another.
+        StructureLocate.inside((world, pos) -> {
+            MapGenModernVillage villages = MapGenModernVillage.of(world);
+            return villages == null ? null : villages.idInside(world, pos);
+        }, ids);
+        StructureLocate.inside((world, pos) -> {
+            MapGenOutpost outposts = MapGenOutpost.of(world);
+            return outposts == null ? null : outposts.idInside(world, pos);
+        }, "minecraft:pillager_outpost");
 
         StructureLocate.placement("minecraft:pillager_outposts", world -> {
             MapGenOutpost outposts = MapGenOutpost.of(world);

@@ -93,6 +93,13 @@ public class MapGenOutpost extends MapGenStructure {
         return outposts;
     }
 
+    /** @return the outpost's id if one of its pieces is at this position, else "" */
+    public String idInside(World world, net.minecraft.util.math.BlockPos pos) {
+        this.world = world;
+        initializeStructureData(world);
+        return getStructureAt(pos) == null ? "" : "minecraft:pillager_outpost";
+    }
+
     /**
      * Outposts are this mod's own raid content: only with this mod's raids, only in the overworld,
      * only where structures are on, and only where the terrain can be predicted to plan on.
