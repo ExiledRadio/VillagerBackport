@@ -71,8 +71,9 @@ public class ModernVillagePiece extends StructureComponent
     private BlockPos pos;
     private int groundLevelDelta;
     private Rotation rotation;
-    /** Built from 1.18.2's templates (see ModernTemplate.get(String, boolean)). Saved only when set. */
-    private boolean modern;
+    private Layout layout = Layout.V1_14;
+    /** 26.3's jigsaw junctions, three ints each (see {@link #junctions}); none in a piece laid out otherwise. */
+    private int[] junctions = new int[0];
 
     /** For loading from disk. */
     /** @return the 1.14 pool this piece was drawn from, e.g. {@code village/plains/streets} */
@@ -84,9 +85,9 @@ public class ModernVillagePiece extends StructureComponent
     }
 
     ModernVillagePiece(ModernPools.Element element, BlockPos pos, int groundLevelDelta, Rotation rotation,
-                       StructureBoundingBox box, boolean modern) {
+                       StructureBoundingBox box, Layout layout) {
         super(0);
-        this.modern = modern;
+        this.layout = layout;
         this.poolName = element.pool.name;
         this.elementIndex = element.index;
         this.pos = pos;
@@ -96,7 +97,7 @@ public class ModernVillagePiece extends StructureComponent
     }
 
     ModernPools.Element element() {
-        ModernPools.Pool pool = ModernPools.get(this.poolName);
+        ModernPools.Pool pool = ModernPools.get(this.poolName, this.layout);
         if (pool == null || this.elementIndex < 0 || this.elementIndex >= pool.distinct.size()) {
             return new ModernPools.EmptyElement();
         }
@@ -122,10 +123,18 @@ public class ModernVillagePiece extends StructureComponent
         return element().projection == ModernPools.Projection.RIGID;
     }
 
-    /** 1.14's jigsaw junctions are not kept by the assembler. */
+    /** Where a joint met the ground; the 1.18 terrain is shaped around these too. Kept for 26.3's layout alone. */
     @Override
     public int[] junctions() {
-        return new int[0];
+        return this.junctions;
+    }
+
+    void addJunction(int x, int groundY, int z) {
+        int n = this.junctions.length;
+        this.junctions = java.util.Arrays.copyOf(this.junctions, n + 3);
+        this.junctions[n] = x;
+        this.junctions[n + 1] = groundY;
+        this.junctions[n + 2] = z;
     }
 
     @Override
@@ -143,8 +152,9 @@ public class ModernVillagePiece extends StructureComponent
         tag.setInteger("PosZ", this.pos.getZ());
         tag.setInteger("GroundLevelDelta", this.groundLevelDelta);
         tag.setString("Rotation", this.rotation.name());
-        if (this.modern) {
-            tag.setBoolean("Modern", true);
+        this.layout.write(tag);
+        if (this.junctions.length > 0) {
+            tag.setIntArray("Junctions", this.junctions);
         }
     }
 
@@ -159,7 +169,8 @@ public class ModernVillagePiece extends StructureComponent
         } catch (IllegalArgumentException e) {
             this.rotation = Rotation.NONE;
         }
-        this.modern = tag.getBoolean("Modern");
+        this.layout = Layout.read(tag);
+        this.junctions = tag.getIntArray("Junctions");
     }
 
     @Override
@@ -202,7 +213,7 @@ public class ModernVillagePiece extends StructureComponent
     }
 
     private void placeTemplate(ModernPools.SingleElement element, World world, Random random, StructureBoundingBox area) {
-        ModernTemplate template = element.template(this.modern);
+        ModernTemplate template = element.template(this.layout);
         boolean rigid = element.projection == ModernPools.Projection.RIGID;
         int floor = this.boundingBox.minY + this.groundLevelDelta;
         Set<Long> foundation = new HashSet<Long>();
@@ -246,11 +257,11 @@ public class ModernVillagePiece extends StructureComponent
 
             // 1.18.2 runs a terrain-matching piece's processors before it drops the block onto the ground (its
             // GravityProcessor comes last), so their rolls and their world tests are at the piece's own height.
-            BlockPos ruleAt = this.modern && !rigid ? new BlockPos(x, this.pos.getY() + rel.getY(), z) : at;
-            if (!ModernPools.keeps(element, ruleAt, this.modern)) {
+            BlockPos ruleAt = this.layout.modern() && !rigid ? new BlockPos(x, this.pos.getY() + rel.getY(), z) : at;
+            if (!ModernPools.keeps(element, ruleAt, this.layout.modern())) {
                 continue;
             }
-            state = ModernPools.process(element.processors, entry, state, world, ruleAt, this.modern);
+            state = ModernPools.process(element.processors, entry, state, world, ruleAt, this.layout.modern());
             if (state == null) {
                 continue;
             }

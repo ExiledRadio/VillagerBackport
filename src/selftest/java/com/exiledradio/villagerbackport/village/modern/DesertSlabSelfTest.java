@@ -63,7 +63,7 @@ public final class DesertSlabSelfTest implements SelfTest {
         List<String> bad = new ArrayList<String>();
         int sandstoneSlabs = 0;
         for (String location : locations) {
-            ModernTemplate template = ModernTemplate.get(location);
+            ModernTemplate template = ModernTemplate.get(location, Layout.V1_14);
             for (ModernTemplate.PaletteEntry entry : template.palette) {
                 if (entry.names.length == 0) {
                     continue;

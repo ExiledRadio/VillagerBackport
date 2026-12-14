@@ -44,7 +44,7 @@ public final class FisherPoolSelfTest implements SelfTest {
             }
         }
 
-        ModernTemplate template = ModernTemplate.get(LOCATION);
+        ModernTemplate template = ModernTemplate.get(LOCATION, com.exiledradio.villagerbackport.village.modern.Layout.V1_14);
         BlockPos size = (BlockPos) field(template, "size");
         for (int x = -2; x < size.getX() + 2; x++) {
             for (int z = -2; z < size.getZ() + 2; z++) {
@@ -66,9 +66,11 @@ public final class FisherPoolSelfTest implements SelfTest {
         StructureBoundingBox box = new StructureBoundingBox(at, at.add(size.getX() - 1, size.getY() - 1, size.getZ() - 1));
         Constructor<ModernVillagePiece> ctor = ModernVillagePiece.class.getDeclaredConstructor(
                 Class.forName("com.exiledradio.villagerbackport.village.modern.ModernPools$Element"),
-                BlockPos.class, int.class, Rotation.class, StructureBoundingBox.class, boolean.class);
+                BlockPos.class, int.class, Rotation.class, StructureBoundingBox.class,
+                com.exiledradio.villagerbackport.village.modern.Layout.class);
         ctor.setAccessible(true);
-        ModernVillagePiece piece = ctor.newInstance(element, at, 0, Rotation.NONE, box, false);
+        ModernVillagePiece piece = ctor.newInstance(element, at, 0, Rotation.NONE, box,
+                com.exiledradio.villagerbackport.village.modern.Layout.V1_14);
         piece.addComponentParts(world, new Random(1), box);
 
         Object[] palette = (Object[]) field(template, "palette");

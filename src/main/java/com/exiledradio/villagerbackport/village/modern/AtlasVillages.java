@@ -157,7 +157,7 @@ public final class AtlasVillages {
         if (!"VBP_ModernPiece".equals(id)) {
             return null;
         }
-        String location = location(child.getString("Pool"), child.getInteger("Element"));
+        String location = location(child.getString("Pool"), child.getInteger("Element"), Layout.read(child));
         if (location == null) {
             return null;
         }
@@ -199,8 +199,8 @@ public final class AtlasVillages {
         return "npcVillageHut";
     }
 
-    private static String location(String pool, int index) {
-        ModernPools.Pool p = ModernPools.get(pool);
+    private static String location(String pool, int index, Layout layout) {
+        ModernPools.Pool p = ModernPools.get(pool, layout);
         if (p == null || index < 0 || index >= p.distinct.size()) {
             return null;
         }

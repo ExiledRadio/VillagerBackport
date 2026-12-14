@@ -49,3 +49,16 @@ It converts both versions and writes the 1.18.2 file to `structures/v1_18/` wher
 jigsaws or entities differ, after putting 1.18.2's renamed blocks and new properties back to 1.14's. A 1.18.2
 jigsaw keeps its name, target, top and joint; a 1.14 one keeps its attachment type, which is both its name and its
 target.
+
+## 26.3's changes
+
+Villages and outposts on 1.18 terrain are laid out as 26.3 lays them out. Since 1.18.2 Mojang changed five structure
+files (the three desert town centers, the new `camel_spawn` and `feature_cage_with_allays`; a sixth has one farmland
+block wetter) and two pools (`village/desert/camel`, `pillager_outpost/features`). With 26.3's `data/minecraft/`:
+
+```
+python -I tools/village-port/convert263.py v18/data/minecraft v26/data/minecraft src/main/resources/assets/villagerbackport
+```
+
+It writes them to `structures/v26_3/`. They stay apart from 1.14's because saved pieces name their element by its
+index in the pool.

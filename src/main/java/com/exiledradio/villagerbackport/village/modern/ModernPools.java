@@ -36,6 +36,8 @@ public final class ModernPools {
     public static final String EMPTY = "empty";
 
     private static Map<String, Pool> pools;
+    /** The pools 26.3 changed or added. */
+    private static Map<String, Pool> pools263;
 
     public enum Projection {
         RIGID,
@@ -50,8 +52,8 @@ public final class ModernPools {
         final List<Element> expanded = new ArrayList<Element>();
         /** Each distinct element once, in file order. Pieces save their element as an index into this. */
         final List<Element> distinct = new ArrayList<Element>();
-        private int maxHeight = Integer.MIN_VALUE;
-        private int maxHeight118 = Integer.MIN_VALUE;
+        /** {@link #maxHeight} by layout, measured once; the index is the layout's ordinal. */
+        private final int[] maxHeight = {Integer.MIN_VALUE, Integer.MIN_VALUE, Integer.MIN_VALUE};
 
         Pool(String name, String fallback) {
             this.name = name;
@@ -63,26 +65,14 @@ public final class ModernPools {
             return this.expanded.get(random.nextInt(this.expanded.size()));
         }
 
-        /** {@code func_214943_b}: every weighted entry, shuffled. */
-        List<Element> shuffled(Random random) {
-            return shuffled(random, false);
-        }
-
         /**
-         * @param fastutil shuffled as 1.18.2's {@code StructureTemplatePool.getShuffledTemplates} does, with fastutil's
-         *                 {@code ObjectArrays.shuffle}: the same swaps as {@code Collections.shuffle}, but it also draws
-         *                 {@code nextInt(1)} for the last element, so the random ends one draw further on
+         * {@code func_214943_b}: every weighted entry, shuffled. 26.3's {@code Util.shuffle} makes the same draws. (1.18.2
+         * shuffled with fastutil, which draws {@code nextInt(1)} once more per pool; doing that here laid villages out
+         * unlike today's from the first street on.)
          */
-        List<Element> shuffled(Random random, boolean fastutil) {
+        List<Element> shuffled(Random random) {
             List<Element> copy = new ArrayList<Element>(this.expanded);
-            if (!fastutil) {
-                Collections.shuffle(copy, random);
-                return copy;
-            }
-            for (int i = copy.size(); i-- != 0; ) {
-                int p = random.nextInt(i + 1);
-                copy.set(p, copy.set(i, copy.get(p)));
-            }
+            Collections.shuffle(copy, random);
             return copy;
         }
 
@@ -90,25 +80,15 @@ public final class ModernPools {
             return this.expanded.size();
         }
 
-        /**
-         * {@code func_214945_a}: the tallest element, for reserving room above a piece.
-         *
-         * @param modern measured on 1.18.2's templates (see {@link ModernTemplate#get(String, boolean)})
-         */
-        int maxHeight(boolean modern) {
-            int cached = modern ? this.maxHeight118 : this.maxHeight;
+        /** {@code func_214945_a}: the tallest element in that layout's templates, for reserving room above a piece. */
+        int maxHeight(Layout layout) {
+            int cached = this.maxHeight[layout.ordinal()];
             if (cached == Integer.MIN_VALUE) {
-                int max = 0;
+                cached = 0;
                 for (Element e : this.expanded) {
-                    StructureBoundingBox box = e.boundingBox(BlockPos.ORIGIN, Rotation.NONE, modern);
-                    max = Math.max(max, box.getYSize());
+                    cached = Math.max(cached, e.boundingBox(BlockPos.ORIGIN, Rotation.NONE, layout).getYSize());
                 }
-                cached = max;
-                if (modern) {
-                    this.maxHeight118 = max;
-                } else {
-                    this.maxHeight = max;
-                }
+                this.maxHeight[layout.ordinal()] = cached;
             }
             return cached;
         }
@@ -126,22 +106,13 @@ public final class ModernPools {
         }
 
         /**
-         * The element's jigsaws placed at {@code at}, shuffled. {@code modern}: from 1.18.2's templates (see
-         * {@link ModernTemplate#get(String, boolean)}), listed in 1.18.2's order before the shuffle (see
-         * {@link ModernTemplate#jigsaws}), not 1.14's.
+         * The element's jigsaws placed at {@code at}, shuffled: from the layout's templates (see
+         * {@link ModernTemplate#get(String, Layout)}), in its order before the shuffle (see {@link ModernTemplate#jigsaws}).
          */
-        abstract List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, boolean modern);
+        abstract List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, Layout layout);
 
-        final List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random) {
-            return jigsaws(at, rotation, random, false);
-        }
-
-        /** @param modern the box of 1.18.2's template rather than 1.14's */
-        abstract StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, boolean modern);
-
-        final StructureBoundingBox boundingBox(BlockPos at, Rotation rotation) {
-            return boundingBox(at, rotation, false);
-        }
+        /** The box of the layout's template. */
+        abstract StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, Layout layout);
 
         /** 1.14's default ground level delta, used for every element type. */
         int groundLevelDelta() {
@@ -159,12 +130,12 @@ public final class ModernPools {
         }
 
         @Override
-        List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, boolean modern) {
+        List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, Layout layout) {
             return Collections.emptyList();
         }
 
         @Override
-        StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, boolean modern) {
+        StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, Layout layout) {
             return new StructureBoundingBox(at, at);
         }
 
@@ -191,23 +162,19 @@ public final class ModernPools {
             this.processors = processors;
         }
 
-        ModernTemplate template() {
-            return template(false);
-        }
-
-        /** @param modern 1.18.2's version of the template, where Mojang changed it after 1.14 */
-        ModernTemplate template(boolean modern) {
-            return ModernTemplate.get(this.location, modern);
+        /** The layout's version of the template, where Mojang changed it after 1.14. */
+        ModernTemplate template(Layout layout) {
+            return ModernTemplate.get(this.location, layout);
         }
 
         @Override
-        List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, boolean modern) {
-            return template(modern).jigsaws(at, rotation, random, modern);
+        List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, Layout layout) {
+            return template(layout).jigsaws(at, rotation, random, layout.modern());
         }
 
         @Override
-        StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, boolean modern) {
-            return template(modern).boundingBox(at, rotation);
+        StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, Layout layout) {
+            return template(layout).boundingBox(at, rotation);
         }
     }
 
@@ -215,21 +182,26 @@ public final class ModernPools {
     public static final class FeatureElement extends Element {
         final String feature;
         private final ModernTemplate.Jigsaw jigsaw;
+        /** 26.x's: without a name, so any jigsaw above joins it. */
+        private final ModernTemplate.Jigsaw nameless;
 
         FeatureElement(String feature, Projection projection) {
             super(projection);
             this.feature = feature;
             this.jigsaw = new ModernTemplate.Jigsaw(BlockPos.ORIGIN, net.minecraft.util.EnumFacing.DOWN, EMPTY,
                     "minecraft:bottom");
+            this.nameless = new ModernTemplate.Jigsaw(BlockPos.ORIGIN, net.minecraft.util.EnumFacing.DOWN, EMPTY, null,
+                    "minecraft:empty", net.minecraft.util.EnumFacing.SOUTH, "rollable");
         }
 
         @Override
-        List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, boolean modern) {
-            return Collections.singletonList(new ModernTemplate.PlacedJigsaw(at, net.minecraft.util.EnumFacing.DOWN, null, this.jigsaw));
+        List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, Layout layout) {
+            ModernTemplate.Jigsaw j = layout == Layout.V26_3 ? this.nameless : this.jigsaw;
+            return Collections.singletonList(new ModernTemplate.PlacedJigsaw(at, net.minecraft.util.EnumFacing.DOWN, j.top, j));
         }
 
         @Override
-        StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, boolean modern) {
+        StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, Layout layout) {
             return new StructureBoundingBox(at, at);
         }
     }
@@ -244,15 +216,15 @@ public final class ModernPools {
         }
 
         @Override
-        List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, boolean modern) {
-            return this.elements.get(0).jigsaws(at, rotation, random, modern);
+        List<ModernTemplate.PlacedJigsaw> jigsaws(BlockPos at, Rotation rotation, Random random, Layout layout) {
+            return this.elements.get(0).jigsaws(at, rotation, random, layout);
         }
 
         @Override
-        StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, boolean modern) {
+        StructureBoundingBox boundingBox(BlockPos at, Rotation rotation, Layout layout) {
             StructureBoundingBox box = null;
             for (Element e : this.elements) {
-                StructureBoundingBox b = e.boundingBox(at, rotation, modern);
+                StructureBoundingBox b = e.boundingBox(at, rotation, layout);
                 if (box == null) {
                     box = new StructureBoundingBox(b);
                 } else {
@@ -396,25 +368,34 @@ public final class ModernPools {
 
     /** @return the pool by its 1.14 name without the namespace, or null if there is none */
     @Nullable
-    public static synchronized Pool get(String name) {
+    public static Pool get(String name) {
+        return get(name, Layout.V1_14);
+    }
+
+    /**
+     * The layout's version of a pool. 1.14's and 1.18.2's are the same; 26.3 has two of its own (the outposts' allay
+     * cage, the desert villages' camel), kept apart so that the older layouts' draws do not change. The cage is numbered
+     * after the older elements, where Wild Update Backport, which adds it to the older pool and spawns the allays of
+     * the pieces with that index, looks for it. The camel is spawned by Trails &amp; Tales Backport, from the town
+     * center's piece.
+     */
+    @Nullable
+    public static synchronized Pool get(String name, Layout layout) {
         if (pools == null) {
-            pools = load();
+            Map<String, Pool> all = new HashMap<String, Pool>();
+            all.put(EMPTY, new Pool(EMPTY, EMPTY));
+            for (String kind : KINDS) {
+                loadFile(kind, all);
+            }
+            pools263 = new HashMap<String, Pool>();
+            loadFile("v26_3", pools263);
+            pools = all;
         }
         if (name.startsWith("minecraft:")) {
             name = name.substring("minecraft:".length());
         }
-        return pools.get(name);
-    }
-
-    private static Map<String, Pool> load() {
-        Map<String, Pool> out = new HashMap<String, Pool>();
-        Pool empty = new Pool(EMPTY, EMPTY);
-        out.put(EMPTY, empty);
-
-        for (String kind : KINDS) {
-            loadFile(kind, out);
-        }
-        return out;
+        Pool changed = layout == Layout.V26_3 ? pools263.get(name) : null;
+        return changed != null ? changed : pools.get(name);
     }
 
     /** Every jigsaw structure ported from 1.14, by its folder under {@code structures/}. */
@@ -432,16 +413,21 @@ public final class ModernPools {
             for (Map.Entry<String, JsonElement> e : root.entrySet()) {
                 JsonObject json = e.getValue().getAsJsonObject();
                 Pool pool = new Pool(e.getKey(), json.get("fallback").getAsString());
+                List<Element> added = new ArrayList<Element>();
                 for (JsonElement entry : json.getAsJsonArray("elements")) {
                     JsonObject o = entry.getAsJsonObject();
                     Element element = element(o.getAsJsonObject("element"));
                     element.pool = pool;
-                    element.index = pool.distinct.size();
-                    pool.distinct.add(element);
+                    // What 26.3 added to a pool keeps its place in the draws, but is numbered after the rest.
+                    (o.has("added") ? added : pool.distinct).add(element);
                     int weight = o.get("weight").getAsInt();
                     for (int i = 0; i < weight; i++) {
                         pool.expanded.add(element);
                     }
+                }
+                pool.distinct.addAll(added);
+                for (int i = 0; i < pool.distinct.size(); i++) {
+                    pool.distinct.get(i).index = i;
                 }
                 out.put(e.getKey(), pool);
             }

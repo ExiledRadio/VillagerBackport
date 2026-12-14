@@ -24,6 +24,7 @@ public final class SelfTestRunner {
             new WaterlogSelfTest(),
             new LocateSelfTest(),
             new Templates118SelfTest(),
+            new com.exiledradio.villagerbackport.village.modern.LayoutSelfTest(),
             new FisherPoolSelfTest(),
             new FlatSelfTest(),
             new StewSelfTest(),
