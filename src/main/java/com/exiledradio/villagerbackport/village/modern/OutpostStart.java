@@ -50,7 +50,7 @@ public class OutpostStart extends StructureStart {
     @Override
     public void generateStructure(net.minecraft.world.World world, Random random,
                                   net.minecraft.world.gen.structure.StructureBoundingBox box) {
-        ModernVillagePiece.placing(ModernVillagePiece.rigidBoxes(this.components), () -> super.generateStructure(world, random, box));
+        ModernVillagePiece.placing(world, ModernVillagePiece.rigidBoxes(this.components), () -> super.generateStructure(world, random, box));
     }
 
     @Override
