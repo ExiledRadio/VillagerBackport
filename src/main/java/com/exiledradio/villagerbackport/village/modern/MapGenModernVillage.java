@@ -50,7 +50,7 @@ import java.lang.reflect.Field;
  * village's type follow it, and the 1.18 terrain is shaped around the houses (1.18's beard_thin, through
  * {@code TerrainAdaptation}).
  */
-public class MapGenModernVillage extends MapGenVillage {
+public class MapGenModernVillage extends MapGenVillage implements com.exiledradio.backportcore.structure.StructureSteps.Finisher {
 
     private static boolean registered;
 
@@ -516,6 +516,14 @@ public class MapGenModernVillage extends MapGenVillage {
             }
         }
         return placed;
+    }
+
+    /** A data pack's world: the workstations of a village built 1.12.2's way, as {@link #generateStructure} adds them. */
+    @Override
+    public void built(net.minecraft.world.World region, StructureStart start, net.minecraft.world.gen.structure.StructureBoundingBox box) {
+        if (ModConfig.villages.legacyHouseWorkstations && !(start instanceof ModernVillageStart)) {
+            com.exiledradio.villagerbackport.village.LegacyHouseWorkstations.furnish(region, start, box);
+        }
     }
 
     /** OTG's own village, for where 1.14's cannot be laid out: its generator, with this one's world and random. */

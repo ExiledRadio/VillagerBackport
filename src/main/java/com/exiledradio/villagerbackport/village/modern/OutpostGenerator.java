@@ -52,6 +52,7 @@ public final class OutpostGenerator implements IWorldGenerator {
     public static void register() {
         MapGenStructureIO.registerStructure(OutpostStart.class, "VBP_PillagerOutpost");
         GameRegistry.registerWorldGenerator(new OutpostGenerator(), WEIGHT);
+        com.exiledradio.backportcore.structure.StructureSteps.register("pillager_outpost", MapGenOutpost::of);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.register(new Events());
         // 1.18 terrain (Caves & Cliffs Backport) shapes itself around outposts, as 1.18's outposts' beard_thin.
         com.exiledradio.backportcore.structure.TerrainAdaptation.register(
@@ -68,7 +69,8 @@ public final class OutpostGenerator implements IWorldGenerator {
     public void generate(Random random, int chunkX, int chunkZ, World world, IChunkGenerator generator,
                          IChunkProvider provider) {
         MapGenOutpost outposts = MapGenOutpost.of(world);
-        if (outposts == null) {
+        if (outposts == null || com.exiledradio.backportcore.structure.StructureSteps.placesAll(world)) {
+            // A data pack's world has them already: Core builds them as the chunk is decorated.
             return;
         }
         try {

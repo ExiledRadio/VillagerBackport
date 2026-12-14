@@ -412,6 +412,10 @@ public class ModernVillagePiece extends StructureComponent
 
     /** {@link #surface}, not counting blocks inside {@code skip} (boxes over this column). */
     private static int surface(World world, int x, int z, List<StructureBoundingBox> skip) {
+        if (world instanceof com.exiledradio.backportcore.structure.DecorationRegion) {
+            // The chunk is being decorated: today's WORLD_SURFACE_WG itself, with nothing built in it.
+            return ((com.exiledradio.backportcore.structure.DecorationRegion) world).ground("WORLD_SURFACE_WG", x, z);
+        }
         net.minecraft.world.chunk.Chunk chunk = world.getChunk(x >> 4, z >> 4);
         int bottom = WorldHeights.minY(world);
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos(x, WorldHeights.topOfFilledSections(world, chunk), z);
@@ -444,6 +448,10 @@ public class ModernVillagePiece extends StructureComponent
      * what writing straight into the chunk gives: the wall arrives later without disturbing it.
      */
     private static void setWithoutSupportCheck(World world, BlockPos at, IBlockState state) {
+        if (world instanceof com.exiledradio.backportcore.structure.DecorationRegion) {
+            world.setBlockState(at, state, 2);
+            return;
+        }
         net.minecraft.world.chunk.Chunk chunk = world.getChunk(at);
         net.minecraft.world.chunk.storage.ExtendedBlockStorage[] storage = chunk.getBlockStorageArray();
         // Which slot holds this height is the world's business: Farmer's Future Delight files y -64
@@ -462,6 +470,9 @@ public class ModernVillagePiece extends StructureComponent
     }
 
     private static void clear(World world, BlockPos at) {
+        if (asToday(world)) {
+            return;
+        }
         IBlockState existing = world.getBlockState(at);
         // Water is left alone: emptying a cell beside a lake lets the lake in.
         if (existing.getMaterial() != Material.AIR && !existing.getMaterial().isLiquid()) {
@@ -471,6 +482,9 @@ public class ModernVillagePiece extends StructureComponent
 
     /** A path laid through long grass should not have grass standing on it. */
     private static void clearPlantsAbove(World world, BlockPos at) {
+        if (asToday(world)) {
+            return;
+        }
         for (int i = 1; i <= 2; i++) {
             BlockPos above = at.up(i);
             IBlockState state = world.getBlockState(above);
@@ -495,6 +509,9 @@ public class ModernVillagePiece extends StructureComponent
      * this chunk is held even when the water itself is in the chunk next door.
      */
     private static void holdWater(World world, BlockPos water, Set<Long> own, StructureBoundingBox area) {
+        if (asToday(world)) {
+            return;
+        }
         BlockPos below = water.down();
         if (area.isVecInside(water) && area.isVecInside(below) && !own.contains(below.toLong())
                 && !holdsWater(world.getBlockState(below))) {
@@ -514,6 +531,11 @@ public class ModernVillagePiece extends StructureComponent
         return m.isLiquid() || m.blocksMovement();
     }
 
+    /** Whether the ground follows the village and nothing grows on it yet, so that its blocks are all there is to place. */
+    private static boolean asToday(World world) {
+        return world instanceof com.exiledradio.backportcore.structure.DecorationRegion;
+    }
+
     private static IBlockState filler(World world, BlockPos at) {
         IBlockState filler = world.getBiome(at).fillerBlock;
         if (filler.getBlock() == Blocks.SAND) {
@@ -527,6 +549,9 @@ public class ModernVillagePiece extends StructureComponent
     }
 
     private static void fillBelow(World world, BlockPos foundation) {
+        if (asToday(world)) {
+            return;
+        }
         IBlockState filler = filler(world, foundation);
         BlockPos at = foundation.down();
         int bottom = WorldHeights.minY(world);
