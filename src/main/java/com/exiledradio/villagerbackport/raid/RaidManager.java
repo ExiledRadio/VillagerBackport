@@ -122,6 +122,12 @@ public final class RaidManager extends WorldSavedData {
         return best;
     }
 
+    /** @return false where the dimension has no raids: the nether, and those a data pack says so of */
+    static boolean allowedAt(WorldServer world, BlockPos at) {
+        return com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.allows(world, at, "gameplay/can_start_raid", "has_raids",
+                world.provider.getDimensionType() != net.minecraft.world.DimensionType.NETHER);
+    }
+
     /**
      * Starts a raid on the village at this position, or makes the one already there stronger:
      * 1.14's {@code badOmenTick}, run when a Raid Omen ends.
@@ -132,7 +138,7 @@ public final class RaidManager extends WorldSavedData {
     @Nullable
     public VillageRaid startOrExtend(BlockPos at, int omenLevel) {
         if (this.world == null || this.world.getGameRules().getBoolean(DISABLE_RAIDS)
-                || this.world.provider.getDimensionType() == net.minecraft.world.DimensionType.NETHER) {
+                || !allowedAt(this.world, at)) {
             return null;
         }
 

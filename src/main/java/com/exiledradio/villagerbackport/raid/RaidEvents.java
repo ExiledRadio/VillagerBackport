@@ -18,7 +18,6 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.SoundCategory;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.world.DimensionType;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.GameRules;
 import net.minecraft.world.WorldServer;
@@ -86,7 +85,7 @@ public final class RaidEvents {
         }
 
         PotionEffect omen = ModEffects.badOmenOn(player);
-        if (omen == null || player.isSpectator() || !canRaidHere((WorldServer) player.world)) {
+        if (omen == null || player.isSpectator() || !canRaidHere((WorldServer) player.world, new BlockPos(player))) {
             return;
         }
 
@@ -127,7 +126,7 @@ public final class RaidEvents {
         }
 
         WorldServer world = (WorldServer) entity.world;
-        if (!canRaidHere(world)) {
+        if (!canRaidHere(world, new BlockPos(entity))) {
             return;
         }
 
@@ -247,9 +246,9 @@ public final class RaidEvents {
         }
     }
 
-    private static boolean canRaidHere(WorldServer world) {
+    private static boolean canRaidHere(WorldServer world, BlockPos at) {
         return world.getDifficulty() != EnumDifficulty.PEACEFUL
-                && world.provider.getDimensionType() != DimensionType.NETHER
+                && RaidManager.allowedAt(world, at)
                 && !world.getGameRules().getBoolean(RaidManager.DISABLE_RAIDS);
     }
 }

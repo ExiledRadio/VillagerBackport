@@ -107,7 +107,8 @@ public final class PatrolSpawner {
         }
 
         Biome biome = world.getBiome(pos);
-        if (BiomeDictionary.hasType(biome, BiomeDictionary.Type.MUSHROOM)) {
+        if (!com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.allows(world, pos, "gameplay/can_pillager_patrol_spawn", null,
+                !BiomeDictionary.hasType(biome, BiomeDictionary.Type.MUSHROOM))) {
             return 0;
         }
 
