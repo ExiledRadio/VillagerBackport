@@ -7,6 +7,7 @@
 *   Villagers open copper doors, as in current Java, with a Tricky Trials Backport that marks them for Backport Core.
 *   1.12.2-style villages (`villages.style` `LEGACY`): the library's lectern stands beside the crafting table, facing the room. The butcher's smoker no longer blocks the way behind the counter, the grindstone stands in line at the blacksmith's, and the small houses' workstations stand against the back wall. Small houses with a roof ladder now get one too. New chunks only.
 *   Fixed: a barrel named in an anvil lost its name when the world was loaded again.
+*   **1.14's sounds**: cats are as loud as in 1.14 and later (they were played at less than half), a polar bear's warning varies in pitch, and evokers, vindicators and witches cheer with their own sounds when they win a raid. Needs Backport Core 1.9.0. Switch: Newer Sounds, in Core's Look and Feel settings (on).
 
 # 2.9.2
 
