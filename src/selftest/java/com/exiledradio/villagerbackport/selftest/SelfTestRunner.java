@@ -47,6 +47,7 @@ public final class SelfTestRunner {
             new AuditFixesSelfTest(),
             new FletchingSelfTest(),
             new VillageNamesSelfTest(),
+            new LegacyHousesSelfTest(),
             new com.exiledradio.villagerbackport.bamboo.BambooWeightSelfTest(),
             new com.exiledradio.villagerbackport.bamboo.PottedBambooSelfTest(),
             new com.exiledradio.villagerbackport.village.modern.DesertSlabSelfTest(),

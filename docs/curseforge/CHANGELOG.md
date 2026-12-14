@@ -4,6 +4,7 @@
 *   Data packs can test whether a player is in a village, which kind, or in a pillager outpost.
 *   Village paths right under a tree's leaves become dirt, as in current Java. New chunks only. Needs Backport Core 1.9.0.
 *   Villagers open copper doors, as in current Java, with a Tricky Trials Backport that marks them for Backport Core.
+*   1.12.2-style villages (`villages.style` `LEGACY`): the library's lectern stands beside the crafting table, facing the room. The butcher's smoker no longer blocks the way behind the counter, the grindstone stands in line at the blacksmith's, and the small houses' workstations stand against the back wall. Small houses with a roof ladder now get one too. New chunks only.
 *   Fixed: a barrel named in an anvil lost its name when the world was loaded again.
 
 # 2.9.2
