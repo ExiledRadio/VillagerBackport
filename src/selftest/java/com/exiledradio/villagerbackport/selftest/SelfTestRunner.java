@@ -41,6 +41,7 @@ public final class SelfTestRunner {
             new LittleMaidSelfTest(),
             new CookingBooksSelfTest(),
             new LanternTableSelfTest(),
+            new LoomPackSelfTest(),
             new Parity115SelfTest(),
             new Raids114SelfTest(),
             new Parity114SelfTest(),
