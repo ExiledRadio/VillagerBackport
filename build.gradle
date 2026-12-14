@@ -127,6 +127,7 @@ dependencies {
 def selftest = project.findProperty('selftest')
 if (selftest) {
 	sourceSets.main.java.srcDir 'src/selftest/java'
+	sourceSets.main.resources.srcDir 'src/selftest/resources'
 } else {
 	jar {
 		exclude 'com/exiledradio/villagerbackport/selftest/**'

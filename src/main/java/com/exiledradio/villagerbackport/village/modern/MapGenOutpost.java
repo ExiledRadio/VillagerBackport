@@ -294,6 +294,7 @@ public class MapGenOutpost extends MapGenStructure {
         // Where the world generator rules starts, its version's layout random: see MapGenModernVillage.getStructureStart.
         boolean ruled = rule() != null;
         Random random = ruled ? ModernVillageStart.largeFeatureRandom(this.world.getSeed(), chunkX, chunkZ) : this.rand;
-        return new OutpostStart(random, chunkX, chunkZ, TerrainHeights.forWorld(this.world), ruled);
+        return new OutpostStart(random, chunkX, chunkZ, TerrainHeights.forWorld(this.world),
+                ruled ? Layout.V26_3 : Layout.V1_14);
     }
 }

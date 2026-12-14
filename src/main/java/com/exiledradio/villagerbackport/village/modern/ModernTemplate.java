@@ -39,19 +39,17 @@ import java.util.Map;
  * <p>Jigsaw blocks are pulled out into their own list. In the world each one is replaced by its
  * final state, as 1.14's {@code JigsawReplacementStructureProcessor} does.
  *
- * <h2>1.18.2's versions</h2>
+ * <h2>Later versions</h2>
  * Mojang changed some of the files after 1.14: more jigsaws on the outpost's feature plate and on some houses
  * and streets, terminators that ask for nothing, a resized savanna mason, fixed beds, doors and snow. Where the
  * world generator lays villages out as 1.18.2 does, the same converter's output of 1.18.2's files is used
- * instead, from {@code structures/v1_18/}, which holds only the files that changed.
+ * instead, from {@code structures/v1_18/}, which holds only the files that changed. 26.3's few further changes (the
+ * desert villages' camel, the outposts' allay cage) are in {@code structures/v26_3/}. See {@link Layout}.
  */
 public final class ModernTemplate {
 
-    private static final Map<String, ModernTemplate> CACHE = new HashMap<String, ModernTemplate>();
-    private static final Map<String, ModernTemplate> CACHE_118 = new HashMap<String, ModernTemplate>();
-
-    /** Where 1.18.2's changed templates are kept, beside 1.14's. */
-    private static final String V118 = "v1_18/";
+    private static final Map<Layout, Map<String, ModernTemplate>> CACHE =
+            new java.util.EnumMap<Layout, Map<String, ModernTemplate>>(Layout.class);
 
     /** A missing template, so a bad pool entry costs one log line rather than a crash. */
     private static final ModernTemplate EMPTY = new ModernTemplate("empty", new NBTTagCompound());
@@ -155,6 +153,8 @@ public final class ModernTemplate {
         final BlockPos pos;
         final EnumFacing facing;
         final String pool;
+        /** null for 26.x's features: any jigsaw joins them. */
+        @Nullable
         final String name;
         final String target;
         /** null where it never matters: a rollable 1.14 jigsaw. */
@@ -168,7 +168,7 @@ public final class ModernTemplate {
         }
 
         /** @param joint 1.16's "rollable" or "aligned", or "" for the default: aligned when horizontal */
-        Jigsaw(BlockPos pos, EnumFacing facing, String pool, String name, String target, @Nullable EnumFacing top,
+        Jigsaw(BlockPos pos, EnumFacing facing, String pool, @Nullable String name, String target, @Nullable EnumFacing top,
                String joint) {
             this.pos = pos;
             this.facing = facing;
@@ -216,12 +216,13 @@ public final class ModernTemplate {
         /**
          * 1.18.2's {@code JigsawBlock.canAttach}, with this the parent's jigsaw: facing each other, turned alike unless
          * this one is rollable, and the other named this one's target. For 1.14's files that is 1.14's
-         * {@code JigsawBlock.func_220171_a}: facing each other, and the same attachment type.
+         * {@code JigsawBlock.func_220171_a}: facing each other, and the same attachment type. 26.x's features have no
+         * name, and join any jigsaw.
          */
         boolean attachesTo(PlacedJigsaw other) {
             return this.facing == other.facing.getOpposite()
                     && (this.source.rollable || this.top == other.top)
-                    && this.source.target.equals(other.source.name);
+                    && (other.source.name == null || this.source.target.equals(other.source.name));
         }
     }
 
@@ -264,28 +265,27 @@ public final class ModernTemplate {
         }
     }
 
-    /** @param location as 1.14 names it, e.g. {@code village/plains/houses/plains_small_house_1} */
-    public static synchronized ModernTemplate get(String location) {
-        ModernTemplate template = CACHE.get(location);
-        if (template == null) {
-            template = load(location);
-            CACHE.put(location, template);
-        }
-        return template;
-    }
-
     /**
-     * @param modern 1.18.2's version where it differs from 1.14's, for villages laid out as 1.18.2 lays them out;
-     *               1.14's file where Mojang left it alone
+     * The layout's version of a structure file: its own where Mojang changed it, else the version before's.
+     *
+     * @param location as 1.14 names it, e.g. {@code village/plains/houses/plains_small_house_1}
      */
-    public static synchronized ModernTemplate get(String location, boolean modern) {
-        if (!modern) {
-            return get(location);
+    public static synchronized ModernTemplate get(String location, Layout layout) {
+        Map<String, ModernTemplate> cache = CACHE.get(layout);
+        if (cache == null) {
+            cache = new HashMap<String, ModernTemplate>();
+            CACHE.put(layout, cache);
         }
-        ModernTemplate template = CACHE_118.get(location);
+        ModernTemplate template = cache.get(location);
         if (template == null) {
-            template = ModernTemplate.class.getResource(path(V118 + location)) != null ? load(V118 + location) : get(location);
-            CACHE_118.put(location, template);
+            if (layout == Layout.V1_14) {
+                template = load(location);
+            } else {
+                String own = (layout == Layout.V26_3 ? "v26_3/" : "v1_18/") + location;
+                template = ModernTemplate.class.getResource(path(own)) != null ? load(own)
+                        : get(location, layout == Layout.V26_3 ? Layout.V1_18 : Layout.V1_14);
+            }
+            cache.put(location, template);
         }
         return template;
     }

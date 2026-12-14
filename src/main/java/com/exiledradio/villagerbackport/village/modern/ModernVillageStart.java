@@ -32,6 +32,9 @@ import java.util.Random;
  * inside the parent for a piece attached to its inside, and clear of everything already placed.
  * 1.14 holds that space as a voxel shape; here it is the containing box and a list of boxes cut out
  * of it, which answers the same question.
+ *
+ * <p>On 1.18 terrain the layout is 26.3's {@code JigsawPlacement} instead ({@link Layout#V26_3}), piece for piece:
+ * checked against Mojang's own code ({@code tools/village-oracle}).
  */
 public class ModernVillageStart extends StructureStart {
 
@@ -94,14 +97,14 @@ public class ModernVillageStart extends StructureStart {
 
     public ModernVillageStart(World world, Random random, int chunkX, int chunkZ, TerrainHeights heights, Type type,
                               int size) {
-        this(world, random, chunkX, chunkZ, heights, type, size, false);
+        this(world, random, chunkX, chunkZ, heights, type, size, Layout.V1_14);
     }
 
-    /** @param modern laid out as 1.18.2 lays one out, where the world generator rules 1.18.2's villages */
+    /** @param layout 26.3's where the world generator rules where today's villages start, else 1.14's */
     public ModernVillageStart(World world, Random random, int chunkX, int chunkZ, TerrainHeights heights, Type type,
-                              int size, boolean modern) {
+                              int size, Layout layout) {
         super(chunkX, chunkZ);
-        new Assembler(heights, random, this.components, DEPTH, modern).assemble(type.startPool(), new BlockPos(chunkX * 16, 0, chunkZ * 16));
+        new Assembler(heights::height, random, this.components, DEPTH, layout).assemble(type.startPool(), new BlockPos(chunkX * 16, 0, chunkZ * 16));
         // Other mods' village buildings - Recurrent Complex's houses, Waystones' waystone - on plots
         // beside the streets. See ModVillagePieces.
         ModVillagePieces.add(world, this.components, heights, chunkX, chunkZ, size);
@@ -191,9 +194,10 @@ public class ModernVillageStart extends StructureStart {
         }
     }
 
-    /** 1.14's {@code JigsawManager.Assembler}, for any jigsaw structure: villages, and pillager outposts. */
+    /** 1.14's {@code JigsawManager.Assembler} or 26.3's {@code JigsawPlacement.Placer}, for villages and outposts. */
     static final class Assembler {
-        private final TerrainHeights heights;
+        /** The ground at x, z before anything is built: TerrainHeights' height. */
+        private final java.util.function.IntBinaryOperator heights;
         private final Random random;
         private final List<net.minecraft.world.gen.structure.StructureComponent> pieces;
         private final Deque<Entry> queue = new ArrayDeque<Entry>();
@@ -202,37 +206,37 @@ public class ModernVillageStart extends StructureStart {
         private final int maxDepth;
 
         /**
-         * Laid out as 1.18.2's {@code JigsawPlacement} does where it differs from this 1.14 port: a template's jigsaws
-         * are listed in 1.18.2's order before each shuffle (see ModernTemplate.jigsaws), and pools are shuffled with
-         * fastutil's shuffle (see ModernPools.Pool.shuffled). And the templates are 1.18.2's, where Mojang changed them
-         * after 1.14 (see ModernTemplate.get(String, boolean)).
+         * 1.14's, or 26.3's, which differs in what it works on: its own templates and pools (ModernTemplate.get,
+         * ModernPools.get), a template's jigsaws in its order before each shuffle (ModernTemplate.jigsaws), and features
+         * any jigsaw joins. Its {@code selection_priority} and {@code placement_priority} are 0 in every village and
+         * outpost file, so pieces are still worked through first in, first out.
          */
-        private final boolean modern;
+        private final Layout layout;
 
-        Assembler(TerrainHeights heights, Random random, List<net.minecraft.world.gen.structure.StructureComponent> pieces,
-                  int maxDepth, boolean modern) {
+        Assembler(java.util.function.IntBinaryOperator heights, Random random, List<net.minecraft.world.gen.structure.StructureComponent> pieces,
+                  int maxDepth, Layout layout) {
             this.heights = heights;
             this.random = random;
             this.pieces = pieces;
             this.maxDepth = maxDepth;
-            this.modern = modern;
+            this.layout = layout;
         }
 
         void assemble(String startPool, BlockPos origin) {
-            ModernPools.Pool pool = ModernPools.get(startPool);
+            ModernPools.Pool pool = ModernPools.get(startPool, this.layout);
             if (pool == null || pool.size() == 0) {
                 VillagerBackport.LOGGER.warn("No jigsaw start pool {}.", startPool);
                 return;
             }
             Rotation rotation = Rotation.values()[this.random.nextInt(Rotation.values().length)];
             ModernPools.Element element = pool.random(this.random);
-            StructureBoundingBox box = element.boundingBox(origin, rotation, this.modern);
+            StructureBoundingBox box = element.boundingBox(origin, rotation, this.layout);
             ModernVillagePiece start = new ModernVillagePiece(element, origin, element.groundLevelDelta(), rotation, box,
-                    this.modern);
+                    this.layout);
 
             int cx = (box.maxX + box.minX) / 2;
             int cz = (box.maxZ + box.minZ) / 2;
-            int ground = this.heights.height(cx, cz);
+            int ground = this.heights.applyAsInt(cx, cz);
             start.offset(0, ground - (box.minY + start.groundLevelDelta()), 0);
             this.pieces.add(start);
 
@@ -255,19 +259,19 @@ public class ModernVillageStart extends StructureStart {
             Space inside = null;
 
             jigsaws:
-            for (ModernTemplate.PlacedJigsaw jigsaw : element.jigsaws(parent.pos(), parent.rotation(), this.random, this.modern)) {
+            for (ModernTemplate.PlacedJigsaw jigsaw : element.jigsaws(parent.pos(), parent.rotation(), this.random, this.layout)) {
                 EnumFacing facing = jigsaw.facing;
                 BlockPos from = jigsaw.pos;
                 BlockPos target = from.offset(facing);
                 int fromRelY = from.getY() - parentMinY;
                 int surface = -1;
 
-                ModernPools.Pool pool = ModernPools.get(jigsaw.source.pool);
+                ModernPools.Pool pool = ModernPools.get(jigsaw.source.pool, this.layout);
                 if (pool == null || (pool.size() == 0 && !ModernPools.EMPTY.equals(pool.name))) {
                     VillagerBackport.LOGGER.debug("Empty or missing village pool {}.", jigsaw.source.pool);
                     continue;
                 }
-                ModernPools.Pool fallback = ModernPools.get(pool.fallback);
+                ModernPools.Pool fallback = ModernPools.get(pool.fallback, this.layout);
 
                 Space space;
                 if (parentBox.isVecInside(target)) {
@@ -281,10 +285,10 @@ public class ModernVillageStart extends StructureStart {
 
                 List<ModernPools.Element> candidates = new ArrayList<ModernPools.Element>();
                 if (depth != this.maxDepth) {
-                    candidates.addAll(pool.shuffled(this.random, this.modern));
+                    candidates.addAll(pool.shuffled(this.random));
                 }
                 if (fallback != null) {
-                    candidates.addAll(fallback.shuffled(this.random, this.modern));
+                    candidates.addAll(fallback.shuffled(this.random));
                 }
 
                 for (ModernPools.Element candidate : candidates) {
@@ -293,8 +297,8 @@ public class ModernVillageStart extends StructureStart {
                     }
 
                     for (Rotation rotation : shuffledRotations()) {
-                        List<ModernTemplate.PlacedJigsaw> theirs = candidate.jigsaws(BlockPos.ORIGIN, rotation, this.random, this.modern);
-                        StructureBoundingBox bare = candidate.boundingBox(BlockPos.ORIGIN, rotation, this.modern);
+                        List<ModernTemplate.PlacedJigsaw> theirs = candidate.jigsaws(BlockPos.ORIGIN, rotation, this.random, this.layout);
+                        StructureBoundingBox bare = candidate.boundingBox(BlockPos.ORIGIN, rotation, this.layout);
                         int headroom = headroom(theirs, bare);
 
                         for (ModernTemplate.PlacedJigsaw their : theirs) {
@@ -304,7 +308,7 @@ public class ModernVillageStart extends StructureStart {
                             BlockPos theirPos = their.pos;
                             BlockPos at = new BlockPos(target.getX() - theirPos.getX(), target.getY() - theirPos.getY(),
                                     target.getZ() - theirPos.getZ());
-                            StructureBoundingBox box = candidate.boundingBox(at, rotation, this.modern);
+                            StructureBoundingBox box = candidate.boundingBox(at, rotation, this.layout);
                             boolean childRigid = candidate.projection == ModernPools.Projection.RIGID;
                             int theirY = theirPos.getY();
                             int dy = fromRelY - theirY + facing.getYOffset();
@@ -314,7 +318,7 @@ public class ModernVillageStart extends StructureStart {
                                 minY = parentMinY + dy;
                             } else {
                                 if (surface == -1) {
-                                    surface = this.heights.height(from.getX(), from.getZ());
+                                    surface = this.heights.applyAsInt(from.getX(), from.getZ());
                                 }
                                 minY = surface - theirY;
                             }
@@ -332,7 +336,19 @@ public class ModernVillageStart extends StructureStart {
                                 space.take(placed);
                                 int groundLevelDelta = childRigid ? parent.groundLevelDelta() - dy : candidate.groundLevelDelta();
                                 ModernVillagePiece child = new ModernVillagePiece(candidate, placedAt, groundLevelDelta, rotation, placed,
-                                        this.modern);
+                                        this.layout);
+                                if (this.layout == Layout.V26_3) {
+                                    int joint;
+                                    if (parentRigid) {
+                                        joint = parentMinY + fromRelY;
+                                    } else if (childRigid) {
+                                        joint = minY + theirY;
+                                    } else {
+                                        joint = surface + dy / 2;
+                                    }
+                                    parent.addJunction(target.getX(), joint - fromRelY + parent.groundLevelDelta(), target.getZ());
+                                    child.addJunction(from.getX(), joint - theirY + groundLevelDelta, from.getZ());
+                                }
                                 this.pieces.add(child);
                                 if (depth + 1 <= this.maxDepth) {
                                     this.queue.addLast(new Entry(child, space, depth + 1));
@@ -358,9 +374,9 @@ public class ModernVillageStart extends StructureStart {
                 if (!bare.isVecInside(j.pos.offset(j.facing))) {
                     continue;
                 }
-                ModernPools.Pool p = ModernPools.get(j.source.pool);
-                ModernPools.Pool f = p == null ? null : ModernPools.get(p.fallback);
-                max = Math.max(max, Math.max(p == null ? 0 : p.maxHeight(this.modern), f == null ? 0 : f.maxHeight(this.modern)));
+                ModernPools.Pool p = ModernPools.get(j.source.pool, this.layout);
+                ModernPools.Pool f = p == null ? null : ModernPools.get(p.fallback, this.layout);
+                max = Math.max(max, Math.max(p == null ? 0 : p.maxHeight(this.layout), f == null ? 0 : f.maxHeight(this.layout)));
             }
             return max;
         }

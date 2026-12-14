@@ -1,5 +1,6 @@
 # Next version
 
+*   Villages and pillager outposts in Caves & Cliffs Backport's 1.18 terrain are laid out as in current Java: the same seed gives the same streets, houses and decorations in the same places. Outposts there can have the allay cage. Only new villages change; ones already started are finished as they were.
 *   Data packs can test whether a player is in a village, which kind, or in a pillager outpost.
 *   Villagers open copper doors, as in current Java, with a Tricky Trials Backport that marks them for Backport Core.
 *   Fixed: a barrel named in an anvil lost its name when the world was loaded again.
