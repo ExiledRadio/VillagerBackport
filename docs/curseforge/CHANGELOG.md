@@ -1,12 +1,15 @@
-# Next version
+# 2.10.0
 
-*   Villages and pillager outposts in Caves & Cliffs Backport's 1.18 terrain are laid out as in current Java: the same seed gives the same streets, houses and decorations in the same places. Outposts there can have the allay cage. Only new villages change; ones already started are finished as they were.
-*   Data packs can test whether a player is in a village, which kind, or in a pillager outpost.
-*   Village paths right under a tree's leaves become dirt, as in current Java. New chunks only. Needs Backport Core 1.9.0.
-*   The loom offers data packs' banner patterns, including several designs for one banner pattern item.
-*   Villagers open copper doors, as in current Java, with a Tricky Trials Backport that marks them for Backport Core.
-*   1.12.2-style villages (`villages.style` `LEGACY`): the library's lectern stands beside the crafting table, facing the room. The butcher's smoker no longer blocks the way behind the counter, the grindstone stands in line at the blacksmith's, and the small houses' workstations stand against the back wall. Small houses with a roof ladder now get one too. New chunks only.
+*   **Villages and pillager outposts match current Java** in Caves & Cliffs Backport's 1.18 terrain: the same seed gives the same streets, houses and decorations. Outposts there can have the allay cage. New villages and outposts only. Ones that have started generating are finished as they were.
+*   Bamboo can be planted in a flower pot.
+*   Data packs can add and change villager trades and cat coats.
+*   The loom offers data packs' banner patterns.
+*   Data packs can test whether a player is in a village, which kind, or in a pillager outpost. Their advancements can test for crossbow shots and raids.
+*   Villagers open copper doors. Needs Tricky Trials Backport 1.4.0.
+*   Village paths right under a tree's leaves become dirt, as in current Java. New chunks only.
+*   1.12.2-style villages (`villages.style` set to `LEGACY`): the library's lectern stands beside the crafting table and faces the room. The butcher's smoker no longer blocks the way behind the counter, the blacksmith's grindstone stands in line, and the small houses' workstations stand against the back wall. Small houses with a roof ladder get a workstation too. New chunks only.
 *   Fixed: a barrel named in an anvil lost its name when the world was loaded again.
+*   Needs Backport Core 1.9.0 or later.
 
 # 2.9.2
 
