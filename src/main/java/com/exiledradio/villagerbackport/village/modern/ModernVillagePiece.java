@@ -1,5 +1,6 @@
 package com.exiledradio.villagerbackport.village.modern;
 
+import com.exiledradio.backportcore.structure.TreePaths;
 import com.exiledradio.backportcore.terrain.WorldHeights;
 
 import com.exiledradio.villagerbackport.VillagerBackport;
@@ -259,6 +260,13 @@ public class ModernVillagePiece extends StructureComponent
                 // update that turns the next one, and so on. A street under a well took the well's whole path ring
                 // with it. 1.14 and later check a path only when a neighbor changes in the world, not in worldgen.
                 setWithoutSupportCheck(world, at, state);
+                List<BlockPos> paths = PATHS.get();
+                if (!rigid && paths != null && state.getBlock() == Blocks.GRASS_PATH) {
+                    if (this.modern || !TreePaths.tree(world.getBlockState(at.up()))) {
+                        paths.add(at);
+                    }
+                    TreePaths.placed(world, x >> 4, z >> 4);
+                }
             } else if ("true".equals(entry.sourceProps.getString("waterlogged"))) {
                 // 1.14's waterlogged block (the savanna fisher cottage's fence posts in its pool): with its
                 // water through Fluidlogged API, else dry as 1.12.2 can only have it.
@@ -305,6 +313,22 @@ public class ModernVillagePiece extends StructureComponent
      */
     private static final ThreadLocal<List<StructureBoundingBox>> RIGID_BOXES = new ThreadLocal<List<StructureBoundingBox>>();
 
+    /**
+     * The street paths placed by {@link #placing} that a tree may cover. Today the village's own trees and the chunk's,
+     * which grow after it, make the paths right under their leaves and logs dirt. In 1.18's terrain the chunk's trees
+     * stand already, so a path laid under one becomes dirt here; elsewhere Core does it once they have grown.
+     */
+    private static final ThreadLocal<List<BlockPos>> PATHS = new ThreadLocal<List<BlockPos>>();
+
+    private static boolean inside(List<StructureBoundingBox> boxes, BlockPos at) {
+        for (StructureBoundingBox box : boxes) {
+            if (box.isVecInside(at)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     /** @return the rigid pieces' boxes among a structure's pieces, for {@link #placing} */
     static List<StructureBoundingBox> rigidBoxes(List<StructureComponent> components) {
         List<StructureBoundingBox> boxes = new ArrayList<StructureBoundingBox>();
@@ -321,12 +345,22 @@ public class ModernVillagePiece extends StructureComponent
      *
      * @param boxes from {@link #rigidBoxes}
      */
-    static void placing(List<StructureBoundingBox> boxes, Runnable place) {
+    static void placing(World world, List<StructureBoundingBox> boxes, Runnable place) {
         List<StructureBoundingBox> outer = RIGID_BOXES.get();
+        List<BlockPos> outerPaths = PATHS.get();
+        List<BlockPos> paths = new ArrayList<BlockPos>();
         RIGID_BOXES.set(boxes);
+        PATHS.set(paths);
         try {
             place.run();
+            for (BlockPos path : paths) {
+                if (world.getBlockState(path).getBlock() == Blocks.GRASS_PATH && TreePaths.tree(world.getBlockState(path.up()))
+                        && !inside(boxes, path.up())) {
+                    TreePaths.turn(world, path);
+                }
+            }
         } finally {
+            PATHS.set(outerPaths);
             RIGID_BOXES.set(outer);
         }
     }

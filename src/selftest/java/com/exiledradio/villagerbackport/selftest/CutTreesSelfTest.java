@@ -2,6 +2,7 @@ package com.exiledradio.villagerbackport.selftest;
 
 import com.exiledradio.backportcore.structure.CutTrees;
 import com.exiledradio.backportcore.structure.ScatteredPlacement;
+import com.exiledradio.backportcore.structure.TreePaths;
 import com.exiledradio.villagerbackport.VillagerBackport;
 import com.exiledradio.villagerbackport.village.modern.MapGenModernVillage;
 import com.exiledradio.villagerbackport.village.modern.MapGenOutpost;
@@ -11,6 +12,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockLog;
 import net.minecraft.block.properties.IProperty;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Blocks;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.math.BlockPos;
@@ -62,6 +64,15 @@ final class CutTreesSelfTest implements SelfTest {
                     continue;
                 }
                 cut += compare(check, world, villages, found, 7, type + " village");
+                int[] paths = new int[3];
+                for (ChunkPos c : found) {
+                    paths(world, villages, c, paths);
+                }
+                // A crown that hung in from a chunk grown before the village leaves the path under it, as today.
+                VillagerBackport.LOGGER.info("CUTTREES {} villages: right under a tree {} paths, {} dirt; {} other paths", type,
+                        paths[0], paths[1], paths[2]);
+                check.ok(paths[2] > 0 && paths[0] <= paths[1], type + " streets: a tree makes the path under it dirt (" + paths[1]
+                        + " did, " + paths[0] + " not)");
             }
         }
 
@@ -89,6 +100,33 @@ final class CutTreesSelfTest implements SelfTest {
         // Away from any structure the count is 1.12's own trees: a big oak's low leaf clusters get no branch, and they
         // decay in 1.12 too once something sets them checking. A baseline, not a failure.
         return without[0];
+    }
+
+    /** Adds up, in a village's columns: paths right under a tree, dirt right under one at the surface, other paths. */
+    private static void paths(WorldServer world, MapGenStructure structure, ChunkPos at, int[] out) {
+        StructureStart start = starts(structure).get(ChunkPos.asLong(at.x, at.z));
+        if (start == null) {
+            return;
+        }
+        StructureBoundingBox b = start.getBoundingBox();
+        for (int x = b.minX; x <= b.maxX; x++) {
+            for (int z = b.minZ; z <= b.maxZ; z++) {
+                for (int y = world.getHeight(x, z); y > 40; y--) {
+                    BlockPos pos = new BlockPos(x, y, z);
+                    IBlockState state = world.getBlockState(pos);
+                    boolean under = TreePaths.tree(world.getBlockState(pos.up()))
+                            && !(world.getBlockState(pos.up()).getBlock() instanceof BlockLog);
+                    if (state.getBlock() == Blocks.GRASS_PATH) {
+                        out[under ? 0 : 2]++;
+                        break;
+                    }
+                    if (state.getMaterial().blocksMovement() && !TreePaths.tree(state)) {
+                        out[1] += under && state.getBlock() == Blocks.DIRT ? 1 : 0;
+                        break;
+                    }
+                }
+            }
+        }
     }
 
     /** Candidates on the grid, nearest the spawn first, whose surroundings were never generated. */
