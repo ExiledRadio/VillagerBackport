@@ -273,7 +273,7 @@ public class ModernVillagePiece extends StructureComponent
                 setWithoutSupportCheck(world, at, state);
                 List<BlockPos> paths = PATHS.get();
                 if (!rigid && paths != null && state.getBlock() == Blocks.GRASS_PATH) {
-                    if (this.modern || !TreePaths.tree(world.getBlockState(at.up()))) {
+                    if (this.layout.modern() || !TreePaths.tree(world.getBlockState(at.up()))) {
                         paths.add(at);
                     }
                     TreePaths.placed(world, x >> 4, z >> 4);
