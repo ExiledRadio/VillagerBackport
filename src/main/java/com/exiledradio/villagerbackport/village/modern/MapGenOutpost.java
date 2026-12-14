@@ -108,7 +108,7 @@ public class MapGenOutpost extends MapGenStructure {
      */
     private static boolean allowedIn(World world) {
         if (world.isRemote || !ModConfig.raids.outposts || !Raids.usingOwnRaids()
-                || world.provider.getDimension() != 0 || !world.getWorldInfo().isMapFeaturesEnabled()) {
+                || world.provider.getDimension() != 0 && !com.exiledradio.backportcore.worldgen.pack.host.PackWorlds.makes(world) || !world.getWorldInfo().isMapFeaturesEnabled()) {
             return false;
         }
         if (!com.exiledradio.backportcore.worldgen.FlatWorlds.structure(world, Structures.PILLAGER_OUTPOST)) {
