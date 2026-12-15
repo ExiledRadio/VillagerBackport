@@ -212,6 +212,9 @@ public final class StonecutterRecipes {
                     addVanillaCuts(gathered);
                 }
             }
+            if (this.kind == CutterKind.WOOD && ModConfig.workstations.fletchingWoodCuts) {
+                addFixed(gathered, WoodCuts.cuts());
+            }
 
             addConfigured(gathered);
             removeBlocked(gathered);
@@ -368,6 +371,7 @@ public final class StonecutterRecipes {
      * vanilla cuts four grates from one).
      */
     private static void addVanillaCuts(Map<Long, Set<StackKey>> out) {
+        List<ItemStack[]> cuts = new ArrayList<ItemStack[]>();
         for (String entry : VANILLA_CUTS) {
             String[] parts = entry.split("=", 2);
             String named = resolve(parts[1]);
@@ -376,18 +380,31 @@ public final class StonecutterRecipes {
                 continue;
             }
             for (ItemStack input : resolveAll(parts[0])) {
-                Set<StackKey> results = out.get(key(input.getItem(), input.getMetadata()));
-                if (results != null) {
-                    java.util.Iterator<StackKey> it = results.iterator();
-                    while (it.hasNext()) {
-                        StackKey old = it.next();
-                        if (old.item == output.getItem() && old.meta == output.getMetadata()) {
-                            it.remove();
-                        }
+                cuts.add(new ItemStack[] {input, output});
+            }
+        }
+        addFixed(out, cuts);
+    }
+
+    /**
+     * Adds fixed {input, output} cuts. Each replaces any other count of the same result worked out from crafting,
+     * so the listed count is the one the saw offers.
+     */
+    private static void addFixed(Map<Long, Set<StackKey>> out, List<ItemStack[]> cuts) {
+        for (ItemStack[] cut : cuts) {
+            ItemStack input = cut[0];
+            ItemStack output = cut[1];
+            Set<StackKey> results = out.get(key(input.getItem(), input.getMetadata()));
+            if (results != null) {
+                java.util.Iterator<StackKey> it = results.iterator();
+                while (it.hasNext()) {
+                    StackKey old = it.next();
+                    if (old.item == output.getItem() && old.meta == output.getMetadata()) {
+                        it.remove();
                     }
                 }
-                add(out, input, output);
             }
+            add(out, input, output);
         }
     }
 

@@ -47,6 +47,7 @@ public final class SelfTestRunner {
             new Parity114SelfTest(),
             new AuditFixesSelfTest(),
             new FletchingSelfTest(),
+            new WoodCutsSelfTest(),
             new VillageNamesSelfTest(),
             new LegacyHousesSelfTest(),
             new com.exiledradio.villagerbackport.bamboo.BambooWeightSelfTest(),

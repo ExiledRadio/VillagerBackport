@@ -821,22 +821,29 @@ public final class ModConfig {
         public boolean deriveFletchingRecipes = true;
 
         @Config.Comment({
+                "Give the fletching table every wood's full set of cuts.",
+                "",
+                "A log, its wood, or either stripped cuts straight into planks, stairs, slabs,",
+                "fences, fence gates, doors, trapdoors, signs, pressure plates, buttons and shelves.",
+                "Smaller pieces cut into smaller ones: planks and stairs into slabs, fences and",
+                "buttons, doors and signs into the pieces they're worth. No cut gives more wood",
+                "than it takes. Covers 1.12.2's six woods and every wood the Backport mods add,",
+                "for whichever of them are installed."
+        })
+        public boolean fletchingWoodCuts = true;
+
+        @Config.Comment({
                 "Extra cuts for the fletching table, in the same 'input=output' form as above.",
                 "",
-                "The defaults are the shapes a crafting grid makes out of planks at a loss - a",
-                "trapdoor costs six planks for two, a fence gate needs sticks - which the derivation",
-                "will not take because it only keeps cuts that break even.",
+                "The default is oak planks to a trapdoor, which the derivation will not find",
+                "(a trapdoor costs six planks for two), for when fletchingWoodCuts is off; with it",
+                "on, every wood's planks already cut into their own trapdoors.",
                 "",
                 "Entries naming something that is not installed are ignored."
         })
         @Setting.ListOf(Setting.Kind.ITEM)
         public String[] extraFletchingRecipes = {
                 "minecraft:planks=minecraft:trapdoor",
-                "minecraft:planks:1=minecraft:trapdoor",
-                "minecraft:planks:2=minecraft:trapdoor",
-                "minecraft:planks:3=minecraft:trapdoor",
-                "minecraft:planks:4=minecraft:trapdoor",
-                "minecraft:planks:5=minecraft:trapdoor",
         };
 
         @Config.Comment({
