@@ -436,7 +436,7 @@ public final class RaiderGoals {
                     this.raider.playSound(((com.exiledradio.villagerbackport.illager.Celebrates) this.raider).celebrateSound(),
                             1.0F, 1.0F);
                 } else {
-                    this.raider.playLivingSound();
+                    com.exiledradio.villagerbackport.mechanics.VanillaSounds.celebrate(this.raider);
                 }
             }
             if (!this.raider.isRiding() && this.raider.getRNG().nextInt(50) == 0) {

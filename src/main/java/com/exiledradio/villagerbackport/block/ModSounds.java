@@ -145,6 +145,11 @@ public final class ModSounds {
     /** Nether wart being broken, the planting samples pitched down. */
     public static SoundEvent netherWartBreak;
 
+    /** 1.14's cheers of the raiders 1.12.2 already has. */
+    public static SoundEvent evokerCelebrate;
+    public static SoundEvent vindicatorCelebrate;
+    public static SoundEvent witchCelebrate;
+
     private ModSounds() {
     }
 
@@ -177,6 +182,9 @@ public final class ModSounds {
         ravagerRoar = create(event, "entity.ravager.roar");
         ravagerStunned = create(event, "entity.ravager.stunned");
         ravagerCelebrate = create(event, "entity.ravager.celebrate");
+        evokerCelebrate = create(event, "entity.evoker.celebrate");
+        vindicatorCelebrate = create(event, "entity.vindicator.celebrate");
+        witchCelebrate = create(event, "entity.witch.celebrate");
         crossbowShoot = create(event, "item.crossbow.shoot");
         barrelOpen = create(event, "block.barrel.open");
         barrelClose = create(event, "block.barrel.close");

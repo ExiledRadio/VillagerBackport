@@ -141,6 +141,7 @@ public final class VillagerBackport {
         MinecraftForge.EVENT_BUS.register(new RestockHandler());
         MinecraftForge.EVENT_BUS.register(new PricingHandler());
         MinecraftForge.EVENT_BUS.register(new ModConfig.EventHandler());
+        com.exiledradio.villagerbackport.mechanics.VanillaSounds.init();
         MinecraftForge.EVENT_BUS.register(new com.exiledradio.villagerbackport.trade.LevelSyncHandler());
         MinecraftForge.EVENT_BUS.register(new com.exiledradio.villagerbackport.trade.ReputationEvents());
         MinecraftForge.EVENT_BUS.register(new com.exiledradio.villagerbackport.trade.Zombification());
