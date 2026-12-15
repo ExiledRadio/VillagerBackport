@@ -316,6 +316,8 @@ public final class Raids114SelfTest implements SelfTest {
             return;
         }
         BlockPos pos = floor(world, new BlockPos(11300, 100, 11300));
+        // The test world is kept between runs: drop a tick an earlier run left scheduled here.
+        world.getPendingBlockUpdates(new net.minecraft.world.gen.structure.StructureBoundingBox(pos, pos.add(1, 1, 1)), true);
         world.setBlockState(pos, composter.getDefaultState(), 2);
         ItemStack cake = new ItemStack(Items.CAKE);
 
