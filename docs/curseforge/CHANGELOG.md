@@ -9,6 +9,7 @@
 *   Village paths right under a tree's leaves become dirt, as in current Java. New chunks only.
 *   1.12.2-style villages (`villages.style` set to `LEGACY`): the library's lectern stands beside the crafting table and faces the room. The butcher's smoker no longer blocks the way behind the counter, the blacksmith's grindstone stands in line, and the small houses' workstations stand against the back wall. Small houses with a roof ladder get a workstation too. New chunks only.
 *   Fixed: a barrel named in an anvil lost its name when the world was loaded again.
+*   1.14's sounds: cats are as loud as in current Java (they were less than half as loud), a polar bear's warning varies in pitch, and evokers, vindicators and witches cheer when they win a raid. Setting: Core's Newer Sounds (on).
 *   Needs Backport Core 1.9.0 or later.
 
 # 2.9.2
