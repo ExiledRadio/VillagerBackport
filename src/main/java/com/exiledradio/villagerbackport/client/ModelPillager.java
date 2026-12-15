@@ -55,6 +55,11 @@ public final class ModelPillager extends ModelBase {
         this.leftArm.setRotationPoint(5.0F, 2.0F, 0.0F);
     }
 
+    /** The head, for the head layer that draws a captain's banner. */
+    public ModelRenderer getHead() {
+        return this.head;
+    }
+
     @Override
     public void render(Entity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw,
                        float headPitch, float scale) {

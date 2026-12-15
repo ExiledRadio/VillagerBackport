@@ -43,12 +43,14 @@ public final class ClientSetup {
         MinecraftForge.EVENT_BUS.register(new MerchantOverlay());
         MinecraftForge.EVENT_BUS.register(new MapLockTooltip());
         MinecraftForge.EVENT_BUS.register(new LayerInstaller());
+        MinecraftForge.EVENT_BUS.register(new IllagerHeads());
         MinecraftForge.EVENT_BUS.register(new VillagerLevelCache());
         MinecraftForge.EVENT_BUS.register(new SleepCache());
         MinecraftForge.EVENT_BUS.register(new SleepPoseClient());
         MinecraftForge.EVENT_BUS.register(new SleepRenderer());
         MinecraftForge.EVENT_BUS.register(new VillageOutlineRenderer());
         MinecraftForge.EVENT_BUS.register(new CrossbowClient());
+        CrossbowPose.register();
         CrossbowClient.registerRenderers();
         com.exiledradio.villagerbackport.bamboo.client.BambooClient.init();
         // `runClient -Pselftest=client`: the look-and-feel title-screen check, reached by name (a release jar has no test classes).
@@ -58,12 +60,14 @@ public final class ClientSetup {
         // `-Pselftest=clientstonecutterjei`: JEI's stonecutter tabs checked and photographed (JEI or HEI installed).
         // `-Pselftest=clientlegacyhouses`: the workstations in 1.12.2's own village houses checked and photographed.
         // `-Pselftest=clientvillagenames`: every job's trade screen opened by a click (Village Names installed).
+        // `-Pselftest=clientraids`: captains' banners and the player's crossbow poses checked and photographed.
         if (selftest != null && selftest.contains("client")) {
             try {
                 Class.forName("com.exiledradio.villagerbackport.selftest."
                         + (selftest.equals("clientbabies") ? "ClientBabiesTest" : selftest.equals("clientfletching") ? "ClientFletchingTest"
                         : selftest.equals("clientstonecutterjei") ? "ClientStonecutterJeiTest"
                         : selftest.equals("clientlegacyhouses") ? "ClientLegacyHousesTest"
+                        : selftest.equals("clientraids") ? "ClientRaidVisualsTest"
                         : selftest.equals("clientvillagenames") ? "ClientVillageNamesTest" : "ClientLookFeelTest")).getMethod("register").invoke(null);
             } catch (ReflectiveOperationException e) {
                 com.exiledradio.villagerbackport.VillagerBackport.LOGGER.error("CLIENT SELFTEST DONE pass=0 fail=1: the test classes are not in this build", e);

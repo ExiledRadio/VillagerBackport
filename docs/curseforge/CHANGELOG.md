@@ -1,3 +1,9 @@
+# 2.10.1
+
+*   Fixed: pillager, vindicator and evoker captains didn't show the Ominous Banner on their heads.
+*   Fixed: the Voluntary Exile advancement was given for getting Bad Omen, so drinking an ominous bottle earned it. As in current Java, it now comes from killing a raid captain. Players who got it the old way lose it until they kill one.
+*   Players use current Java's crossbow poses: one hand pulls the string back while loading, and a loaded crossbow is held up and aimed. With Mo' Bends, the bow's pose stays.
+
 # 2.10.0
 
 *   **Villages and pillager outposts match current Java** in Caves & Cliffs Backport's 1.18 terrain: the same seed gives the same streets, houses and decorations. Outposts there can have the allay cage. New villages and outposts only. Ones that have started generating are finished as they were.

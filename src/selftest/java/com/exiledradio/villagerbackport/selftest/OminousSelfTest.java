@@ -6,7 +6,15 @@ import com.exiledradio.villagerbackport.migrate.OminousBottles;
 import com.exiledradio.villagerbackport.raid.ModEffects;
 import com.exiledradio.villagerbackport.raid.OminousBanner;
 
+import net.minecraft.advancements.Advancement;
+import net.minecraft.advancements.CriteriaTriggers;
+import net.minecraft.advancements.PlayerAdvancements;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.monster.EntityEvoker;
+import net.minecraft.entity.monster.EntityIllusionIllager;
+import net.minecraft.entity.monster.EntityWitch;
+import net.minecraft.entity.monster.EntityZombie;
+import net.minecraft.init.Items;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityVindicator;
 import net.minecraft.inventory.EntityEquipmentSlot;
@@ -110,6 +118,76 @@ public final class OminousSelfTest implements SelfTest {
         player.clearActivePotions();
         for (EntityItem item : bottles(world, at)) {
             item.setDead();
+        }
+        voluntaryExile(c, world, player, at);
+    }
+
+    /**
+     * Voluntary Exile, as in current Java ({@code player_killed_entity}, a raider wearing the ominous banner on its head):
+     * not Bad Omen, which an ominous bottle gives since 1.20.5.
+     */
+    private static void voluntaryExile(Check c, WorldServer world, EntityPlayerMP player, BlockPos at) {
+        Advancement advancement = world.getMinecraftServer().getAdvancementManager()
+                .getAdvancement(new ResourceLocation("villagerbackport", "adventure/voluntary_exile"));
+        if (!c.ok(advancement != null, "Voluntary Exile loads")) {
+            return;
+        }
+        PlayerAdvancements progress = player.getAdvancements();
+        DamageSource byPlayer = DamageSource.causePlayerDamage(player);
+        revoke(progress, advancement);
+
+        player.addPotionEffect(new PotionEffect(ModEffects.badOmen, 600, 0, false, false));
+        CriteriaTriggers.EFFECTS_CHANGED.trigger(player);
+        c.ok(!progress.getProgress(advancement).isDone(), "Voluntary Exile: Bad Omen alone (an ominous bottle) does not give it");
+        player.clearActivePotions();
+
+        CriteriaTriggers.PLAYER_KILLED_ENTITY.trigger(player, placed(new EntityPillager(world), at, null), byPlayer);
+        c.ok(!progress.getProgress(advancement).isDone(), "Voluntary Exile: not for a pillager with no banner");
+        ItemStack plain = new ItemStack(Items.BANNER, 1, 15);
+        CriteriaTriggers.PLAYER_KILLED_ENTITY.trigger(player, placed(new EntityPillager(world), at, plain), byPlayer);
+        c.ok(!progress.getProgress(advancement).isDone(), "Voluntary Exile: not for a pillager in a plain white banner");
+        CriteriaTriggers.PLAYER_KILLED_ENTITY.trigger(player, placed(new EntityZombie(world), at, OminousBanner.create()), byPlayer);
+        c.ok(!progress.getProgress(advancement).isDone(), "Voluntary Exile: not for a zombie in the ominous banner (not a raider)");
+        EntityLiving notByPlayer = placed(new EntityVindicator(world), at, OminousBanner.create());
+        MinecraftForge.EVENT_BUS.post(new LivingDeathEvent(notByPlayer, DamageSource.OUT_OF_WORLD));
+        c.ok(!progress.getProgress(advancement).isDone(), "Voluntary Exile: not for a captain no player killed");
+
+        EntityLiving[] raiders = {new EntityPillager(world), new EntityVindicator(world), new EntityEvoker(world),
+            new EntityIllusionIllager(world), new EntityWitch(world), new com.exiledradio.villagerbackport.illager.EntityRavager(world)};
+        for (EntityLiving raider : raiders) {
+            revoke(progress, advancement);
+            CriteriaTriggers.PLAYER_KILLED_ENTITY.trigger(player, placed(raider, at, OminousBanner.create()), byPlayer);
+            c.ok(progress.getProgress(advancement).isDone(), "Voluntary Exile: killing a " + raider.getClass().getSimpleName()
+                    + " wearing the ominous banner gives it");
+        }
+
+        // The whole way: a real death of a patrol captain a player killed.
+        revoke(progress, advancement);
+        EntityPillager captain = new EntityPillager(world);
+        captain.setPosition(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        captain.becomePatrolLeader();
+        // Killed by a player's hit, so the combat tracker names the killer (onDeath alone has none).
+        world.spawnEntity(captain);
+        captain.attackEntityFrom(byPlayer, 1000.0F);
+        c.ok(progress.getProgress(advancement).isDone(), "Voluntary Exile: given by a patrol captain's death at a player's hand");
+        player.clearActivePotions();
+        revoke(progress, advancement);
+        for (EntityItem item : world.getEntitiesWithinAABB(EntityItem.class, new AxisAlignedBB(at).grow(4.0))) {
+            item.setDead();
+        }
+    }
+
+    private static EntityLiving placed(EntityLiving mob, BlockPos at, ItemStack head) {
+        mob.setPosition(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        if (head != null) {
+            mob.setItemStackToSlot(EntityEquipmentSlot.HEAD, head);
+        }
+        return mob;
+    }
+
+    private static void revoke(PlayerAdvancements progress, Advancement advancement) {
+        for (String criterion : advancement.getCriteria().keySet()) {
+            progress.revokeCriterion(advancement, criterion);
         }
     }
 

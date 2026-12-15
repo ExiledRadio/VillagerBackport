@@ -31,11 +31,11 @@ import net.minecraftforge.fml.relauncher.SideOnly;
  * The crossbow on a client: its projectiles' renderers, and how a player holds it loaded.
  *
  * <h2>The pose</h2>
- * 1.14 holds a loaded crossbow up to the shoulder, aimed. 1.12.2's player model has no such pose and
- * picks its own arm poses on every frame, so the nearest it has - the bow's draw, both arms raised
- * along the line of sight - is put on the model after it has chosen and before it draws.
+ * Current Java's crossbow poses, charging and holding, are {@link CrossbowPose}'s, on Backport Core's player
+ * model hook. Where that hook does not run (Mo' Bends), the nearest 1.12.2 has - the bow's draw, both arms
+ * raised along the line of sight - is put on the model after it has chosen and before it draws.
  * {@code RenderLivingEvent.Pre} fires at exactly that point. Armour copies the model's poses, so it
- * follows. Drawing the crossbow already looks like this, as it uses the bow's pose.
+ * follows. Drawing the crossbow then looks like this too, as it uses the bow's pose.
  *
  * <h2>In first person</h2>
  * 1.12.2 would hold it as a bow: drawn with the bow's pull, then flat in the hand. 1.14 has a
@@ -173,7 +173,8 @@ public final class CrossbowClient {
     @SubscribeEvent
     public void onRenderLiving(RenderLivingEvent.Pre<EntityLivingBase> event) {
         EntityLivingBase entity = event.getEntity();
-        if (!(entity instanceof EntityPlayer) || !(event.getRenderer().getMainModel() instanceof ModelBiped)) {
+        if (!(entity instanceof EntityPlayer) || !(event.getRenderer().getMainModel() instanceof ModelBiped)
+                || CrossbowPose.active()) {
             return;
         }
         ModelBiped model = (ModelBiped) event.getRenderer().getMainModel();
