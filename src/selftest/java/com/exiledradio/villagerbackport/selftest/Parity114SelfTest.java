@@ -417,6 +417,28 @@ public final class Parity114SelfTest implements SelfTest {
             }
             c.ok(zombie.getHealth() < health, "a piercing bolt is not stopped by a shield");
             c.ok(zombie.isActiveItemStackBlocking(), "and the shield is still up after");
+
+            // What the client does with the spawn packet: an arrow made without its shooter, told who it
+            // is, then flown straight up from inside the player.
+            FakePlayer player = FakePlayerFactory.getMinecraft(world);
+            player.setPosition(at.getX() + 0.5D, at.getY() + 10.0D, at.getZ() + 0.5D);
+            world.spawnEntity(player);
+            net.minecraft.entity.projectile.EntityArrow shot = new EntityCrossbowArrow(world, player);
+            c.ok(shot instanceof net.minecraftforge.fml.common.registry.IThrowableEntity
+                    && ((net.minecraftforge.fml.common.registry.IThrowableEntity) shot).getThrower() == player
+                    && new com.exiledradio.villagerbackport.crossbow.EntityCrossbowSpectralArrow(world, player).getThrower() == player,
+                    "a crossbow's arrows tell the spawn packet who shot them");
+            for (boolean told : new boolean[]{false, true}) {
+                EntityCrossbowArrow flown = new EntityCrossbowArrow(world);
+                flown.setPosition(player.posX, player.posY + player.getEyeHeight() - 0.1D, player.posZ);
+                flown.motionY = 3.15D;
+                if (told) {
+                    flown.setThrower(player);
+                }
+                flown.onUpdate();
+                c.eq(told, flown.motionY > 2.5D && !flown.isDead, "an arrow shot straight up " + (told ? "leaves its shooter" : "hits a shooter it does not know"));
+            }
+            world.removeEntityDangerously(player);
         }
 
         // A bell struck by an arrow on its swinging side.
@@ -449,6 +471,16 @@ public final class Parity114SelfTest implements SelfTest {
         soup.add(1, ItemStack.EMPTY);
         soup.add(new ItemStack(Items.BOWL));
         c.eq(Items.BEETROOT_SOUP, craft(world, soup.toArray(new ItemStack[0])).getItem(), "beetroot soup is shapeless");
+
+        if (Block.getBlockFromName("villagerbackport:lectern") != null) {
+            ItemStack slab = new ItemStack(Blocks.WOODEN_SLAB);
+            ItemStack shelf = new ItemStack(Blocks.BOOKSHELF);
+            Block lectern = Block.getBlockFromName("villagerbackport:lectern");
+            c.ok(craft(world, slab, slab, slab, ItemStack.EMPTY, shelf, ItemStack.EMPTY, ItemStack.EMPTY, slab).getItem() == Item(lectern),
+                    "a lectern is four slabs and a bookshelf");
+            c.ok(craft(world, slab, slab, slab, ItemStack.EMPTY, shelf, ItemStack.EMPTY, ItemStack.EMPTY, shelf).isEmpty(),
+                    "not three slabs and two bookshelves");
+        }
 
         ItemStack red = craft(world, new ItemStack(Items.DYE, 1, EnumDyeColor.RED.getDyeDamage()), ItemStack.EMPTY,
                 new ItemStack(Blocks.CARPET, 1, EnumDyeColor.WHITE.getMetadata()));
