@@ -420,7 +420,7 @@ public final class Parity114SelfTest implements SelfTest {
 
             // What the client does with the spawn packet: an arrow made without its shooter, told who it
             // is, then flown straight up from inside the player.
-            FakePlayer player = FakePlayerFactory.getMinecraft(world);
+            FakePlayer player = new FakePlayer(world, new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "crossbow"));
             player.setPosition(at.getX() + 0.5D, at.getY() + 10.0D, at.getZ() + 0.5D);
             world.spawnEntity(player);
             net.minecraft.entity.projectile.EntityArrow shot = new EntityCrossbowArrow(world, player);
