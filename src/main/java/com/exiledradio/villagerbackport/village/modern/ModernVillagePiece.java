@@ -302,8 +302,9 @@ public class ModernVillagePiece extends StructureComponent
             fillBelow(world, BlockPos.fromLong(packed));
         }
         if (rigid) {
+            StructureBoundingBox box = templateBox(own);
             for (BlockPos at : water) {
-                holdWater(world, at, own, area);
+                holdWater(world, at, box, area);
             }
         }
 
@@ -501,28 +502,39 @@ public class ModernVillagePiece extends StructureComponent
      * layer with nothing under it, and the foundation only goes under solid blocks, so on a slope the channel hung
      * over the drop with only air below, or had another piece's crops beside it. 1.12.2's still water stays put only
      * until a neighbor changes (a farmer harvests the crop next to it, a player walks up), then runs out down the
-     * hill. Here the ground under it is filled as under a house, and a cell beside it that the piece does not own and
-     * that water would flow into (air, a crop, a plant) gets the foundation's filler. The piece's own cells are never
-     * touched, so a pool left open by its template stays as it was; water over water or a lake needs nothing.
+     * hill. Here the ground under it is filled as under a house, and a cell beside it outside the piece and
+     * that water would flow into (air, a crop, a plant) gets the foundation's filler. Nothing inside the piece's box is
+     * ever touched, listed in its template or not: the plains fountain's water falls through open cells its template
+     * leaves out, and filling those buried it in dirt. Water over water or a lake needs nothing.
      *
-     * <p>The water's cells and the piece's cells are known in every chunk the piece crosses, so a neighbor cell in
+     * <p>The water's cells and the piece's box are known in every chunk the piece crosses, so a neighbor cell in
      * this chunk is held even when the water itself is in the chunk next door.
      */
-    private static void holdWater(World world, BlockPos water, Set<Long> own, StructureBoundingBox area) {
+    private static void holdWater(World world, BlockPos water, StructureBoundingBox own, StructureBoundingBox area) {
         if (asToday(world)) {
             return;
         }
         BlockPos below = water.down();
-        if (area.isVecInside(water) && area.isVecInside(below) && !own.contains(below.toLong())
+        if (area.isVecInside(water) && area.isVecInside(below) && !own.isVecInside(below)
                 && !holdsWater(world.getBlockState(below))) {
             fillBelow(world, water);
         }
         for (EnumFacing side : EnumFacing.Plane.HORIZONTAL) {
             BlockPos next = water.offset(side);
-            if (area.isVecInside(next) && !own.contains(next.toLong()) && !holdsWater(world.getBlockState(next))) {
+            if (area.isVecInside(next) && !own.isVecInside(next) && !holdsWater(world.getBlockState(next))) {
                 world.setBlockState(next, filler(world, next), 2);
             }
         }
+    }
+
+    /** The box around a piece's cells. */
+    private static StructureBoundingBox templateBox(Set<Long> cells) {
+        StructureBoundingBox box = StructureBoundingBox.getNewBoundingBox();
+        for (Long cell : cells) {
+            BlockPos at = BlockPos.fromLong(cell);
+            box.expandTo(new StructureBoundingBox(at, at));
+        }
+        return box;
     }
 
     /** Whether water beside this stays put: other water, or a block 1.12.2's water cannot flow into. */

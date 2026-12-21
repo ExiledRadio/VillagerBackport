@@ -53,6 +53,7 @@ public final class SelfTestRunner {
             new com.exiledradio.villagerbackport.bamboo.BambooWeightSelfTest(),
             new com.exiledradio.villagerbackport.bamboo.PottedBambooSelfTest(),
             new com.exiledradio.villagerbackport.village.modern.DesertSlabSelfTest(),
+            new com.exiledradio.villagerbackport.village.modern.FountainSelfTest(),
     };
 
     private final List<String> wanted;
