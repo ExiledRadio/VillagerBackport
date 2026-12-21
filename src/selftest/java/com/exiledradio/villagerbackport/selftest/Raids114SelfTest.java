@@ -380,8 +380,8 @@ public final class Raids114SelfTest implements SelfTest {
         c.ok(ModSounds.composterFill != null && ModSounds.composterFillSuccess != null && ModSounds.composterEmpty != null
                 && ModSounds.composterReady != null, "the composter's 1.14 sounds are registered");
         for (String file : new String[]{"fill1", "fill_success1", "empty1", "ready1"}) {
-            c.ok(Raids114SelfTest.class.getResource("/assets/villagerbackport/sounds/block/composter/" + file + ".ogg") != null,
-                    "composter sound " + file + ".ogg is in the jar");
+            c.ok(soundListed("villagerbackport/block/composter/" + file + ".ogg"),
+                    "composter sound " + file + ".ogg is one Core downloads");
         }
         world.setBlockState(pos, Blocks.AIR.getDefaultState(), 2);
     }
@@ -389,5 +389,19 @@ public final class Raids114SelfTest implements SelfTest {
     private static int level(WorldServer world, BlockPos pos) {
         IBlockState state = world.getBlockState(pos);
         return state.getBlock() instanceof BlockComposter ? state.getValue(BlockComposter.LEVEL) : -1;
+    }
+
+    /** @return whether Backport Core downloads this file from Mojang ({@code namespace/path under sounds/}); it is in no jar since Core 1.9.1 */
+    private static boolean soundListed(String file) {
+        try (java.io.InputStream in = net.minecraftforge.fml.common.Loader.class.getClassLoader().getResourceAsStream("backportcore/mojang_sounds.txt")) {
+            for (String line : org.apache.commons.io.IOUtils.readLines(in, java.nio.charset.StandardCharsets.UTF_8)) {
+                if (line.endsWith(" " + file)) {
+                    return true;
+                }
+            }
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+        return false;
     }
 }

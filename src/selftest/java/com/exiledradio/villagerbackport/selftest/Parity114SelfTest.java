@@ -538,8 +538,8 @@ public final class Parity114SelfTest implements SelfTest {
         loaded.readFromNBT(named.writeToNBT(new net.minecraft.nbt.NBTTagCompound()));
         c.ok(loaded.hasCustomName() && "Loot".equals(loaded.getName()), "a named barrel keeps its name when it is saved and loaded");
         for (String file : new String[]{"barrel/close", "lantern/break1", "lantern/place6"}) {
-            c.ok(Parity114SelfTest.class.getResource("/assets/backportcore/sounds/modern/block/" + file + ".ogg") != null,
-                    file + ".ogg is in Core's jar");
+            c.ok(soundListed("backportcore/modern/block/" + file + ".ogg"),
+                    file + ".ogg is one Core downloads");
         }
 
         // The grindstone.
@@ -584,5 +584,19 @@ public final class Parity114SelfTest implements SelfTest {
         Field f = owner.getClass().getDeclaredField(name);
         f.setAccessible(true);
         f.setInt(owner, value);
+    }
+
+    /** @return whether Backport Core downloads this file from Mojang ({@code namespace/path under sounds/}); it is in no jar since Core 1.9.1 */
+    private static boolean soundListed(String file) {
+        try (java.io.InputStream in = net.minecraftforge.fml.common.Loader.class.getClassLoader().getResourceAsStream("backportcore/mojang_sounds.txt")) {
+            for (String line : org.apache.commons.io.IOUtils.readLines(in, java.nio.charset.StandardCharsets.UTF_8)) {
+                if (line.endsWith(" " + file)) {
+                    return true;
+                }
+            }
+        } catch (java.io.IOException e) {
+            throw new IllegalStateException(e);
+        }
+        return false;
     }
 }

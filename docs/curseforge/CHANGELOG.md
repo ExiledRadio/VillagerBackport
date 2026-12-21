@@ -3,6 +3,7 @@
 *   The fletching table cuts every part of a wood into every other shape it can be: a log, its wood or either stripped one goes straight to planks, stairs, slabs, fences, fence gates, doors, trapdoors, signs, pressure plates, buttons and shelves, and smaller pieces cut down (stairs to planks or slabs, doors to trapdoors or fences, signs to planks, hanging signs back to a stripped log). Covers the six 1.12.2 woods and crimson, warped, mangrove, cherry, bamboo (with bamboo mosaic), pale oak and poplar when their Backport mods are installed. No cut gives more wood than it takes. Setting: `fletchingWoodCuts` (on).
 *   Fixed: the lectern recipe took two bookshelves and three slabs. It is four slabs and one bookshelf, as in current Java.
 *   Fixed: a crossbow's arrow could drop at the shooter's feet instead of flying off, mostly when shooting upward. It was only drawn wrong; the real arrow flew on.
+*   Needs Backport Core 1.9.1 or later. The sounds are Mojang's files, so they are no longer in this jar: a chat message offers to download them from Mojang's servers.
 
 # 2.10.1
 
