@@ -1,3 +1,8 @@
+# 2.11.1
+
+*   Fixed: zombie villagers had 1.12.2's textures. They wear their biome's and profession's clothes now, with their level's badge, and a villager that is bitten keeps what it wore. Setting: `useModernVillagerSkins` (on).
+*   Brown mooshrooms have the 3D snout too when the red ones do (Tricky Trials Backport 1.4.2, or a resource pack).
+
 # 2.11.0
 
 *   The fletching table cuts every part of a wood into every other shape it can be: a log, its wood or either stripped one goes straight to planks, stairs, slabs, fences, fence gates, doors, trapdoors, signs, pressure plates, buttons and shelves, and smaller pieces cut down (stairs to planks or slabs, doors to trapdoors or fences, signs to planks, hanging signs back to a stripped log). Covers the six 1.12.2 woods and crimson, warped, mangrove, cherry, bamboo (with bamboo mosaic), pale oak and poplar when their Backport mods are installed. No cut gives more wood than it takes. Setting: `fletchingWoodCuts` (on).
