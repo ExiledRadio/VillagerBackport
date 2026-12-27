@@ -1,3 +1,8 @@
+# 2.11.2
+
+*   **Village Names' villagers show again.** Its skin tones, its clothes for more biomes (forest, ocean, mountains, mushroom fields, Nether, End and others) and its outfits for other mods' jobs, such as Immersive Engineering's engineers, are part of the 1.14 look. Its own settings turn them on and off.
+*   Fixed: with Village Names, villagers without a job wore the farmer's straw hat.
+
 # 2.11.1
 
 *   Fixed: zombie villagers had 1.12.2's textures. They wear their biome's and profession's clothes now, with their level's badge, and a villager that is bitten keeps what it wore. Setting: `useModernVillagerSkins` (on).
