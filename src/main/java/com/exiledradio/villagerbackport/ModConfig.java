@@ -1542,7 +1542,7 @@ public final class ModConfig {
         }
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
+    /** Filled in by its 1.14 completion stream. */
     public static final class Trader {
 
         @Config.Comment("Whether this mod adds the wandering trader and trader llamas.")
@@ -1608,7 +1608,7 @@ public final class ModConfig {
         public boolean oneAtATime = true;
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
+    /** Filled in by its 1.14 completion stream. */
     public static final class Cats {
 
         @Config.Comment("Whether this mod adds cats, and 1.14's ocelots.")
@@ -1640,7 +1640,7 @@ public final class ModConfig {
         public boolean phantomsFearCats = true;
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
+    /** Filled in by its 1.14 completion stream. */
     public static final class Foxes {
 
         @Config.Comment({
@@ -1723,7 +1723,7 @@ public final class ModConfig {
         public String[] foxBiomeBlacklist = {};
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
+    /** Filled in by its 1.14 completion stream. */
     public static final class Bamboo {
 
         @Config.Comment({
@@ -1785,7 +1785,7 @@ public final class ModConfig {
         public int pandaBambooJungleWeight = 80;
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
+    /** Filled in by its 1.14 completion stream. */
     public static final class Campfire {
 
         // No "enabled" since 2.8.1: the campfire is Backport Core's (its shared blocks), in every game.
@@ -1817,7 +1817,7 @@ public final class ModConfig {
         public String[] excludedFoods = {};
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
+    /** Filled in by its 1.14 completion stream. */
     public static final class Flora {
 
         @Config.Comment({
@@ -1867,7 +1867,7 @@ public final class ModConfig {
         public boolean witherKillsPlantRoses = true;
     }
 
-    /** Filled in by its 1.14 completion stream (docs/V14_COMPLETION_PLAN.md). */
+    /** Filled in by its 1.14 completion stream. */
     public static final class Building {
 
         @Config.Comment({

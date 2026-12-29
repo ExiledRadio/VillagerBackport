@@ -50,7 +50,7 @@ import java.util.List;
 @Mod.EventBusSubscriber(modid = VillagerBackport.MOD_ID)
 public final class BambooContent {
 
-    /** Network id within this mod; see docs/V14_COMPLETION_PLAN.md. */
+    /** Network id within this mod. */
     private static final int PANDA_ID = 109;
 
     /** Bamboo and scaffolding both burn for 50 ticks, a quarter of an item, as in 1.14. */
