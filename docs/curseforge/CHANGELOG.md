@@ -1,3 +1,7 @@
+# 2.11.3
+
+*   Fixed: villagers had garbled or black pieces when killed with Techguns' guns.
+
 # 2.11.2
 
 *   **Village Names' villagers show again.** Its skin tones, its clothes for more biomes (forest, ocean, mountains, mushroom fields, Nether, End and others) and its outfits for other mods' jobs, such as Immersive Engineering's engineers, are part of the 1.14 look. Its own settings turn them on and off.
